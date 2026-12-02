@@ -10,7 +10,7 @@ import { Badge, Group, PageHeader, Row, SkeletonList } from '../components/ui'
 function errorText(err: unknown): string {
   if (isNetworkError(err)) return "You're offline or the server is unreachable."
   if (err instanceof ApiError && err.message) return err.message
-  return 'Something went wrong.'
+  return 'Something went wrong. Try again.'
 }
 
 function formatFamilyCode(code: string): string {
@@ -68,7 +68,7 @@ export function FamilyPage() {
   function onJoin(e: FormEvent) {
     e.preventDefault()
     if (!code.trim()) return
-    void run(async () => (await api.joinFamily(code.trim())).family, "You're in. Lists shared with the family now show up.")
+    void run(async () => (await api.joinFamily(code.trim())).family, "You've joined. Lists shared with the family now appear in Lists.")
   }
 
   async function onShare() {
@@ -128,7 +128,7 @@ export function FamilyPage() {
           <form className="panel stack" onSubmit={onJoin}>
             <h2 style={{ margin: 0 }}>Join a family</h2>
             <p className="muted" style={{ margin: 0 }}>
-              Got a code from someone? Enter it here.
+              Have an invite code? Enter it here.
             </p>
             <div className="field">
               <label htmlFor="family-code">Invite code</label>
@@ -154,7 +154,7 @@ export function FamilyPage() {
           <div className="panel stack-sm">
             <h2 style={{ margin: 0 }}>{family.name}</h2>
             <span className="muted">
-              {family.members.length} of {family.max_members} people · {isOwner ? 'You run this family' : 'Member'}
+              {family.members.length} of {family.max_members} people · {isOwner ? 'You manage this family' : 'Member'}
             </span>
           </div>
 
@@ -260,7 +260,7 @@ export function FamilyPage() {
               <p style={{ margin: 0 }}>
                 {isOwner
                   ? 'Delete this family? Everyone is removed and shared lists go back to their owners.'
-                  : 'Leave this family? Lists others shared stop showing up, and yours stop being shared.'}
+                  : 'Leave this family? Lists others shared will no longer appear, and yours will no longer be shared.'}
               </p>
               <div className="actions-row">
                 <button

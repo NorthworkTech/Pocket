@@ -124,7 +124,7 @@ export function BooksPage() {
     setError(null)
     try {
       await api.deleteBook(id)
-      setMsg('Removed from Cloud. Re-sync on Pocket to drop the local copy.')
+      setMsg('Removed from Pocket Cloud. Sync on Pocket to remove it from the device.')
       await load()
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
@@ -156,8 +156,8 @@ export function BooksPage() {
           <Icon name="info" size={18} stroke={2} />
         </span>
         <p className="muted" style={{ fontSize: '0.875rem' }}>
-          EPUB or plain text up to {formatBytes(MAX_UPLOAD_BYTES)}. Pocket sets books in a serif face, paginated for
-          e-ink. Big libraries sync best with a microSD card.
+          EPUB or plain text up to {formatBytes(MAX_UPLOAD_BYTES)}. Pocket sets books in a serif typeface, paged for
+          e-ink. For a large library, add a microSD card.
         </p>
       </div>
 

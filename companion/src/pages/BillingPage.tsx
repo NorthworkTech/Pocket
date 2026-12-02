@@ -25,7 +25,7 @@ export function BillingPage() {
       window.location.href = url
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
       setBusy(false)
     }
   }
@@ -38,7 +38,7 @@ export function BillingPage() {
       window.location.href = url
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
       setBusy(false)
     }
   }

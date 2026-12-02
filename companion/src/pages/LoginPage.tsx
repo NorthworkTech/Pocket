@@ -95,8 +95,8 @@ export function LoginPage() {
             </p>
           ) : null}
           <p className="muted small">
-            New to Northwork? You can create an account on the next screen. Already had a Pocket Cloud
-            account? Use the same email and everything carries over.
+            New to Northwork? You can create an account on the next screen. Already have a Pocket Cloud
+            account? Use the same email to keep everything.
           </p>
           <button type="button" className="btn btn-ghost btn-block" onClick={() => setUseEmail(true)}>
             Use email and password instead
@@ -147,15 +147,15 @@ export function LoginPage() {
         <h1>{mode === 'signup' ? 'Create your account' : 'Sign in to Pocket'}</h1>
         <p className="muted">
           {mode === 'signup'
-            ? 'Create a Pocket Cloud account with your email and a password (8+ characters). Companion runs on your phone.'
+            ? 'Create a Pocket Cloud account with your email and a password.'
             : 'Use the email and password for your Pocket Cloud account.'}
         </p>
         {!phone ? (
           <p className="muted">
-            Companion is phone-only — not a desktop website. On a Mac you can{' '}
-            <Link to="/control">control Pocket</Link> (Wi‑Fi &amp; settings) or open Cloud Admin;{' '}
-            <Link to="/get-companion">download Companion</Link> on your phone for pairing and everyday
-            use.
+            Companion works on your phone. On a Mac, you can{' '}
+            <Link to="/control">control Pocket</Link> (Wi‑Fi and settings) or open Pocket Cloud admin.{' '}
+            <Link to="/get-companion">Download Companion</Link> on your phone to link Pocket and use it
+            every day.
           </p>
         ) : null}
       </div>
@@ -173,8 +173,7 @@ export function LoginPage() {
       {!cloudReady || offline ? (
         <div className="panel" role="status">
           <p className="muted">
-            Pocket Cloud is temporarily unavailable. You can still open this page; try signing in again
-            shortly.
+            Pocket Cloud is temporarily unavailable. Try signing in again in a few minutes.
           </p>
           {authError ? <p className="muted">{authError}</p> : null}
         </div>
@@ -263,13 +262,13 @@ export function LoginPage() {
       </form>
 
       <p className="footer-note">
-        Pocket Cloud syncs Notes, Lists, Music, and Reading from your Pocket — managed in Companion on
-        your phone.
+        Pocket Cloud syncs Notes, Lists, Music, and Reading between Pocket and Companion on your
+        phone.
       </p>
       {returnTo.startsWith('/pair') || returnTo.startsWith('/link') ? (
         <p className="muted" style={{ textAlign: 'center', fontSize: '0.875rem' }}>
           After sign-in you&apos;ll continue linking your Pocket.{' '}
-          <Link to={returnTo}>Back to pair</Link>
+          <Link to={returnTo}>Back to linking</Link>
         </p>
       ) : null}
     </div>

@@ -14,7 +14,7 @@ const FEATURES = [
   {
     key: 'notes',
     title: 'Notes',
-    body: 'Dictate on the device, edit on your phone. Pocket Cloud keeps Notes in sync when you want them everywhere.',
+    body: 'Dictate on the device and edit on your phone. Pocket Cloud keeps your notes in sync.',
   },
   {
     key: 'lists',
@@ -24,7 +24,7 @@ const FEATURES = [
   {
     key: 'music',
     title: 'Music',
-    body: 'Load tracks from Companion, play on Pocket. Simple transport — no feed, no noise.',
+    body: 'Add tracks in Companion and play them on Pocket. Simple controls, no feeds.',
   },
   {
     key: 'reading',
@@ -194,13 +194,13 @@ function DownloadPanel() {
       <div className="landing-download">
         <h2 className="landing-section__title">Download Companion</h2>
         <p className="landing-section__lede">
-          Companion is the phone app for Pocket — add it to your Home Screen, create an account, then
-          link your device. Not a desktop website.
+          Companion is the phone app for Pocket. Add it to your Home Screen, create an account, then
+          link your Pocket.
         </p>
         <ol className="landing-steps">
           <li>Share → Add to Home Screen</li>
           <li>Create your Pocket Cloud account</li>
-          <li>Link Pocket when the device shows its QR</li>
+          <li>Link Pocket when it shows a QR code</li>
         </ol>
         <div className="landing-hero__ctas">
           <Link className="landing-btn landing-btn--solid landing-btn--lg" to="/login?mode=signup">
@@ -219,8 +219,8 @@ function DownloadPanel() {
     <div className="landing-download">
       <h2 className="landing-section__title">Download Companion</h2>
       <p className="landing-section__lede">
-        Companion is phone-only — not a desktop web app. Scan the QR or open this page on your phone
-        to install.
+        Companion works only on phones. Scan the QR code or open this page on your phone to install
+        it.
       </p>
       <div className="landing-download__grid">
         <img
@@ -228,10 +228,10 @@ function DownloadPanel() {
           src={qr}
           width={160}
           height={160}
-          alt="QR code to open Pocket on your phone"
+          alt="QR code to open Companion on your phone"
         />
         <div className="landing-download__copy">
-          <p className="landing-download__hint">Phone only — scan QR / open this page on your phone</p>
+          <p className="landing-download__hint">Companion works only on phones.</p>
           <p className="landing-download__url">{url}</p>
           <Link className="landing-btn landing-btn--soft" to="/get-companion">
             How to install
@@ -364,8 +364,8 @@ function LegacyLandingPage() {
             </span>
           </h1>
           <p className="landing-hero__lede">
-            Notes, lists, music, and reading on the device. Companion lives on your phone when you
-            want sync, backup, or linking — buy Pocket, use it as shipped.
+            Notes, lists, music, and reading on the device. Use Companion on your phone to link, sync,
+            and back up.
           </p>
           <div className="landing-hero__ctas">
             <DownloadCompanionCta className="landing-btn landing-btn--solid landing-btn--lg" />
@@ -375,7 +375,7 @@ function LegacyLandingPage() {
           </div>
           {!phone ? (
             <p className="landing-hero__phone-hint">
-              Phone only — scan QR / open this page on your phone
+              Companion works only on phones.
             </p>
           ) : null}
           <DeviceHero />
@@ -384,16 +384,16 @@ function LegacyLandingPage() {
         <section id="shop" className="landing-section landing-shop">
           <h2 className="landing-section__title">Shop</h2>
           <p className="landing-section__lede">
-            Buy a Pocket device, then download Companion on your phone. The product line starts with
-            Classic — we only list what ships.
+            Buy a Pocket, then download Companion on your phone. The lineup starts with Pocket
+            Classic.
           </p>
           <div className="landing-shop__card">
             <div className="landing-shop__meta">
               <p className="landing-shop__eyebrow">Device</p>
               <h3>Pocket Classic</h3>
               <p>
-                Calm e-ink for Notes, Lists, Music, and Reading. Works offline; optional Pocket Cloud
-                sync via Companion on your phone.
+                Calm e-ink for Notes, Lists, Music, and Reading. Works offline, with optional Pocket
+                Cloud sync through Companion on your phone.
               </p>
             </div>
             <div className="landing-shop__actions">
@@ -403,8 +403,8 @@ function LegacyLandingPage() {
                 <span aria-hidden="true">→</span>
               </a>
               <p className="landing-shop__note">
-                Storefront opens here when Classic ships. Until then, owners use Companion on phone
-                and official firmware below.
+                The store opens here when Pocket Classic ships. Owners can use Companion and the
+                official firmware below.
               </p>
             </div>
           </div>
@@ -415,8 +415,8 @@ function LegacyLandingPage() {
             <span>Everyday</span> <span>tools,</span> <span>quietly</span>
           </h2>
           <p className="landing-section__lede">
-            Pocket keeps the useful apps close — without feeds, badges, or glass chrome. Companion
-            handles linking, sync, and the bits that belong on a phone.
+            Pocket keeps useful apps close, without feeds or badges. Companion handles linking, sync,
+            and everything that belongs on a phone.
           </p>
           <div className="landing-features__grid">
             <div className="landing-features__list">
@@ -465,7 +465,7 @@ function LegacyLandingPage() {
           <h2 className="landing-section__title">Pocket Cloud</h2>
           <p className="landing-section__lede">
             Optional sync for Notes, Lists, Music, Reading, backup, and connectors —{' '}
-            <strong>$3.99/mo</strong> with a 7-day trial. The device works offline without it.
+            <strong>$3.99 a month</strong> with a 7-day free trial. Pocket works offline without it.
             Manage everything in Companion on your phone.
           </p>
           <div className="landing-hero__ctas">
@@ -479,13 +479,13 @@ function LegacyLandingPage() {
         <section id="owners" className="landing-section landing-owners">
           <h2 className="landing-section__title">Owners</h2>
           <p className="landing-section__lede">
-            Keep Pocket current the approved way — on-device OTA when online, or USB recovery from the
-            official release. Not a free-for-all flash playground.
+            Keep Pocket up to date with over-the-air updates when it’s online, or recover it over USB
+            from the official release.
           </p>
           <div className="landing-owners__grid">
             <div className="landing-owners__item">
-              <h3>On-device OTA</h3>
-              <p>Settings → software update pulls the signed build when Pocket is online.</p>
+              <h3>Over-the-air updates</h3>
+              <p>In Settings → Software update, Pocket downloads the signed update when it’s online.</p>
             </div>
             <div className="landing-owners__item">
               <h3>USB recovery</h3>
@@ -499,14 +499,14 @@ function LegacyLandingPage() {
             </div>
             <div className="landing-owners__item">
               <h3>Companion</h3>
-              <p>Link, sync, and Cloud billing stay on your phone — never as a desktop website app.</p>
+              <p>Linking, sync, and Pocket Cloud billing happen in Companion on your phone.</p>
             </div>
             <div className="landing-owners__item">
               <h3>Mac control</h3>
               <p>
-                On a computer,{' '}
-                <Link to="/control">control Pocket</Link> to add Wi‑Fi and tweak settings when linked —
-                separate from Companion.
+                On a Mac,{' '}
+                <Link to="/control">control Pocket</Link> to add Wi‑Fi and change settings for a linked
+                Pocket.
               </p>
             </div>
           </div>
@@ -517,11 +517,11 @@ function LegacyLandingPage() {
               target="_blank"
               rel="noreferrer"
             >
-              Official firmware / recovery
+              Official firmware and recovery
               <span aria-hidden="true">→</span>
             </a>
             <Link className="landing-btn landing-btn--soft landing-btn--lg" to="/control">
-              Control on Mac
+              Control from your Mac
             </Link>
             <DownloadCompanionCta className="landing-btn landing-btn--soft landing-btn--lg" />
           </div>
@@ -529,11 +529,11 @@ function LegacyLandingPage() {
 
         <section id="platform" className="landing-section landing-values">
           <h2 className="landing-section__title">
-            <span>Open</span> <span>source,</span> <span>closed</span> <span>platform</span>
+            <span>Source</span> <span>available,</span> <span>closed</span> <span>platform</span>
           </h2>
           <p className="landing-section__lede">
-            Source is available to read. The device is for buyers to use as shipped — not a casual
-            alternate-OS playground. Tweaks go through an approved developer path.
+            The source is available to read. Pocket runs the software it ships with, and extensions go
+            through developer review.
           </p>
           <ul className="landing-values__list">
             <li>
@@ -542,7 +542,7 @@ function LegacyLandingPage() {
               </Link>
             </li>
             <li className="landing-values__chip">
-              <span aria-hidden="true">✓</span> Buy &amp; use the product
+              <span aria-hidden="true">✓</span> Ready to use as shipped
             </li>
             <li className="landing-values__chip">
               <span aria-hidden="true">✓</span> Approved extensions
@@ -559,8 +559,8 @@ function LegacyLandingPage() {
           <div className="landing-footer__brand">
             <p className="landing-footer__name">Pocket</p>
             <p>
-              Devices for a quieter pocket — Companion on your phone, optional Pocket Cloud, source
-              available with a guided platform.
+              Calm e-ink devices for everyday life, with Companion on your phone and optional Pocket
+              Cloud.
             </p>
           </div>
           <DownloadCompanionCta className="landing-btn landing-btn--paper" />
@@ -575,7 +575,7 @@ function LegacyLandingPage() {
                   <a href="#shop">Shop Classic</a>
                 </li>
                 <li>
-                  <a href="#owners">Firmware / recovery</a>
+                  <a href="#owners">Firmware and recovery</a>
                 </li>
                 <li>
                   <Link to="/developer">Developer console</Link>
@@ -594,11 +594,11 @@ function LegacyLandingPage() {
                   <Link to="/control">Mac control</Link>
                 </li>
                 <li>
-                  <Link to="/admin/">Cloud Admin</Link>
+                  <Link to="/admin/">Pocket Cloud admin</Link>
                 </li>
                 <li>
                   <a href={FIRMWARE_RELEASE} target="_blank" rel="noreferrer">
-                    Official firmware / recovery
+                    Official firmware and recovery
                   </a>
                 </li>
                 <li>
@@ -609,7 +609,7 @@ function LegacyLandingPage() {
               </ul>
             </div>
           </div>
-          <p className="landing-footer__copy">Pocket · Companion phone app · GitHub Pages</p>
+          <p className="landing-footer__copy">Pocket by Northwork</p>
           <div className="landing-footer__rings" aria-hidden="true" />
         </div>
       </footer>

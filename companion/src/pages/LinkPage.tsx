@@ -176,7 +176,7 @@ export function LinkPage() {
       window.location.href = `${DEVICE_PROVISION_BASE}/?${q.toString()}&return=${ret}`
     } catch (err) {
       setWifiPhase('error')
-      setWifiError(err instanceof Error ? err.message : 'Could not send Wi‑Fi to Pocket.')
+      setWifiError(err instanceof Error ? err.message : "Couldn't send Wi‑Fi to Pocket.")
     } finally {
       setWifiBusy(false)
     }
@@ -221,7 +221,7 @@ export function LinkPage() {
         if (isNetworkError(err)) {
           setPairError(
             netMode === 'phone'
-              ? "You're offline. Turn Personal Hotspot back on and use cell data."
+              ? "You're offline. Turn Personal Hotspot back on, then try again."
               : "You're offline or the server is unreachable. Rejoin your home Wi‑Fi first.",
           )
           setPairBusy(false)
@@ -237,7 +237,7 @@ export function LinkPage() {
       } else if (err instanceof ApiError) {
         setPairError(err.message || "We couldn't find that code.")
       } else {
-        setPairError('Something went wrong.')
+        setPairError('Something went wrong. Try again.')
       }
     } finally {
       setPairBusy(false)
@@ -264,10 +264,10 @@ export function LinkPage() {
           {skipWifi || codeFromQuery
             ? 'Scan the code on Pocket, or type its pairing code, to link it to this Pocket Cloud account.'
             : addNetwork
-              ? 'Enter the network here. If Pocket is already online, we send it through Pocket Cloud — no SoftAP hop.'
+              ? 'Enter the network here. If Pocket is already online, Companion sends it through Pocket Cloud.'
               : phone
-                ? 'Enter this phone’s Personal Hotspot name and password here in Companion.'
-                : 'Enter home Wi‑Fi here in Companion. Pocket Classic joins that network, then you enter the pairing code.'}
+                ? 'Enter this phone’s Personal Hotspot name and password.'
+                : 'Enter your home Wi‑Fi here. Pocket Classic joins that network, then you enter the pairing code.'}
         </p>
       </div>
 
@@ -305,17 +305,17 @@ export function LinkPage() {
 
           {softReachable ? (
             <p className="muted" style={{ margin: 0 }}>
-              Pocket setup network reachable — sending stays in this app.
+              Connected to Pocket’s setup network.
             </p>
           ) : addNetwork ? (
             <p className="muted" style={{ margin: 0 }}>
-              Pocket should already be on Wi‑Fi. We queue the network in Pocket Cloud; Pocket picks it up
-              within about a minute.
+              Pocket should already be on Wi‑Fi. Pocket Cloud sends it the network within about a
+              minute.
             </p>
           ) : (
             <p className="muted" style={{ margin: 0 }}>
-              After you tap Send, briefly join the Pocket Wi‑Fi shown on the device so we can hand off the
-              password you already entered — you return here automatically. You never type at an IP address.
+              After you tap Send, briefly join the Pocket Wi‑Fi network shown on the device so Companion
+              can pass along your password. You return here automatically.
             </p>
           )}
 
@@ -381,7 +381,7 @@ export function LinkPage() {
           ) : null}
           {status?.ap_ssid ? (
             <p className="muted" style={{ fontSize: '0.85rem', margin: 0 }}>
-              Device SoftAP · {status.ap_ssid}
+              Pocket’s network · {status.ap_ssid}
             </p>
           ) : null}
         </form>
@@ -398,7 +398,7 @@ export function LinkPage() {
           </p>
           {addNetwork && !codeFromQuery ? (
             <Link className="btn btn-primary btn-block" to="/devices">
-              Done — back to devices
+              Done
             </Link>
           ) : (
             <>

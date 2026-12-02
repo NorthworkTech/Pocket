@@ -58,7 +58,7 @@ export function ControlDevicePage() {
       setBrightness(typeof d.brightness_percent === 'number' ? d.brightness_percent : 50)
     } catch (err) {
       if (isNetworkError(err)) setLoadError("You're offline or the server is unreachable.")
-      else setLoadError('Something went wrong.')
+      else setLoadError('Something went wrong. Try again.')
     }
   }, [id])
 
@@ -75,7 +75,7 @@ export function ControlDevicePage() {
       setNetworks(sc.networks || [])
       const preferred = st.preferred_ssid || sc.networks?.[0] || ''
       setWifiSsid((prev) => prev || preferred)
-      setMsg(`Reached Pocket SoftAP (${st.ap_ssid || 'Pocket-XXXX'}). Pick a network below.`)
+      setMsg(`Connected to ${st.ap_ssid || 'Pocket-XXXX'}. Choose a network below.`)
       setError(null)
       return true
     } catch {
@@ -108,7 +108,7 @@ export function ControlDevicePage() {
       setMsg('Name saved. Pocket picks it up on its next check-in.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Could not save name.')
+      else setError("Couldn't save the name.")
     } finally {
       setBusy(false)
     }
@@ -132,7 +132,7 @@ export function ControlDevicePage() {
       setMsg('Settings saved. Pocket applies them on its next check-in while online.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Could not save settings.')
+      else setError("Couldn't save settings.")
     } finally {
       setBusy(false)
     }
@@ -150,19 +150,19 @@ export function ControlDevicePage() {
     try {
       if (wifiMode === 'softap') {
         await sendDeviceWifi(wifiSsid.trim(), wifiPassword)
-        setMsg('Sent over SoftAP. Pocket is connecting — rejoin your Mac’s normal Wi‑Fi.')
+        setMsg('Sent. Pocket is connecting. Rejoin your usual Wi‑Fi on this Mac.')
         setWifiPassword('')
       } else {
         if (!online) {
           setError(
-            'Pocket looks offline. Cloud Wi‑Fi needs the device online. Switch to SoftAP below, or bring Pocket online first.',
+            'Pocket appears to be offline. Bring Pocket online first, or choose Direct below.',
           )
           setBusy(false)
           return
         }
         await api.queueDeviceWifi(id, { ssid: wifiSsid.trim(), password: wifiPassword })
         setMsg(
-          `Wi‑Fi “${wifiSsid.trim()}” queued. Pocket applies it within about a minute while online — no SoftAP hop.`,
+          `“${wifiSsid.trim()}” sent. Pocket adds it within about a minute while it's online.`,
         )
         setWifiPassword('')
       }
@@ -170,10 +170,10 @@ export function ControlDevicePage() {
       if (isNetworkError(err)) {
         setError(
           wifiMode === 'softap'
-            ? 'Could not reach Pocket at 192.168.4.1. Join the Pocket-XXXX network on this Mac first.'
+            ? "Couldn't reach Pocket. Join the Pocket-XXXX network on this Mac first."
             : "You're offline or the server is unreachable.",
         )
-      } else setError(err instanceof Error ? err.message : 'Could not send Wi‑Fi.')
+      } else setError(err instanceof Error ? err.message : "Couldn't send Wi‑Fi.")
     } finally {
       setBusy(false)
     }
@@ -247,8 +247,8 @@ export function ControlDevicePage() {
               <div className="control-offline panel stack-sm">
                 <strong>Device offline</strong>
                 <p className="muted" style={{ margin: 0 }}>
-                  Cloud Wi‑Fi and settings wait until Pocket is online. You can still queue a name, or
-                  use SoftAP below if Pocket is broadcasting its setup network.
+                  Wi‑Fi and settings sent through Pocket Cloud apply once Pocket is online. You can still
+                  save a name, or use Direct below if Pocket is showing its setup network.
                 </p>
               </div>
             ) : null}
@@ -256,11 +256,11 @@ export function ControlDevicePage() {
 
           <section className="panel stack control-panel" aria-labelledby="wifi-heading">
             <h2 id="wifi-heading" style={{ margin: 0, fontSize: '1.15rem' }}>
-              Connect additional Wi‑Fi
+              Add a Wi‑Fi network
             </h2>
             <p className="muted" style={{ margin: 0 }}>
-              Add a home network or hotspot. Prefer Cloud push when Pocket is already online; use SoftAP
-              only when you can join the Pocket-XXXX network from this Mac.
+              Add a home network or hotspot. Use Pocket Cloud when Pocket is online. Use Direct only when
+              this Mac can join the Pocket-XXXX network.
             </p>
 
             <div className="control-mode-toggle" role="tablist" aria-label="Wi‑Fi method">
@@ -274,7 +274,7 @@ export function ControlDevicePage() {
                   setError(null)
                 }}
               >
-                Cloud (online)
+                Pocket Cloud
               </button>
               <button
                 type="button"
@@ -287,14 +287,14 @@ export function ControlDevicePage() {
                   setMsg(null)
                 }}
               >
-                SoftAP (local)
+                Direct
               </button>
             </div>
 
             {wifiMode === 'cloud' && !online ? (
               <p className="muted" style={{ margin: 0 }}>
-                Pocket must be online for Cloud Wi‑Fi. Bring it onto a known network first, or switch to
-                SoftAP.
+                Pocket must be online to receive Wi‑Fi through Pocket Cloud. Bring it online first, or
+                choose Direct.
               </p>
             ) : null}
 
@@ -305,18 +305,18 @@ export function ControlDevicePage() {
                     On this Mac, join <strong>{softapStatus?.ap_ssid || 'Pocket-XXXX'}</strong> (password
                     shown on Pocket).
                   </li>
-                  <li>Return here — we poll 192.168.4.1 automatically.</li>
+                  <li>Return here. This page looks for Pocket automatically.</li>
                 </ol>
                 <button type="button" className="btn btn-secondary" onClick={() => void trySoftAp()}>
-                  {softapStatus ? 'Refresh SoftAP scan' : 'I’ve joined Pocket Wi‑Fi — check'}
+                  {softapStatus ? 'Scan again' : 'I’ve joined Pocket’s network'}
                 </button>
                 {softapStatus ? (
                   <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-                    SoftAP reachable · {networks.length} network{networks.length === 1 ? '' : 's'} found
+                    Connected to Pocket · {networks.length} network{networks.length === 1 ? '' : 's'} found
                   </p>
                 ) : (
                   <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-                    Not reaching Pocket yet at 192.168.4.1.
+                    Can’t reach Pocket yet.
                   </p>
                 )}
               </div>
@@ -367,8 +367,8 @@ export function ControlDevicePage() {
                 {busy
                   ? 'Sending…'
                   : wifiMode === 'softap'
-                    ? 'Send over SoftAP'
-                    : 'Queue Wi‑Fi on Pocket'}
+                    ? 'Send to Pocket'
+                    : 'Send to Pocket'}
               </button>
             </form>
           </section>
@@ -395,7 +395,7 @@ export function ControlDevicePage() {
           <form className="panel stack control-panel" onSubmit={(e) => void onSaveSettings(e)}>
             <h2 style={{ margin: 0, fontSize: '1.15rem' }}>Settings</h2>
             <p className="muted" style={{ margin: 0 }}>
-              Same values as on-device Settings. Applied when Pocket checks in over Wi‑Fi.
+              The same settings as on Pocket. Changes apply when Pocket next checks in.
             </p>
             <div className="field">
               <label htmlFor="control_lock_message">Lock screen message (optional)</label>

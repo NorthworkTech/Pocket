@@ -135,7 +135,7 @@ async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
       (data && typeof data === 'object' && 'message' in data && typeof (data as { message: unknown }).message === 'string'
         ? (data as { message: string }).message
         : null) ||
-      (res.status === 401 ? 'Sign in again to continue.' : res.status >= 500 ? 'Something went wrong.' : "You're offline or the server is unreachable.")
+      (res.status === 401 ? 'Sign in again to continue.' : res.status >= 500 ? 'Something went wrong. Try again.' : "You're offline or the server is unreachable.")
     const code =
       data && typeof data === 'object' && 'code' in data && typeof (data as { code: unknown }).code === 'string'
         ? (data as { code: string }).code

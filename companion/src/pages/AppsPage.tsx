@@ -8,7 +8,7 @@ import { Group, PageHeader, Row, SkeletonList } from '../components/ui'
 function errorText(err: unknown): string {
   if (isNetworkError(err)) return "You're offline or the server is unreachable."
   if (err instanceof ApiError && err.message) return err.message
-  return 'Something went wrong.'
+  return 'Something went wrong. Try again.'
 }
 
 /** 32×32 P4 icon → data URL (drawn on a canvas so it stays crisp). */
@@ -143,7 +143,7 @@ export function AppsPage() {
                   key={a.id}
                   leading={byId.get(a.id) ? <AppIcon b64={byId.get(a.id)!.icon_pbm_b64} /> : undefined}
                   title={a.name}
-                  detail={a.auth_connected ? byId.get(a.id)?.developer.name : 'Needs you to sign in'}
+                  detail={a.auth_connected ? byId.get(a.id)?.developer.name : 'Sign-in required'}
                   value={
                     a.auth_connected ? (
                       <span className="cell__title--danger">Remove</span>

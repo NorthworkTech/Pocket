@@ -65,7 +65,7 @@ export function DeviceDetailPage() {
       }
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     }
   }
 
@@ -89,7 +89,7 @@ export function DeviceDetailPage() {
       setMsg('Name saved. Pocket picks up the new name on its next check-in.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setBusy(false)
     }
@@ -107,7 +107,7 @@ export function DeviceDetailPage() {
       setMsg('Lock message saved. Pocket picks it up on its next check-in.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setBusy(false)
     }
@@ -122,10 +122,10 @@ export function DeviceDetailPage() {
       setDevice({ ...d, last_seen_at: d.last_seen_at ?? device?.last_seen_at ?? null })
       setVolume(typeof d.volume_percent === 'number' ? d.volume_percent : volume)
       setBrightness(typeof d.brightness_percent === 'number' ? d.brightness_percent : brightness)
-      setMsg('Saved. Pocket picks up volume and brightness on its next check-in (or set them on-device in Settings).')
+      setMsg('Saved. Pocket applies volume and brightness at its next check-in. You can also change them in Settings on Pocket.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setBusy(false)
     }
@@ -145,7 +145,7 @@ export function DeviceDetailPage() {
       setMsg('Parental controls saved. Pocket applies them when online.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Could not save parental controls.')
+      else setError("Couldn't save parental controls.")
     } finally {
       setBusy(false)
     }
@@ -162,12 +162,12 @@ export function DeviceDetailPage() {
     setMsg(null)
     try {
       await api.queueDeviceWifi(id, { ssid: wifiSsid.trim(), password: wifiPassword })
-      setMsg('Wi‑Fi queued. Pocket applies it within about a minute while online — no SoftAP hop.')
+      setMsg("Wi‑Fi sent. Pocket adds it within about a minute while it's online.")
       setWifiSsid('')
       setWifiPassword('')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Could not queue Wi‑Fi.')
+      else setError("Couldn't send Wi‑Fi.")
     } finally {
       setBusy(false)
     }
@@ -182,7 +182,7 @@ export function DeviceDetailPage() {
       navigate('/devices', { replace: true })
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setBusy(false)
       setConfirmUnlink(false)
@@ -195,7 +195,7 @@ export function DeviceDetailPage() {
     : [
         'Linked',
         online ? 'Online' : 'Offline',
-        isEntitled ? 'Cloud active' : 'Cloud not active',
+        isEntitled ? 'Pocket Cloud active' : 'Pocket Cloud inactive',
       ].join(' · ')
 
   return (
@@ -273,7 +273,7 @@ export function DeviceDetailPage() {
           <div className="panel stack">
             <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Volume &amp; brightness</h2>
             <p className="muted" style={{ margin: 0 }}>
-              Sets the same values as Pocket's rotary Settings — no new buttons on the device.
+              The same settings as Settings on Pocket.
             </p>
             <div className="field">
               <label htmlFor="volume_percent">Speaker volume — {volume}%</label>
@@ -299,7 +299,7 @@ export function DeviceDetailPage() {
                 onChange={(e) => setBrightness(Number(e.target.value))}
               />
               <span className="muted" style={{ fontSize: '0.8rem' }}>
-                Lower reads darker/higher-contrast; higher reads lighter on Pocket's e-ink screen.
+                Lower is darker with more contrast. Higher is lighter.
               </span>
             </div>
             <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void onSaveVolumeBrightness()}>
@@ -313,10 +313,9 @@ export function DeviceDetailPage() {
           />
 
           <form className="panel stack" onSubmit={(e) => void onQueueWifi(e)}>
-            <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Add Wi‑Fi in Companion</h2>
+            <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Add a Wi‑Fi network</h2>
             <p className="muted" style={{ margin: 0 }}>
-              Pocket Classic must already be online. We send the network through Pocket Cloud — no join
-              SoftAP / no 192.168.4.1.
+              Pocket Classic must already be online. Companion sends the network through Pocket Cloud.
             </p>
             <div className="field">
               <label htmlFor="wifi_ssid">Network name</label>
@@ -340,7 +339,7 @@ export function DeviceDetailPage() {
               Send to Pocket
             </button>
             <Link className="btn btn-block" to={`/link?add=1&device=${encodeURIComponent(id)}`}>
-              Open full Link flow
+              Set up with Link instead
             </Link>
           </form>
 
@@ -369,7 +368,7 @@ export function DeviceDetailPage() {
                 checked={hidePassShare}
                 onChange={(e) => setHidePassShare(e.target.checked)}
               />
-              Hide Pass share actions
+              Hide sharing for passes
             </label>
             <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
               <input
@@ -390,7 +389,7 @@ export function DeviceDetailPage() {
             </button>
           ) : (
             <div className="panel stack">
-              <p>Unlink this Pocket from your account? Notes on the device stay on the device.</p>
+              <p>Unlink this Pocket from your account? Notes already on Pocket stay there.</p>
               <div className="actions-row">
                 <button type="button" className="btn btn-danger" disabled={busy} onClick={() => void onUnlink()}>
                   Unlink

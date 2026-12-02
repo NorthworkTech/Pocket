@@ -39,9 +39,9 @@ export function HomePage() {
             if (isNetworkError(notesErr) || offline) {
               setError("You're offline or the server is unreachable.")
             } else if (notesErr instanceof ApiError) {
-              setError(notesErr.message || 'Could not load notes.')
+              setError(notesErr.message || "Couldn't load notes.")
             } else {
-              setError('Could not load notes.')
+              setError("Couldn't load notes.")
             }
             setNotes([])
           }
@@ -53,9 +53,9 @@ export function HomePage() {
         if (isNetworkError(err) || offline) {
           setError("You're offline or the server is unreachable.")
         } else if (err instanceof ApiError) {
-          setError(err.message || 'Something went wrong.')
+          setError(err.message || 'Something went wrong. Try again.')
         } else {
-          setError('Something went wrong.')
+          setError('Something went wrong. Try again.')
         }
       } finally {
         if (!cancelled) setLoading(false)

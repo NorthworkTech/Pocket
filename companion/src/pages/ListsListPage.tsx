@@ -29,7 +29,7 @@ export function ListsListPage() {
       setLists(res.lists.filter((l) => !l.deleted_at))
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setLoading(false)
     }
@@ -59,7 +59,7 @@ export function ListsListPage() {
         })
         setError("You're offline or the server is unreachable.")
       } else {
-        setError('Something went wrong.')
+        setError('Something went wrong. Try again.')
       }
     }
   }

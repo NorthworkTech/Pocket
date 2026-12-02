@@ -8,7 +8,7 @@ import { Group, PageHeader, Row, SkeletonList } from '../components/ui'
 function errorText(err: unknown): string {
   if (isNetworkError(err)) return "You're offline or the server is unreachable."
   if (err instanceof ApiError && err.message) return err.message
-  return 'Something went wrong.'
+  return 'Something went wrong. Try again.'
 }
 
 function looksLikeFeedUrl(raw: string): boolean {

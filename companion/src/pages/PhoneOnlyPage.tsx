@@ -73,14 +73,14 @@ export function PhoneOnlyPage() {
         </p>
       </div>
       <p className="muted" style={{ textAlign: 'center', fontSize: '0.875rem' }}>
-        Phone only — scan QR / open this page on your phone
+        Companion works only on phones.
       </p>
       <div className="actions-row" style={{ justifyContent: 'center' }}>
         <Link className="btn btn-ghost" to="/">
           Back to Pocket
         </Link>
         <Link className="btn btn-secondary" to="/login?return_to=%2Fadmin%2F">
-          Owner sign in
+          Owner sign-in
         </Link>
       </div>
     </div>

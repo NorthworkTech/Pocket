@@ -68,7 +68,7 @@ export function WifiSetupPage() {
       setPhase('sent')
     } catch (err) {
       setPhase('error')
-      setError(err instanceof Error ? err.message : 'Could not send Wi‑Fi to Pocket.')
+      setError(err instanceof Error ? err.message : "Couldn't send Wi‑Fi to Pocket.")
     } finally {
       setBusy(false)
     }
@@ -92,14 +92,13 @@ export function WifiSetupPage() {
               <strong>{status?.ap_ssid || 'Pocket-XXXX'}</strong> shown on the device.
             </li>
             <li>
-              Enter the short password shown on Pocket (under the network name). It is not an open
-              network.
+              Enter the password shown on Pocket, below the network name.
             </li>
-            <li>Come back here — this page will continue automatically.</li>
+            <li>Return here. This page continues automatically.</li>
           </ol>
           <p className="muted" style={{ fontSize: '0.9rem' }}>
-            Tip: if your phone shows a “Sign in to network” banner after joining, open it — that also
-            works.
+            If your phone shows a “Sign in to network” banner after you join, you can open it
+            instead.
           </p>
           {error ? (
             <p role="alert" className="muted">
@@ -159,11 +158,11 @@ export function WifiSetupPage() {
       {phase === 'sent' ? (
         <div className="panel stack">
           <p>
-            Sent. Pocket is connecting. Rejoin your normal home Wi‑Fi on this phone, then create your
-            Pocket Cloud account and link the device.
+            Sent. Pocket is connecting. Rejoin your home Wi‑Fi on this phone, then sign in to Pocket
+            Cloud and link your Pocket.
           </p>
           <Link className="btn btn-primary btn-block" to="/login?return_to=/pair">
-            Create account / sign in
+            Sign in or create an account
           </Link>
           <Link className="btn btn-secondary btn-block" to="/pair">
             Link Pocket

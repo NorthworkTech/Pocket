@@ -30,7 +30,7 @@ export function ControlPage() {
       setDevices(res.devices)
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setLoading(false)
     }
@@ -62,16 +62,15 @@ export function ControlPage() {
           <p className="eyebrow">Mac control</p>
           <h1>Control Pocket from your Mac</h1>
           <p className="muted control-lede">
-            Sign in with the same Pocket Cloud account you use in Companion. Add Wi‑Fi networks, rename
-            your device, and tweak settings while Pocket is online — without opening Companion as a
-            desktop app.
+            Sign in with the Pocket Cloud account you use in Companion. Add Wi‑Fi networks, rename
+            your device, and change settings while Pocket is online.
           </p>
           <div className="actions-row">
             <Link className="btn btn-primary" to={`/login?return_to=${encodeURIComponent('/control')}`}>
-              Sign in to control
+              Sign in
             </Link>
             <Link className="btn btn-secondary" to="/get-companion">
-              Download Companion (phone)
+              Get Companion for your phone
             </Link>
           </div>
         </div>
@@ -118,8 +117,8 @@ export function ControlPage() {
         <div className="panel stack control-panel">
           <h2 style={{ margin: 0, fontSize: '1.15rem' }}>No Pocket linked yet</h2>
           <p className="muted" style={{ margin: 0 }}>
-            On the device, finish Wi‑Fi (or skip if already online), open Link, and enter the pairing
-            code here. Same account as Companion.
+            On Pocket, finish Wi‑Fi setup (or skip it if Pocket is already online), open Link, and
+            enter the pairing code here.
           </p>
           <Link className="btn btn-primary" to="/control/link" style={{ alignSelf: 'flex-start' }}>
             Enter pairing code
@@ -152,7 +151,7 @@ export function ControlPage() {
       )}
 
       <p className="footer-note control-footnote">
-        Companion remains phone-only.{' '}
+        Companion works only on your phone.{' '}
         <Link to="/get-companion">Download Companion</Link> for sync and day-to-day use on your phone.
       </p>
     </div>

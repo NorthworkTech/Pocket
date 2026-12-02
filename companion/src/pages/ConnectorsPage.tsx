@@ -26,7 +26,7 @@ export function ConnectorsPage() {
       setConnectors(res.connectors)
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     }
   }
 
@@ -46,14 +46,14 @@ export function ConnectorsPage() {
       window.location.href = url
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
       setBusy(null)
     }
   }
 
   async function onDisconnect(provider: ConnectorProvider) {
     const label = LABELS[provider]
-    if (!window.confirm(`Disconnect ${label}? Copies already saved there stay put.`)) return
+    if (!window.confirm(`Disconnect ${label}? Files already saved there are kept.`)) return
     setBusy(provider)
     setError(null)
     try {
@@ -61,7 +61,7 @@ export function ConnectorsPage() {
       await load()
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setBusy(null)
     }

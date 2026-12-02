@@ -50,7 +50,7 @@ export function AccountPage() {
 
       <Group title="More">
         <Row icon="code" to="/developer" title="Developer" />
-        {user?.is_admin || user?.role === 'admin' ? <Row icon="settings" to="/admin/" title="Pocket Cloud Admin" /> : null}
+        {user?.is_admin || user?.role === 'admin' ? <Row icon="settings" to="/admin/" title="Pocket Cloud admin" /> : null}
         <Row icon="logout" tone="danger" title="Sign out" onClick={() => void onSignOut()} />
       </Group>
     </div>

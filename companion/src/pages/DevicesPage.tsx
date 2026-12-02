@@ -24,7 +24,7 @@ export function DevicesPage() {
       setDevices(res.devices)
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setLoading(false)
     }

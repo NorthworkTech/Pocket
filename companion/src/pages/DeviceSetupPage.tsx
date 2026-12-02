@@ -42,7 +42,7 @@ export function DeviceSetupPage() {
       navigate(`/devices/${id}`, { replace: true })
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setBusy(false)
     }
@@ -52,7 +52,7 @@ export function DeviceSetupPage() {
     e.preventDefault()
     const trimmed = name.trim()
     if (!trimmed) {
-      setError('Enter a name')
+      setError('Enter a name.')
       return
     }
     void save(trimmed)

@@ -93,7 +93,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             : "You're offline or the server is unreachable.",
         )
       } else {
-        setError(err instanceof Error ? err.message : 'Something went wrong.')
+        setError(err instanceof Error ? err.message : 'Something went wrong. Try again.')
       }
     } finally {
       setLoading(false)

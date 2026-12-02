@@ -76,7 +76,7 @@ export function MusicPage() {
       setError(
         sdPresent
           ? `Keep each WAV under ${formatBytes(maxBytes)}.`
-          : `Keep each WAV under ${formatBytes(FALLBACK_INTERNAL)} without an SD card, or put a microSD card in Pocket to unlock up to ${formatBytes(FALLBACK_SD)} — it's detected automatically when Pocket is online.`,
+          : `Keep each WAV under ${formatBytes(FALLBACK_INTERNAL)}, or add a microSD card to Pocket for files up to ${formatBytes(FALLBACK_SD)}. Pocket detects the card when it's online.`,
       )
       return
     }
@@ -111,7 +111,7 @@ export function MusicPage() {
     setError(null)
     try {
       await api.deleteMusic(id)
-      setMsg('Removed from Cloud. Re-sync on Pocket to drop the local copy.')
+      setMsg('Removed from Pocket Cloud. Sync on Pocket to remove it from the device.')
       await load()
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
@@ -138,8 +138,8 @@ export function MusicPage() {
         </span>
         <p className="muted" style={{ fontSize: '0.875rem' }}>
           {sdPresent
-            ? `microSD detected — WAV uploads up to ${formatBytes(maxBytes)}. Sync on Pocket saves them to the card.`
-            : `WAV files under ${formatBytes(FALLBACK_INTERNAL)} fit internal storage. Put a microSD card in Pocket for up to ${formatBytes(FALLBACK_SD)} — Pocket reports it automatically when it's online.`}
+            ? `microSD card detected. WAV files can be up to ${formatBytes(maxBytes)}, and Sync on Pocket saves them to the card.`
+            : `WAV files under ${formatBytes(FALLBACK_INTERNAL)} fit in Pocket's storage. Add a microSD card for files up to ${formatBytes(FALLBACK_SD)}. Pocket detects it when it's online.`}
         </p>
       </div>
 

@@ -57,7 +57,7 @@ export function NotesListPage() {
         })
         setError("You're offline or the server is unreachable.")
       } else {
-        setError('Something went wrong.')
+        setError('Something went wrong. Try again.')
       }
     } finally {
       setCreating(false)

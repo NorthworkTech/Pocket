@@ -37,7 +37,7 @@ export function ListDetailPage() {
       }
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     }
   }
 
@@ -64,9 +64,9 @@ export function ListDetailPage() {
           method: 'PATCH',
           body: payload,
         })
-        setError("Couldn't sync. Will retry.")
+        setError("Couldn't sync. Companion will retry.")
       } else {
-        setError('Something went wrong.')
+        setError('Something went wrong. Try again.')
       }
     }
   }
@@ -113,9 +113,9 @@ export function ListDetailPage() {
           method: 'DELETE',
           body: payload,
         })
-        setError("Couldn't sync. Will retry.")
+        setError("Couldn't sync. Companion will retry.")
       } else {
-        setError('Something went wrong.')
+        setError('Something went wrong. Try again.')
       }
     }
   }
@@ -128,7 +128,7 @@ export function ListDetailPage() {
       setMeta({ shared: list.shared, is_owner: list.is_owner, owner_name: list.owner_name })
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError(err instanceof Error && err.message ? err.message : 'Something went wrong.')
+      else setError(err instanceof Error && err.message ? err.message : 'Something went wrong. Try again.')
     } finally {
       setSharing(false)
     }

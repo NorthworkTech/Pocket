@@ -29,7 +29,7 @@ export function NoteDetailPage() {
       setSync('synced')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     }
   }
 
@@ -61,10 +61,10 @@ export function NoteDetailPage() {
           body: payload,
         })
         setSync('retry')
-        setError("Couldn't sync. Will retry.")
+        setError("Couldn't sync. Companion will retry.")
       } else {
         setSync('retry')
-        setError('Something went wrong.')
+        setError('Something went wrong. Try again.')
       }
     }
   }
@@ -82,9 +82,9 @@ export function NoteDetailPage() {
           method: 'DELETE',
           body: payload,
         })
-        setError("Couldn't sync. Will retry.")
+        setError("Couldn't sync. Companion will retry.")
       } else {
-        setError('Something went wrong.')
+        setError('Something went wrong. Try again.')
       }
     }
   }
@@ -97,7 +97,7 @@ export function NoteDetailPage() {
       setShareMsg('Link created. Anyone with the link can view this note.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     }
   }
 
@@ -118,7 +118,7 @@ export function NoteDetailPage() {
       setShareMsg(null)
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     }
   }
 

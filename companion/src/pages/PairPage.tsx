@@ -76,7 +76,7 @@ export function PairPage() {
           setError(err.message || "We couldn't find that code.")
         }
       } else {
-        setError('Something went wrong.')
+        setError('Something went wrong. Try again.')
       }
     } finally {
       setBusy(false)

@@ -32,9 +32,9 @@ const NAME_RE = /^[\p{L}\p{N} \-']+$/u
 
 export function validateDeviceName(raw: string): string | null {
   const name = raw.trim()
-  if (!name) return 'Enter a name'
-  if (name.length > 20) return 'Name must be 20 characters or fewer'
-  if (!NAME_RE.test(name)) return 'Use letters, numbers, spaces, hyphen, or apostrophe'
+  if (!name) return 'Enter a name.'
+  if (name.length > 20) return 'Use 20 characters or fewer.'
+  if (!NAME_RE.test(name)) return 'Use only letters, numbers, spaces, hyphens, or apostrophes.'
   return null
 }
 

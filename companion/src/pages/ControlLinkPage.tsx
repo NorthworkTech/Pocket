@@ -75,7 +75,7 @@ export function ControlLinkPage() {
           setError(err.message || "We couldn't find that code.")
         }
       } else {
-        setError('Something went wrong.')
+        setError('Something went wrong. Try again.')
       }
     } finally {
       setBusy(false)
@@ -111,9 +111,8 @@ export function ControlLinkPage() {
         <p className="eyebrow">Mac control</p>
         <h1>Link your Pocket</h1>
         <p className="muted control-lede">
-          Same Pocket Cloud pairing as Companion. On the device, open Link and enter the code shown
-          there. Wi‑Fi for a brand-new device is easiest from Companion SoftAP on your phone — after
-          that, add more networks here.
+          On Pocket, open Link and enter the code it shows. For a new Pocket, set up Wi‑Fi from
+          Companion on your phone first, then add more networks here.
         </p>
         {code ? <p className="chip">Code · {code}</p> : null}
       </div>

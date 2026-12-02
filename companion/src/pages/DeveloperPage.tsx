@@ -15,30 +15,29 @@ export function DeveloperPage() {
       <div className="stack-sm">
         <h1>Developer console</h1>
         <p className="muted">
-          Pocket is source-available with a <strong>closed platform</strong>: buyers use the device as
-          shipped. Alternate OSes and casual full custom firmware are out of scope.
+          Pocket is source-available on a <strong>closed platform</strong>: it runs the software it
+          ships with. Other operating systems and custom firmware aren't supported.
         </p>
       </div>
 
       <div className="panel stack">
         <h2 style={{ margin: 0, fontSize: '1.15rem' }}>Approved tweaks</h2>
         <p className="muted" style={{ margin: 0 }}>
-          Extensions and device tweaks go through a developer submission path with review. Think
-          guided surface area — not a free-for-all flash playground.
+          Extensions and device tweaks are submitted by developers and reviewed before they reach
+          Pocket.
         </p>
         <ul className="muted" style={{ margin: 0, paddingLeft: '1.2rem' }}>
-          <li>Describe the change and target (Companion, Cloud, or approved device surface)</li>
-          <li>Submit for review from this console (UI coming)</li>
-          <li>Ship only after approval onto the Pocket platform</li>
+          <li>Describe the change and where it runs (Companion, Pocket Cloud, or Pocket)</li>
+          <li>Submit it for review from this console (coming soon)</li>
+          <li>Ship it to Pocket once it's approved</li>
         </ul>
       </div>
 
       <div className="panel stack" role="status">
-        <p style={{ margin: 0, fontWeight: 600 }}>Submission UI — coming</p>
+        <p style={{ margin: 0, fontWeight: 600 }}>Submissions are coming soon</p>
         <p className="muted" style={{ margin: 0 }}>
-          The approval workflow is not live yet. This page is the stub so product and docs stay honest
-          about the closed platform. Firmware updates for owners remain via official{' '}
-          <code>firmware-latest</code> / OTA — recovery, not open modding.
+          Review isn't available yet. Pocket software updates still come only from the official{' '}
+          <code>firmware-latest</code> release over the air.
         </p>
       </div>
 
@@ -55,7 +54,7 @@ export function DeveloperPage() {
           View source
         </a>
         <Link className="btn btn-ghost" to="/login?return_to=%2Fadmin%2F">
-          Cloud Admin
+          Pocket Cloud admin
         </Link>
       </div>
     </div>

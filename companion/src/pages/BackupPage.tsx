@@ -39,7 +39,7 @@ export function BackupPage() {
       setDevices(list.devices)
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setLoading(false)
     }
@@ -59,7 +59,7 @@ export function BackupPage() {
       setMsg(`${d.device_name || 'Pocket'} will back up the next time it checks in.`)
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setBusy(false)
     }
@@ -75,7 +75,7 @@ export function BackupPage() {
       await load()
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setBusy(false)
     }
@@ -89,7 +89,7 @@ export function BackupPage() {
       window.location.href = url
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError('Something went wrong.')
+      else setError('Something went wrong. Try again.')
     } finally {
       setBusy(false)
     }
@@ -118,7 +118,7 @@ export function BackupPage() {
       <PageHeader
         title="Backup"
         back={{ to: '/account', label: 'Account' }}
-        subtitle="Notes and Lists are always kept in Pocket Cloud. Backups add your Pocket's settings, alarms and reading places — a new Pocket offers to restore them during setup."
+        subtitle="Notes and Lists are always kept in Pocket Cloud. Backups add your Pocket's settings, alarms, and reading places, and a new Pocket offers to restore them during setup."
       />
 
       {error ? <ErrorState message={error} onRetry={() => void load()} /> : null}
@@ -140,7 +140,7 @@ export function BackupPage() {
             </Group>
           ) : (
             <EmptyState icon="backup" title="No Pocket backup yet">
-              Pocket backs itself up to Pocket Cloud. Ask for one below and it happens at its next check-in.
+              Pocket backs up to Pocket Cloud. Request a backup below and it runs at the next check-in.
             </EmptyState>
           )}
 
@@ -196,7 +196,7 @@ export function BackupPage() {
 
       {confirmId ? (
         <div className="panel stack" role="alertdialog" aria-label="Restore snapshot">
-          <p>Restore replaces Cloud Notes &amp; Lists with this snapshot. Pocket syncs after the restore.</p>
+          <p>Restoring replaces your Notes &amp; Lists in Pocket Cloud with this snapshot. Pocket syncs afterward.</p>
           <div className="actions-row">
             <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void onRestore(confirmId)}>
               Restore

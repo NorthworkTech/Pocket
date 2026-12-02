@@ -105,7 +105,7 @@ const TABS: { id: Tab; label: string }[] = [
 ]
 
 export function AdminPage() {
-  useDocumentTitle('Pocket Cloud Admin')
+  useDocumentTitle('Pocket Cloud admin')
   const { user, loading: authLoading, isAuthenticated } = useAuth()
   const [tab, setTab] = useState<Tab>('overview')
   const [error, setError] = useState<string | null>(null)
@@ -141,7 +141,7 @@ export function AdminPage() {
     if (err instanceof ApiError && err.status === 403) setError('Admin access required.')
     else if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
     else if (err instanceof ApiError) setError(err.message)
-    else setError('Something went wrong.')
+    else setError('Something went wrong. Try again.')
   }
 
   const loadOverview = useCallback(async () => {
@@ -227,7 +227,7 @@ export function AdminPage() {
   if (!isAdmin) {
     return (
       <div className="page stack">
-        <h1>Pocket Cloud Admin</h1>
+        <h1>Pocket Cloud admin</h1>
         <p className="muted">This area is only for Pocket Cloud admins.</p>
         <Link className="btn btn-secondary" to="/home">
           Back home
