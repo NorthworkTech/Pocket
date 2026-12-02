@@ -201,7 +201,7 @@ const char* join_reason_text(uint8_t r) {
     case 0:
       return "Pocket couldn't join that network in time.";
     case 201:  // NO_AP_FOUND
-      return "Pocket can't see that network. Move closer, or check it's 2.4 GHz.";
+      return "Pocket can't find that network. Move closer or check it's 2.4 GHz.";
     case 2:    // AUTH_EXPIRE
     case 15:   // 4WAY_HANDSHAKE_TIMEOUT
     case 202:  // AUTH_FAIL
@@ -210,7 +210,7 @@ const char* join_reason_text(uint8_t r) {
     case 211:  // NO_AP_FOUND_IN_AUTHMODE_THRESHOLD
       return "That password didn't work. Check it and try again.";
     case 203:  // ASSOC_FAIL
-      return "The router turned Pocket away. Try again in a moment.";
+      return "The router refused Pocket. Try again in a moment.";
     default:
       return "Pocket couldn't join that network. Try again.";
   }
@@ -329,16 +329,16 @@ button.sec{background:#fff;color:#111;border:1px solid #ccc}
 a.back{display:inline-block;margin-top:1rem;color:#111;font-weight:600}
 </style></head><body>
 <h1>Pocket Classic</h1>
-<p id="blurb">Send a network so Pocket can get online.</p>
+<p id="blurb">Choose a network for Pocket to join.</p>
 <div class="modes">
 <button type="button" id="modeHome" class="sec">Home Wi‑Fi</button>
 <button type="button" id="modePhone">Use phone data</button>
 </div>
-<p class="hint" id="hint">Home router: pick your usual network. Phone data: use this phone’s Personal Hotspot.</p>
+<p class="hint" id="hint">Home Wi‑Fi: choose your usual network. Phone data: use this phone’s Personal Hotspot.</p>
 <label for="ssid" id="ssidLabel">Network</label>
 <select id="ssid"></select>
-<input id="ssidManual" type="text" placeholder="Or type hotspot name" style="display:none;margin-top:.5rem"/>
-<button type="button" id="toggleManual" class="sec">Type name instead</button>
+<input id="ssidManual" type="text" placeholder="Or enter a network name" style="display:none;margin-top:.5rem"/>
+<button type="button" id="toggleManual" class="sec">Enter name instead</button>
 <label for="password" id="passLabel">Password</label>
 <input id="password" type="password" autocomplete="current-password"/>
 <button id="go" type="button">Connect Pocket</button>
@@ -368,7 +368,7 @@ function setMode(isPhone){
     ?'Choose this phone’s <strong>Personal Hotspot</strong> so Pocket uses cell data.'
     :'Choose your <strong>home network</strong>.';
   document.getElementById('hint').textContent=phone
-    ?'After Connect: leave Pocket Wi‑Fi and turn Personal Hotspot back on.'
+    ?'After connecting, leave the Pocket network and turn Personal Hotspot back on.'
     :'Pocket joins the network. When it shows a pairing code, open Pocket Companion.';
   document.getElementById('ssidLabel').textContent=phone?'Personal Hotspot':'Home network';
   document.getElementById('passLabel').textContent=phone?'Hotspot password':'Password';
@@ -404,7 +404,7 @@ document.getElementById('toggleManual').onclick=()=>{
   const show=manual.style.display==='none';
   manual.style.display=show?'block':'none';
   sel.style.display=show?'none':'block';
-  document.getElementById('toggleManual').textContent=show?'Pick from list':'Type name instead';
+  document.getElementById('toggleManual').textContent=show?'Choose from list':'Enter name instead';
 };
 async function sendWifi(){
   msg.textContent='Sending…';
@@ -414,11 +414,11 @@ async function sendWifi(){
     const body={ssid,password:document.getElementById('password').value};
     const res=await fetch('/api/wifi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     const j=await res.json();
-    if(!res.ok){msg.textContent=j.message||'Could not send.';return false;}
+    if(!res.ok){msg.textContent=j.message||'Couldn\'t send. Try again.';return false;}
     msg.textContent='Pocket is joining '+ssid+'…';
     watchJoin(ssid);
     return true;
-  }catch(e){msg.textContent='Send failed. Stay on the Pocket Wi‑Fi and try again.';return false;}
+  }catch(e){msg.textContent='Couldn\'t send. Stay on the Pocket network and try again.';return false;}
 }
 function done(html){msg.innerHTML=html;document.getElementById('go').disabled=false;}
 async function watchJoin(ssid){
@@ -447,7 +447,7 @@ async function watchJoin(ssid){
       return;
     }
   }
-  done('Still waiting on Pocket. Check its screen — it shows what happened.');
+  done('Still waiting for Pocket. Check its screen for details.');
 }
 async function load(){
   try{
@@ -455,15 +455,15 @@ async function load(){
     const sc=await fetch('/api/scan').then(r=>r.json());
     window._nets=sc.networks||[];
     window._pref=st.preferred_ssid||'';
-    if(!window._nets.length){msg.textContent='No networks found. Type a name.';manual.style.display='block';sel.style.display='none';}
+    if(!window._nets.length){msg.textContent='No networks found. Enter a network name.';manual.style.display='block';sel.style.display='none';}
     setMode(phone);
     if(preSsid){
       msg.textContent='Sending network from Pocket Companion…';
       await sendWifi();
       return;
     }
-    msg.textContent=phone?'Enter hotspot password, then Connect Pocket.':'Enter the Wi‑Fi password, then Connect Pocket.';
-  }catch(e){msg.textContent='Could not reach Pocket. Stay joined to the Pocket Wi‑Fi network.';}
+    msg.textContent=phone?'Enter the hotspot password, then tap Connect Pocket.':'Enter the Wi‑Fi password, then tap Connect Pocket.';
+  }catch(e){msg.textContent='Couldn\'t reach Pocket. Stay connected to the Pocket network.';}
 }
 document.getElementById('go').onclick=()=>void sendWifi();
 load();

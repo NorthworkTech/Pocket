@@ -203,7 +203,7 @@ void App::render_settings() {
     focus_.count = 3;
     for (int i = 0; i < 3; ++i) ui::row(canvas_, row_y(kListTop, i), rows[i], i == focus_.index);
     canvas_.draw_text_wrapped(kSideMargin, row_y(kListTop, 3) + 4, kContentW, kWrapGap,
-                              "Pocket already cleans the screen on every screen change and when you pause. Turn this "
+                              "Pocket already refreshes the screen with every change and when you pause. Turn this "
                               "on only if you still notice faint ghosting.",
                               Canvas::TextRole::Caption, Gray::G0);
     return;
@@ -243,7 +243,7 @@ void App::render_settings() {
     y = ui::kv(canvas_, y, "Companion", cfg_.companion_linked ? "Linked" : "Not linked");
     canvas_.draw_text_wrapped(kSideMargin, y, kContentW, kWrapGap,
                               wifi_.connected() ? "Sync Notes, Lists, Music and Reading with your phone."
-                                                : "Offline \xE2\x80\x94 everything stays on Pocket until Wi-Fi returns.",
+                                                : "Offline. Everything stays on Pocket until Wi-Fi returns.",
                               Canvas::TextRole::Secondary, Gray::G0);
     const int top = kListTop + 180;
     focus_.count = 3;
@@ -313,8 +313,8 @@ void App::render_settings() {
     for (int i = 0; i < 6; ++i) ui::row(canvas_, row_y(kListTop, i), rows[i], i == focus_.index);
     const char* mic = ptt_active_                ? "Listening\xE2\x80\xA6 release to finish."
                       : mic_last_level_ < 0      ? "Hold the back button to test the microphone."
-                      : mic_last_ok_             ? "Microphone OK \xE2\x80\x94 sound picked up."
-                                                 : "No sound detected \xE2\x80\x94 check the microphone.";
+                      : mic_last_ok_             ? "Microphone is working."
+                                                 : "No sound detected. Check the microphone.";
     ui::section(canvas_, row_y(kListTop, 6) + 8, "Microphone");
     canvas_.draw_text_wrapped(kSideMargin, row_y(kListTop, 6) + 42, kContentW, kWrapGap, mic,
                               Canvas::TextRole::Secondary, Gray::G0);
@@ -913,7 +913,7 @@ void App::handle_settings(InputEvent e) {
       settings_move_focus(e == InputEvent::Down ? 1 : -1);
     } else if (e == InputEvent::Select) {
       if (!wifi_.connected()) {
-        error_msg_ = "Connect to Wi‑Fi for Cloud and Companion Link.";
+        error_msg_ = "Connect to Wi-Fi to continue.";
         error_until_ms_ = now_ms_ + 3000;
         mark_content_dirty();
         return;

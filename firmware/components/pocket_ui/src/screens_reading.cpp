@@ -227,7 +227,7 @@ void App::reading_sync_from_cloud() {
     return;
   }
   if (!storage_ || !storage_->book_ensure_root()) {
-    reading_status_ = "No storage (need SD or free internal).";
+    reading_status_ = "Not enough storage. Add an SD card.";
     return;
   }
   const std::string root = storage_->book_root();
@@ -242,7 +242,7 @@ void App::reading_sync_from_cloud() {
   if (!parse_books_list(json, remote)) {
     // Never treat a garbled reply as "library is empty" — that would delete books.
     reading_load_local();
-    reading_status_ = "Pocket Cloud sent an unexpected reply Â· showing books on Pocket";
+    reading_status_ = "Pocket Cloud sent an unexpected reply \xC2\xB7 showing books on Pocket";
     return;
   }
   const std::vector<IndexEntry> old_idx = read_index(root);
@@ -289,7 +289,7 @@ void App::reading_sync_from_cloud() {
   if (failed) {
     reading_status_ = failed == 1 ? fail_msg : std::to_string(failed) + " books couldn't download.";
   } else {
-    reading_status_ = books_.empty() ? "Library empty \xE2\x80\x94 add books in Companion."
+    reading_status_ = books_.empty() ? "Library empty. Add books in Companion."
                                      : "Up to date \xC2\xB7 " + std::to_string(books_.size()) +
                                            (books_.size() == 1 ? " book" : " books");
   }
@@ -372,7 +372,7 @@ void App::reading_open_book(int index) {
   if (index < 0 || index >= static_cast<int>(books_.size())) return;
   const auto& b = books_[index];
   if (b.local_path.empty()) {
-    reading_status_ = wifi_.connected() ? "Sync first." : "Needs a local file — Sync over Wi‑Fi.";
+    reading_status_ = wifi_.connected() ? "Sync first." : "Not on Pocket yet. Sync on Wi-Fi.";
     mark_content_dirty();
     return;
   }

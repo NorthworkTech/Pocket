@@ -1774,12 +1774,12 @@ void App::handle_lock(InputEvent e) {
     mic_capturing_ = false;
     const MicCaptureResult cap = audio_->stop_capture();
     if (cap.ok && !cap.pcm.empty() && queue_offline_dictation(cap.pcm, /*open_note=*/false)) {
-      lock_flash_ = wifi_.connected() ? "Voice note saved \xE2\x80\x94 it will appear in Notes"
+      lock_flash_ = wifi_.connected() ? "Voice note saved to Notes."
                                       : "Voice note saved \xE2\x80\x94 transcribes on Wi-Fi";
       last_pending_stt_ms_ = 0;  // transcribe soon if online
       play_sound(SoundId::Success);
     } else {
-      lock_flash_ = "Didn't catch that \xE2\x80\x94 hold and speak closer";
+      lock_flash_ = "Didn't catch that. Hold and speak closer.";
       play_sound(SoundId::Attention);
     }
     error_msg_.clear();  // the lock face says it; no toast later on another screen

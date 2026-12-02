@@ -248,7 +248,7 @@ void App::render_onboarding() {
       canvas_.draw_text_centered(kCanvasW / 2, cy, "or enter this code at", Canvas::TextRole::Caption, Gray::G0);
       centered(canvas_, cy + 24, companion_display_origin() + "/link", Canvas::TextRole::Secondary);
       centered(canvas_, cy + 58, spaced.empty() ? std::string("\xE2\x80\x94") : spaced, Canvas::TextRole::WordMark);
-      const char* status = pair_status_ == "expired"   ? "Code expired \xE2\x80\x94 get a new one below"
+      const char* status = pair_status_ == "expired"   ? "Code expired. Get a new one below."
                            : pair_status_ == "claimed" ? "Linked"
                                                        : "Expires in 10 minutes";
       canvas_.draw_text_centered(kCanvasW / 2, cy + 110, status, Canvas::TextRole::Caption, Gray::G0);
@@ -811,7 +811,7 @@ void App::handle_onboarding(InputEvent e) {
       mic_last_level_ = r.ok ? r.level_percent : -1;
       mic_last_ok_ = r.ok && r.level_percent >= 6;
       mic_result_ = !r.ok ? "Mic needs real hardware to test."
-                          : (mic_last_ok_ ? "Mic OK — picked up sound" : "No sound detected — try again");
+                          : (mic_last_ok_ ? "Mic OK. Sound detected." : "No sound detected. Try again.");
       mark_content_dirty();
     } else {
       focus_.count = 2;

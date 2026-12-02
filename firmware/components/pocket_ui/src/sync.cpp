@@ -200,13 +200,13 @@ bool App::cloud_sync(bool show_progress) {
   }
   JsonValue root;
   if (status != 200 || resp.empty() || !json_parse(resp, root) || !root.is_object()) {
-    sync_status_ = "Couldn't sync \xC2\xB7 will retry.";
+    sync_status_ = "Couldn't sync. Will retry.";
     return false;
   }
   const JsonValue* rnotes = root.get("notes");
   const JsonValue* rlists = root.get("lists");
   if (!rnotes || !rnotes->is_array() || !rlists || !rlists->is_array()) {
-    sync_status_ = "Couldn't sync \xC2\xB7 will retry.";
+    sync_status_ = "Couldn't sync. Will retry.";
     return false;
   }
 

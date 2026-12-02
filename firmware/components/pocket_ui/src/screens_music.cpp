@@ -103,14 +103,14 @@ void App::music_sync_from_cloud() {
   if (!wifi_.connected()) {
     music_load_local();
     if (music_tracks_.empty())
-      music_status_ = "Sync needs Wi‑Fi. Local tracks still play offline.";
+      music_status_ = "Sync needs Wi-Fi. Local tracks still play offline.";
     else
       music_status_ = "Offline · " + std::to_string(music_tracks_.size()) + " local";
     return;
   }
   show_status("Syncing music\xE2\x80\xA6");
   if (!storage_ || !storage_->music_ensure_root()) {
-    music_status_ = "No storage (need SD or free internal).";
+    music_status_ = "Not enough storage. Add an SD card.";
     return;
   }
   const std::string root = storage_->music_root();
@@ -126,7 +126,7 @@ void App::music_sync_from_cloud() {
   parse_music_list(json, remote);
   if (remote.empty() && json.find('[') != std::string::npos) {
     music_tracks_.clear();
-    music_status_ = "Library empty — upload in Companion.";
+    music_status_ = "No music yet. Add it in Companion.";
     return;
   }
   std::vector<MusicTrack> local;
@@ -158,7 +158,7 @@ void App::music_sync_from_cloud() {
     show_status("Downloading \xE2\x80\x9C" + t.title + "\xE2\x80\x9D\xE2\x80\xA6");
     int64_t got = 0;
     if (!cloud_.download_to_file("music", cfg_.device_id, t.id, path, on_sd ? 0 : kInternalMax, &got)) {
-      music_status_ = "Download failed for " + t.title;
+      music_status_ = "Couldn't download " + t.title;
       continue;
     }
     t.local_path = path;
@@ -287,7 +287,7 @@ void App::handle_music(InputEvent e) {
       music_index_ = focus_.index;
       const auto& t = music_tracks_[music_index_];
       if (t.local_path.empty()) {
-        music_status_ = wifi_.connected() ? "Sync first." : "Needs a local file — Sync over Wi‑Fi.";
+        music_status_ = wifi_.connected() ? "Sync first." : "Not on Pocket yet. Sync on Wi-Fi.";
         mark_content_dirty();
         return;
       }
@@ -297,7 +297,7 @@ void App::handle_music(InputEvent e) {
         nav_.push(ScreenId::MusicNowPlaying);
         after_nav();
       } else {
-        music_status_ = "Couldn't play (need WAV).";
+        music_status_ = "Couldn't play. WAV only.";
         mark_content_dirty();
       }
     } else if (focus_.index == n) {

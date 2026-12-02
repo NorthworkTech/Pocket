@@ -150,7 +150,7 @@ std::string EspCloud::create_pair_session(const std::string& device_id) {
     } else if (status >= 500) {
       last_error_ = "Pocket Cloud is having trouble right now.";
     } else {
-      last_error_ = "Pocket Cloud answered with an error (" + std::to_string(status) + ").";
+      last_error_ = "Pocket Cloud returned an error (" + std::to_string(status) + ").";
     }
     return {};
   }

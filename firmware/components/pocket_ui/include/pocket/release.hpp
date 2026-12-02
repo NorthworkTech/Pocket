@@ -6,9 +6,9 @@ inline constexpr const char* kOsVersion = "2.5.0";
 inline constexpr const char* kOsDisplayName = "PocketOS 2.5";
 inline constexpr int kReleaseNoteCount = 4;
 inline constexpr const char* kReleaseNotes[] = {
-    "Apps from Northwork: add them in Pocket Companion (Account \xE2" "\x86" "\x92" " Apps) and they appear on Home.",
-    "Apps with a daily line show it on Today.",
-    "Wallpapers from northwork.app, with a live clock on your lock screen.",
-    "Your Pocket has its own private key for Pocket Cloud.",
+    "Apps from Northwork. Add them in Pocket Companion (Account \xE2" "\x86" "\x92" " Apps) to see them on Home.",
+    "Today shows a daily line from apps that offer one.",
+    "Wallpapers from northwork.app, with a live clock on the lock screen.",
+    "Pocket now uses its own private key with Pocket Cloud.",
 };
 }  // namespace pocket

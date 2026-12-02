@@ -259,13 +259,13 @@ bool App::save_pending_pcm(const std::vector<uint8_t>& pcm, std::string* out_nam
   const std::string path = dir + "/" + name;
   std::ofstream out(path, std::ios::binary | std::ios::trunc);
   if (!out) {
-    error_msg_ = "Couldn't save voice clip.";
+    error_msg_ = "Couldn't save the clip.";
     error_until_ms_ = now_ms_ + 3000;
     return false;
   }
   out.write(reinterpret_cast<const char*>(pcm.data()), static_cast<std::streamsize>(pcm.size()));
   if (!out) {
-    error_msg_ = "Couldn't save voice clip.";
+    error_msg_ = "Couldn't save the clip.";
     error_until_ms_ = now_ms_ + 3000;
     ::unlink(path.c_str());
     return false;
@@ -378,8 +378,8 @@ bool App::queue_offline_dictation(const std::vector<uint8_t>& pcm, bool open_not
       it.pending_pcm = name;
       it.text = kVoicePendingText;
       save_local_lists();
-      error_msg_ = wifi_.connected() ? "Replaced clip — will retry transcription."
-                                     : "Replaced clip — text when online.";
+      error_msg_ = wifi_.connected() ? "Clip replaced. Will transcribe again."
+                                     : "Clip replaced. Text when online.";
       error_until_ms_ = now_ms_ + 3500;
       mark_content_dirty();
       return true;
@@ -392,7 +392,7 @@ bool App::queue_offline_dictation(const std::vector<uint8_t>& pcm, bool open_not
     it.pending_pcm = name;
     L.items.push_back(it);
     save_local_lists();
-    error_msg_ = "Audio saved — it will transcribe when connected to Wi-Fi.";
+    error_msg_ = "Audio saved. Text appears once you're on Wi-Fi.";
     error_until_ms_ = now_ms_ + 3500;
     return true;
   }
@@ -412,7 +412,7 @@ bool App::queue_offline_dictation(const std::vector<uint8_t>& pcm, bool open_not
       extra.created_at = extra.updated_at = now_ms_;
       data_.notes.push_back(extra);
       save_local_notes();
-      error_msg_ = "Saved as a new note \xE2\x80\x94 text when online.";
+      error_msg_ = "Saved as a new note. Text when online.";
       error_until_ms_ = now_ms_ + 3500;
       mark_content_dirty();
       return true;
@@ -432,8 +432,8 @@ bool App::queue_offline_dictation(const std::vector<uint8_t>& pcm, bool open_not
       }
       n.updated_at = now_ms_;
       save_local_notes();
-      error_msg_ = wifi_.connected() ? "Replaced clip — will retry transcription."
-                                     : "Replaced clip — text when online.";
+      error_msg_ = wifi_.connected() ? "Clip replaced. Will transcribe again."
+                                     : "Clip replaced. Text when online.";
       error_until_ms_ = now_ms_ + 3500;
       mark_content_dirty();
       return true;
@@ -446,7 +446,7 @@ bool App::queue_offline_dictation(const std::vector<uint8_t>& pcm, bool open_not
     n.updated_at = now_ms_;
     if (n.title == "Note" || n.title.empty()) n.title = "Voice note";
     save_local_notes();
-    error_msg_ = "Audio saved — it will transcribe when connected to Wi-Fi.";
+    error_msg_ = "Audio saved. Text appears once you're on Wi-Fi.";
     error_until_ms_ = now_ms_ + 3500;
     return true;
   }
@@ -466,7 +466,7 @@ bool App::queue_offline_dictation(const std::vector<uint8_t>& pcm, bool open_not
   note_page_ = 0;
   nav_.replace(ScreenId::NotesDetail);
   after_nav();
-  error_msg_ = "Audio saved — it will transcribe when connected to Wi-Fi.";
+  error_msg_ = "Audio saved. Text appears once you're on Wi-Fi.";
   error_until_ms_ = now_ms_ + 3500;
   return true;
 }
@@ -523,7 +523,7 @@ void App::flush_pending_dictation() {
         n.updated_at = now_ms_;
         notes_changed = true;
       } else {
-        error_msg_ = "Couldn't transcribe \xE2\x80\x94 hold to re-record.";
+        error_msg_ = "Couldn't transcribe. Hold to re-record.";
         error_until_ms_ = now_ms_ + 3500;
         mark_content_dirty();
       }
@@ -576,7 +576,7 @@ void App::flush_pending_dictation() {
           it.text = "(Couldn't transcribe this voice clip)";
           lists_changed = true;
         } else {
-          error_msg_ = "Couldn't transcribe \xE2\x80\x94 hold to re-record.";
+          error_msg_ = "Couldn't transcribe. Hold to re-record.";
           error_until_ms_ = now_ms_ + 3500;
           mark_content_dirty();
         }
@@ -752,7 +752,7 @@ int App::weather_display_temp(int v) const {
 void App::weather_refresh() {
   error_msg_.clear();
   if (!wifi_.connected()) {
-    error_msg_ = "You're offline \xE2\x80\x94 showing the saved forecast.";
+    error_msg_ = "You're offline. Showing the saved forecast.";
     error_until_ms_ = now_ms_ + 3500;
     transient_error_armed_ = true;
     mark_content_dirty();
@@ -766,7 +766,7 @@ void App::weather_refresh() {
   }
   show_status("Updating the forecast\xE2\x80\xA6");
   if (!weather_fetch_forecast()) {
-    error_msg_ = "Couldn't refresh the forecast.";
+    error_msg_ = "Couldn't update the forecast.";
     error_until_ms_ = now_ms_ + 3500;
     transient_error_armed_ = true;
   }
@@ -818,7 +818,7 @@ void App::render_notes() {
       if (n.body.empty()) {
         canvas_.draw_text_wrapped(kSideMargin, kListTop, kContentW, kWrapGap,
                                   wifi_.connected() ? "Empty note. Hold the back button to dictate."
-                                                    : "Empty note. Hold to capture a voice clip; text needs Wi-Fi.",
+                                                    : "Empty note. Hold to record a voice clip. Text needs Wi-Fi.",
                                   Canvas::TextRole::Secondary, Gray::G0);
       } else {
         // Page the body so long notes never run under the actions.
@@ -839,8 +839,8 @@ void App::render_notes() {
         }
         if (!n.pending_pcm.empty()) {
           canvas_.draw_text_wrapped(kSideMargin, bottom_action_y(note_pages_ > 1 ? 2 : 1) - 64, kContentW, kWrapGap,
-                                    wifi_.connected() ? "Still waiting for the transcript \xE2\x80\x94 hold to re-record."
-                                                      : "Audio recording saved \xE2\x80\x94 it will transcribe on Wi-Fi.",
+                                    wifi_.connected() ? "Still waiting for the transcript. Hold to re-record."
+                                                      : "Audio saved. Text appears once you're on Wi-Fi.",
                                     Canvas::TextRole::Caption, Gray::G0);
         }
       }
@@ -980,7 +980,7 @@ void App::handle_notes(InputEvent e) {
     mic_capturing_ = false;
     const MicCaptureResult cap = audio_ ? audio_->stop_capture() : MicCaptureResult{};
     if (!cap.ok || cap.pcm.empty()) {
-      error_msg_ = "Couldn't hear anything. Hold closer and try again.";
+      error_msg_ = "Couldn't hear anything. Move closer and try again.";
       error_until_ms_ = now_ms_ + 3000;
       mark_content_dirty();
       return;
@@ -996,14 +996,14 @@ void App::handle_notes(InputEvent e) {
     if (t.size() == 1 && t[0] == '\x01') {
       // Online but STT unreachable — still keep the clip so it isn't lost.
       if (queue_offline_dictation(cap.pcm)) {
-        error_msg_ = "Speech service unreachable — clip saved for retry.";
+        error_msg_ = "Transcription unavailable. Clip saved for later.";
         error_until_ms_ = now_ms_ + 3500;
       }
       mark_content_dirty();
       return;
     }
     if (t.empty()) {
-      error_msg_ = "Couldn't hear anything. Hold closer and try again.";
+      error_msg_ = "Couldn't hear anything. Move closer and try again.";
       error_until_ms_ = now_ms_ + 3000;
       mark_content_dirty();
       return;
@@ -1183,7 +1183,7 @@ void App::render_pass() {
   }
   if (data_.passes.empty()) {
     ui::empty_state(canvas_, Icon::Pass, "No passes yet",
-                    wifi_.connected() ? "Add boarding passes and tickets in Companion. They sync while online."
+                    wifi_.connected() ? "Add boarding passes and tickets in Companion. They sync when online."
                                       : "Saved passes still open offline. Add new ones when online.",
                     360);
   } else {
