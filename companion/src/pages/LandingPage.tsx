@@ -465,7 +465,7 @@ function LegacyLandingPage() {
           <h2 className="landing-section__title">Pocket Cloud</h2>
           <p className="landing-section__lede">
             Optional sync for Notes, Lists, Music, Reading, backup, and connectors —{' '}
-            <strong>$3.99 a month</strong> with a 7-day free trial. Pocket works offline without it.
+            <strong>$2.99 a month</strong> with a 7-day free trial. Pocket works offline without it.
             Manage everything in Companion on your phone.
           </p>
           <div className="landing-hero__ctas">

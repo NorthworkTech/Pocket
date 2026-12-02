@@ -50,7 +50,7 @@ Add under **Repo → Settings → Secrets and variables → Actions**.
 | `PUBLIC_BASE_URL` | Cloud runtime | Cloud public origin |
 | `STRIPE_SECRET_KEY` | Cloud runtime (optional) | Unset = mock billing |
 | `STRIPE_WEBHOOK_SECRET` | Cloud runtime (optional) | Live webhooks |
-| `STRIPE_PRICE_MONTHLY_ID` | Cloud runtime (optional) | Monthly $3.99 Price |
+| `STRIPE_PRICE_MONTHLY_ID` | Cloud runtime (optional) | Monthly $2.99 Price |
 
 Full Stripe Dashboard setup (product, webhook, portal, redirects): see [`docs/stripe-setup.md`](./stripe-setup.md).
 

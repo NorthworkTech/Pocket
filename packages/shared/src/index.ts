@@ -51,4 +51,4 @@ export type PairSessionStatus = "pending" | "claimed" | "expired";
 
 /** Product subscription name — never "Connect". */
 export const POCKET_CLOUD_PRODUCT_NAME = "Pocket Cloud" as const;
-export const POCKET_CLOUD_MONTHLY_CENTS = 399 as const;
+export const POCKET_CLOUD_MONTHLY_CENTS = 299 as const;

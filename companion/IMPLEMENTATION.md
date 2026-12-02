@@ -18,7 +18,7 @@ Implements **Part D — Companion PWA Specification v1.0** under `/workspace/com
 | `pwa.devices.detail` | `/devices/:id` | Done — rename ≤20, unlink; no PIN |
 | `pwa.device.setup_name` | `/devices/:id/setup` | Done — Name your Pocket |
 | `pwa.pair` | `/pair` | Done — claim + expiry copy; auth + `return_to` |
-| `pwa.billing` | `/billing` | Done — $3.99/mo, 7 days free, yearly Coming soon |
+| `pwa.billing` | `/billing` | Done — $2.99/mo, 7 days free, yearly Coming soon |
 | `pwa.billing.success` | `/billing/success` | Done |
 | `pwa.billing.cancel` | `/billing/cancel` | Done |
 | `pwa.connectors` | `/connectors` | Done — headline exact; Drive/Dropbox/OneDrive |

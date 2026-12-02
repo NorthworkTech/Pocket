@@ -22,7 +22,7 @@ billingRoutes.get("/catalog", (c) => {
       amount_cents: MONTHLY_AMOUNT_CENTS,
       currency: "usd",
       interval: "month",
-      display: "$3.99/mo",
+      display: "$2.99/mo",
     },
     trial_days: 7,
     yearly: null,

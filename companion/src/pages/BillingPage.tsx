@@ -74,9 +74,9 @@ export function BillingPage() {
           ) : null}
         </div>
         <p className="hero-price">
-          $3.99<span style={{ fontSize: '1rem', fontWeight: 500, opacity: 0.8 }}> / month</span>
+          $2.99<span style={{ fontSize: '1rem', fontWeight: 500, opacity: 0.8 }}> / month</span>
         </p>
-        {trialAvailable ? <p className="muted">7 days free, then $3.99 a month. Cancel anytime.</p> : <p className="muted">Cancel anytime. Prices in USD.</p>}
+        {trialAvailable ? <p className="muted">7 days free, then $2.99 a month. Cancel anytime.</p> : <p className="muted">Cancel anytime. Prices in USD.</p>}
         <div className="actions">
           {!isEntitled || isLapsed || trialAvailable ? (
             <button type="button" className="btn btn-primary btn-block" disabled={busy} onClick={() => void startCheckout()}>

@@ -248,7 +248,7 @@ void App::render_settings() {
     const int top = kListTop + 180;
     focus_.count = 3;
     const Row acts[3] = {{"Start free trial", RowKind::Action},
-                         {"Subscribe", RowKind::Value, "$3.99 / month"},
+                         {"Subscribe", RowKind::Value, "$2.99 / month"},
                          {"Link Companion", RowKind::Nav, {}, false, Icon::Phone, true}};
     for (int i = 0; i < 3; ++i) ui::row(canvas_, row_y(top, i), acts[i], i == focus_.index);
     canvas_.draw_text_wrapped(kSideMargin, row_y(top, 3) + 8, kContentW, kWrapGap,

@@ -221,7 +221,7 @@ export function HomePage() {
               </Link>
             )}
             <span className="muted" style={{ fontSize: '0.875rem' }}>
-              $3.99 / month
+              $2.99 / month
             </span>
           </div>
         </section>

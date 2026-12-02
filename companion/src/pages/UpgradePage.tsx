@@ -79,7 +79,7 @@ export function UpgradePage() {
             </button>
           ) : (
             <button type="button" className="btn btn-primary btn-block" disabled={busy} onClick={() => void startCheckout()}>
-              Subscribe — $3.99 / month
+              Subscribe — $2.99 / month
             </button>
           )}
         </div>

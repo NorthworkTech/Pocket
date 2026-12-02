@@ -1,6 +1,6 @@
 # Pocket Cloud API
 
-Backend for **Pocket Cloud** ($3.99/mo) — magic-link auth, device pairing, entitlement, Notes/Lists LWW sync, backups, share links, Stripe billing, and connector stubs.
+Backend for **Pocket Cloud** ($2.99/mo) — magic-link auth, device pairing, entitlement, Notes/Lists LWW sync, backups, share links, Stripe billing, and connector stubs.
 
 Default listen: `http://localhost:8787`
 
@@ -36,7 +36,7 @@ See `.env.example`. Important vars:
 | `CORS_ORIGINS` | Extra origins; `localhost:5173` and `https://app.getpocket.device` always allowed |
 | `STRIPE_SECRET_KEY` | If **unset**, billing runs in **mock mode** (checkout immediately grants trial/active) |
 | `STRIPE_WEBHOOK_SECRET` | Required for live webhook signature verify |
-| `STRIPE_PRICE_MONTHLY_ID` | Monthly Price id ($3.99 USD) — never create a yearly Price |
+| `STRIPE_PRICE_MONTHLY_ID` | Monthly Price id ($2.99 USD) — never create a yearly Price |
 
 ## API overview
 

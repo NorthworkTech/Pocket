@@ -1,6 +1,6 @@
 # Stripe payment setup (Pocket Cloud)
 
-Pocket Cloud billing is **$3.99/month** only (no yearly plan). The companion Billing page calls the Cloud API; Stripe Checkout and Customer Portal handle payment.
+Pocket Cloud billing is **$2.99/month** only (no yearly plan). The companion Billing page calls the Cloud API; Stripe Checkout and Customer Portal handle payment.
 
 If `STRIPE_SECRET_KEY` is **unset**, Cloud runs in **mock billing** (checkout instantly grants trial/active). Leave secrets empty for local/dev.
 
@@ -10,7 +10,7 @@ If `STRIPE_SECRET_KEY` is **unset**, Cloud runs in **mock billing** (checkout in
 2. Name: **Pocket Cloud** (do not use “Connect”).
 3. Pricing:
    - Model: **Recurring**
-   - Price: **$3.99 USD**
+   - Price: **$2.99 USD**
    - Billing period: **Monthly**
    - Do **not** create a yearly price.
 4. Save and copy the **Price ID** (`price_…`).
@@ -88,7 +88,7 @@ Companion build needs `VITE_API_BASE` pointing at the same Cloud origin.
 
 - First-time eligible users get **7 days** trial (`trial_period_days=7`) when `trial_consumed` is false.
 - Entitlement is **trialing** or **active** (see `subscription_mirrors`).
-- Product catalog in code: monthly **399¢**, yearly **null**.
+- Product catalog in code: monthly **299¢**, yearly **null**.
 
 ## 7. Verify
 
