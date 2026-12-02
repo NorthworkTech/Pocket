@@ -57,7 +57,7 @@ authRoutes.post("/login", async (c) => {
 authRoutes.post("/northwork", async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const pass = await checkNorthworkPass(body.token, config.northworkSsoSecret);
-  if (!pass) throw Errors.unauthorized("Your Northwork sign-in expired. Please try again.");
+  if (!pass) throw Errors.unauthorized("Your Northwork sign-in has expired. Sign in again.");
   const user = getOrCreateUser(pass.email);
   const session = createSession(user.id);
   setSessionCookie(c, session.token, session.expiresAt);

@@ -159,7 +159,7 @@ backupRoutes.post("/:id/restore", (c) => {
   try {
     payload = JSON.parse(row.blob_json);
   } catch {
-    throw Errors.badRequest("Couldn't restore backup.");
+    throw Errors.badRequest("Couldn't restore that backup.");
   }
 
   const now = new Date().toISOString();

@@ -53,7 +53,7 @@ deviceTokenRoutes.post("/token", async (c) => {
   if (!verifyDeviceApiKey(auth)) throw Errors.unauthorized();
   const body = await c.req.json().catch(() => ({}));
   const deviceId = String(body.device_id || c.req.header("x-device-id") || "").trim();
-  if (!deviceId) throw Errors.badRequest("Missing device.");
+  if (!deviceId) throw Errors.badRequest("A device ID is required.");
   const r = issueLegacyDeviceToken(deviceId);
   if (r === "not_linked") return c.json({ message: "This Pocket isn't linked.", code: "not_linked" }, 404);
   if (!r) return c.json({ message: "Link this Pocket again in Companion.", code: "token_already_issued" }, 409);
@@ -118,7 +118,7 @@ deviceRoutes.patch("/:id", requireSession, async (c) => {
   let name = "";
   if (hasName) {
     name = body.device_name.trim();
-    if (!name) throw Errors.badRequest("Enter a name");
+    if (!name) throw Errors.badRequest("Enter a name.");
     if (name.length > 20) throw Errors.badRequest("Name must be 20 characters or fewer.");
     if (!/^[\p{L}\p{N} \-']+$/u.test(name)) {
       throw Errors.badRequest("That name uses characters that aren't allowed.");

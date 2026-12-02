@@ -2568,7 +2568,7 @@ export default {
       if (req.method === "POST" && path === "/v1/auth/northwork") {
         const body = await req.json().catch(() => ({}));
         const pass = await checkNorthworkPass(body.token);
-        if (!pass) return json(req, { message: "Your Northwork sign-in expired. Please try again." }, 401);
+        if (!pass) return json(req, { message: "Your Northwork sign-in has expired. Sign in again." }, 401);
         const email = pass.email.trim().toLowerCase();
         const nowIso = new Date().toISOString();
         let user = (await query(`SELECT * FROM users WHERE email='${esc(email)}'`))[0];
@@ -2728,7 +2728,7 @@ export default {
         if (!st) return json(req, { ok: false, message: "That sign-in link expired. Try again from Pocket.", return_url: APP_DEFAULT_RETURN }, 400);
         await query(`DELETE FROM app_oauth_states WHERE state='${esc(state)}'`);
         if (Date.now() - Date.parse(st.created_at) > 3600e3 || typeof body.code !== "string" || !body.code) {
-          return json(req, { ok: false, message: body.error ? "Sign-in was cancelled." : "That sign-in link expired. Try again from Pocket.", return_url: st.return_url }, 400);
+          return json(req, { ok: false, message: body.error ? "Sign-in was canceled." : "That sign-in link expired. Try again from Pocket.", return_url: st.return_url }, 400);
         }
         const cfg = await oauthConfig(provider);
         if (!cfg) return json(req, { ok: false, message: "Sign-in isn't available right now.", return_url: st.return_url }, 503);
@@ -2746,7 +2746,7 @@ export default {
       if (req.method === "GET" && path === "/v1/device/apps") {
         const deviceId = u.searchParams.get("device_id") || req.headers.get("x-device-id") || "";
         const link = await deviceLinkForRequest(req, deviceId, { strict: true });
-        if (!link) return json(req, { message: "Unauthorized.", code: "device_token_required" }, 401);
+        if (!link) return json(req, { message: "Sign in to continue.", code: "device_token_required" }, 401);
         await maybePollRegistry();
         const apps = await deviceAppsPayload(link.user_id, deviceId);
         return json(req, { apps });
@@ -2791,7 +2791,7 @@ export default {
         const user = await userFromSession(req);
         if (!user) return json(req, { message: "Sign in to continue." }, 401);
         const rows = await query(`SELECT image_b64 FROM wallpapers WHERE id='${esc(wallImg[1])}' AND user_id='${esc(user.id)}'`);
-        if (!rows[0]) return json(req, { message: "That wallpaper wasn't found." }, 404);
+        if (!rows[0]) return json(req, { message: "That wallpaper couldn't be found." }, 404);
         const bytes = Buffer.from(rows[0].image_b64, "base64");
         return new Response(bytes, { status: 200, headers: { ...cors(req), "content-type": "image/x-portable-bitmap", "content-length": String(bytes.length), "cache-control": "private, max-age=300" } });
       }
@@ -2802,7 +2802,7 @@ export default {
         if (!user) return json(req, { message: "Sign in to continue." }, 401);
         const rows = await wallpapersForUser(user.id);
         const row = rows.find((r) => r.id === wallOne[1]);
-        if (!row) return json(req, { message: "That wallpaper wasn't found." }, 404);
+        if (!row) return json(req, { message: "That wallpaper couldn't be found." }, 404);
         if (req.method === "DELETE") {
           await query(`DELETE FROM wallpapers WHERE id='${esc(row.id)}' AND user_id='${esc(user.id)}'`);
           return json(req, { ok: true });
@@ -2828,7 +2828,7 @@ export default {
       if (req.method === "GET" && path === "/v1/device/wallpapers") {
         const deviceId = u.searchParams.get("device_id") || req.headers.get("x-device-id") || "";
         const link = await deviceLinkForRequest(req, deviceId, { strict: true });
-        if (!link) return json(req, { message: "Unauthorized.", code: "device_token_required" }, 401);
+        if (!link) return json(req, { message: "Sign in to continue.", code: "device_token_required" }, 401);
         const rows = (await wallpapersForUser(link.user_id)).filter((r) => wallTargets(r, deviceId)).slice(0, WALL_MAX_PER_DEVICE);
         return json(req, {
           wallpapers: rows.map((r) => ({ id: r.id, name: r.name, sha256: r.sha256, created_at: r.created_at, layout: wallLayout(r) })),
@@ -2838,9 +2838,9 @@ export default {
       if (req.method === "GET" && wallDev) {
         const deviceId = u.searchParams.get("device_id") || req.headers.get("x-device-id") || "";
         const link = await deviceLinkForRequest(req, deviceId, { strict: true });
-        if (!link) return json(req, { message: "Unauthorized.", code: "device_token_required" }, 401);
+        if (!link) return json(req, { message: "Sign in to continue.", code: "device_token_required" }, 401);
         const rows = await query(`SELECT image_b64, devices_json FROM wallpapers WHERE id='${esc(wallDev[1])}' AND user_id='${esc(link.user_id)}'`);
-        if (!rows[0] || !wallTargets(rows[0], deviceId)) return json(req, { message: "That wallpaper wasn't found." }, 404);
+        if (!rows[0] || !wallTargets(rows[0], deviceId)) return json(req, { message: "That wallpaper couldn't be found." }, 404);
         const bytes = Buffer.from(rows[0].image_b64, "base64");
         return new Response(bytes, { status: 200, headers: { ...cors(req), "content-type": "application/octet-stream", "content-length": String(bytes.length) } });
       }
@@ -2849,10 +2849,10 @@ export default {
       // only re-pairing in Companion issues a new one.
       if (req.method === "POST" && path === "/v1/device/token") {
         const key = (req.headers.get("x-device-key") || "").trim();
-        if (!safeEqual(key, DEVICE_API_KEY)) return json(req, { message: "Unauthorized." }, 401);
+        if (!safeEqual(key, DEVICE_API_KEY)) return json(req, { message: "Sign in to continue." }, 401);
         const body = await req.json().catch(() => ({}));
         const deviceId = String(body.device_id || req.headers.get("x-device-id") || "").trim();
-        if (!deviceId) return json(req, { message: "Missing device." }, 400);
+        if (!deviceId) return json(req, { message: "A device ID is required." }, 400);
         const rows = await query(`SELECT id, token_issued_at FROM device_links WHERE device_id='${esc(deviceId)}' ORDER BY linked_at DESC LIMIT 1`);
         const link = rows[0];
         if (!link) return json(req, { message: "This Pocket isn't linked.", code: "not_linked" }, 404);
@@ -2935,7 +2935,7 @@ export default {
           `SELECT id, device_id, device_name, linked_at, last_seen_at, parental_json, lock_message, volume_percent, brightness_percent, home_order_json FROM device_links WHERE (id='${esc(id)}' OR device_id='${esc(id)}') AND user_id='${esc(user.id)}' LIMIT 1`,
         );
         const row = rows[0];
-        if (!row) return json(req, { message: "That device wasn't found." }, 404);
+        if (!row) return json(req, { message: "That device couldn't be found." }, 404);
         if (req.method === "GET") {
           let parental = {};
           try { parental = JSON.parse(row.parental_json || "{}") || {}; } catch { parental = {}; }
@@ -2965,7 +2965,7 @@ export default {
         let name = row.device_name;
         if (hasName) {
           name = body.device_name.trim();
-          if (!name) return json(req, { message: "Enter a name" }, 400);
+          if (!name) return json(req, { message: "Enter a name." }, 400);
           if (name.length > 20) return json(req, { message: "Name must be 20 characters or fewer." }, 400);
           if (!/^[\p{L}\p{N} \-']+$/u.test(name)) {
             return json(req, { message: "That name uses characters that aren't allowed." }, 400);
@@ -3019,7 +3019,7 @@ export default {
         const rows = await query(
           `SELECT id FROM device_links WHERE (id='${esc(id)}' OR device_id='${esc(id)}') AND user_id='${esc(user.id)}' LIMIT 1`,
         );
-        if (!rows[0]) return json(req, { message: "That device wasn't found." }, 404);
+        if (!rows[0]) return json(req, { message: "That device couldn't be found." }, 404);
         const queuedAt = new Date().toISOString();
         await query(`UPDATE device_links SET ring_requested_at='${queuedAt}' WHERE id='${esc(rows[0].id)}'`);
         return json(req, { ok: true, queued_at: queuedAt });
@@ -3034,7 +3034,7 @@ export default {
         const rows = await query(
           `SELECT id FROM device_links WHERE (id=${sqlStr(id)} OR device_id=${sqlStr(id)}) AND user_id=${sqlStr(user.id)} LIMIT 1`,
         );
-        if (!rows[0]) return json(req, { message: "That device wasn't found." }, 404);
+        if (!rows[0]) return json(req, { message: "That device couldn't be found." }, 404);
         const queuedAt = new Date().toISOString();
         await query(`UPDATE device_links SET backup_requested_at=${sqlStr(queuedAt)} WHERE id=${sqlStr(rows[0].id)}`);
         return json(req, { ok: true, queued_at: queuedAt });
@@ -3048,7 +3048,7 @@ export default {
         const rows = await query(
           `SELECT id FROM device_links WHERE (id='${esc(id)}' OR device_id='${esc(id)}') AND user_id='${esc(user.id)}' LIMIT 1`,
         );
-        if (!rows[0]) return json(req, { message: "That device wasn't found." }, 404);
+        if (!rows[0]) return json(req, { message: "That device couldn't be found." }, 404);
         await query(`DELETE FROM device_links WHERE id='${esc(rows[0].id)}'`);
         return json(req, { ok: true });
       }
@@ -3061,7 +3061,7 @@ export default {
         const rows = await query(
           `SELECT id FROM device_links WHERE (id='${esc(id)}' OR device_id='${esc(id)}') AND user_id='${esc(user.id)}' LIMIT 1`,
         );
-        if (!rows[0]) return json(req, { message: "That device wasn't found." }, 404);
+        if (!rows[0]) return json(req, { message: "That device couldn't be found." }, 404);
         const body = await req.json().catch(() => ({}));
         const ssid = typeof body.ssid === "string" ? body.ssid.trim().slice(0, 32) : "";
         const password = typeof body.password === "string" ? body.password.slice(0, 64) : "";
@@ -3081,7 +3081,7 @@ export default {
         const rows = await query(
           `SELECT id, parental_json FROM device_links WHERE (id='${esc(id)}' OR device_id='${esc(id)}') AND user_id='${esc(user.id)}' LIMIT 1`,
         );
-        if (!rows[0]) return json(req, { message: "That device wasn't found." }, 404);
+        if (!rows[0]) return json(req, { message: "That device couldn't be found." }, 404);
         if (req.method === "GET") {
           let parental = {};
           try { parental = JSON.parse(rows[0].parental_json || "{}") || {}; } catch { parental = {}; }
@@ -3130,7 +3130,7 @@ export default {
            FROM device_links WHERE device_id='${esc(deviceId)}' ORDER BY linked_at DESC LIMIT 1`,
         );
         const link = links[0];
-        if (!link) return json(req, { message: "That device wasn't found." }, 404);
+        if (!link) return json(req, { message: "That device couldn't be found." }, 404);
         // microSD report on the heartbeat: header x-pocket-sd: 1|0 or ?sd=1|0 (only when sent).
         const sdHeader = (req.headers.get("x-pocket-sd") || "").trim();
         const sdParam = (u.searchParams.get("sd") || "").trim();
@@ -3235,7 +3235,7 @@ export default {
         try {
           decoded = Buffer.from(audioB64, "base64");
         } catch {
-          return json(req, { message: "Upload data was invalid." }, 400);
+          return json(req, { message: "That upload couldn't be read. Try again." }, 400);
         }
         if (!decoded.length || decoded.length > MUSIC_MAX_BYTES) {
           return json(
@@ -3280,7 +3280,7 @@ export default {
         const rows = await query(
           `SELECT mime, audio_b64, filename FROM music_tracks WHERE id='${esc(id)}' AND user_id='${esc(userId)}' AND deleted_at IS NULL`,
         );
-        if (!rows[0]) return json(req, { message: "Track not found." }, 404);
+        if (!rows[0]) return json(req, { message: "That track couldn't be found." }, 404);
         const bytes = Buffer.from(String(rows[0].audio_b64 || ""), "base64");
         return new Response(bytes, {
           status: 200,
@@ -3303,7 +3303,7 @@ export default {
           const existing = await query(
             `SELECT id FROM music_tracks WHERE id='${esc(id)}' AND user_id='${esc(gate.user.id)}' AND deleted_at IS NULL`,
           );
-          if (!existing[0]) return json(req, { message: "Track not found." }, 404);
+          if (!existing[0]) return json(req, { message: "That track couldn't be found." }, 404);
           const now = new Date().toISOString();
           await query(`UPDATE music_tracks SET deleted_at='${now}' WHERE id='${esc(id)}'`);
           return new Response(null, { status: 204, headers: cors(req) });
@@ -3312,7 +3312,7 @@ export default {
           const rows = await query(
             `SELECT id, title, filename, mime, size_bytes, created_at FROM music_tracks WHERE id='${esc(id)}' AND user_id='${esc(gate.user.id)}' AND deleted_at IS NULL`,
           );
-          if (!rows[0]) return json(req, { message: "Track not found." }, 404);
+          if (!rows[0]) return json(req, { message: "That track couldn't be found." }, 404);
           return json(req, serializeMusicMeta(rows[0]));
         }
       }
@@ -3380,7 +3380,7 @@ export default {
         try {
           decoded = Buffer.from(fileB64, "base64");
         } catch {
-          return json(req, { message: "Upload data was invalid." }, 400);
+          return json(req, { message: "That upload couldn't be read. Try again." }, 400);
         }
         if (!decoded.length || decoded.length > BOOK_MAX_BYTES) {
           return json(req, { message: `Books must be under ${BOOK_MAX_BYTES / (1024 * 1024)} MB.` }, 400);
@@ -3394,11 +3394,11 @@ export default {
         if (format === "epub") {
           text = extractEpubText(decoded);
           if (!text) {
-            return json(req, { message: "Couldn't read that EPUB — try exporting as plain text." }, 400);
+            return json(req, { message: "Couldn't read that EPUB. Try exporting it as plain text." }, 400);
           }
         } else {
           text = decoded.toString("utf8");
-          if (!text.trim()) return json(req, { message: "That file looked empty." }, 400);
+          if (!text.trim()) return json(req, { message: "That file is empty." }, 400);
         }
         if (Buffer.byteLength(text, "utf8") > BOOK_MAX_TEXT_BYTES) {
           text = Buffer.from(text, "utf8").subarray(0, BOOK_MAX_TEXT_BYTES).toString("utf8");
@@ -3433,7 +3433,7 @@ export default {
         const rows = await query(
           `SELECT text_b64, filename FROM books WHERE id='${esc(id)}' AND user_id='${esc(userId)}' AND deleted_at IS NULL`,
         );
-        if (!rows[0]) return json(req, { message: "Book not found." }, 404);
+        if (!rows[0]) return json(req, { message: "That book couldn't be found." }, 404);
         const bytes = Buffer.from(String(rows[0].text_b64 || ""), "base64");
         return new Response(bytes, {
           status: 200,
@@ -3455,7 +3455,7 @@ export default {
           const existing = await query(
             `SELECT id FROM books WHERE id='${esc(id)}' AND user_id='${esc(gate.user.id)}' AND deleted_at IS NULL`,
           );
-          if (!existing[0]) return json(req, { message: "Book not found." }, 404);
+          if (!existing[0]) return json(req, { message: "That book couldn't be found." }, 404);
           const now = new Date().toISOString();
           await query(`UPDATE books SET deleted_at='${now}' WHERE id='${esc(id)}'`);
           return new Response(null, { status: 204, headers: cors(req) });
@@ -3464,7 +3464,7 @@ export default {
           const rows = await query(
             `SELECT id, title, author, format, filename, size_bytes, created_at FROM books WHERE id='${esc(id)}' AND user_id='${esc(gate.user.id)}' AND deleted_at IS NULL`,
           );
-          if (!rows[0]) return json(req, { message: "Book not found." }, 404);
+          if (!rows[0]) return json(req, { message: "That book couldn't be found." }, 404);
           return json(req, serializeBookMeta(rows[0]));
         }
       }
@@ -3678,7 +3678,7 @@ export default {
       // Device dictation — raw PCM s16le → Whisper / Gemini multimodal.
       if (req.method === "GET" && path === "/v1/stt/status") {
         const key = (req.headers.get("x-device-key") || "").trim();
-        if (!safeEqual(key, DEVICE_API_KEY)) return json(req, { message: "Unauthorized." }, 401);
+        if (!safeEqual(key, DEVICE_API_KEY)) return json(req, { message: "Sign in to continue." }, 401);
         const secrets = await loadSttSecrets();
         return json(req, {
           ok: true,
@@ -3701,20 +3701,20 @@ export default {
 
       if (req.method === "POST" && path === "/v1/stt") {
         const key = (req.headers.get("x-device-key") || "").trim();
-        if (!safeEqual(key, DEVICE_API_KEY)) return json(req, { message: "Unauthorized." }, 401);
+        if (!safeEqual(key, DEVICE_API_KEY)) return json(req, { message: "Sign in to continue." }, 401);
         const rate = Math.max(8000, Math.min(48000, parseInt(req.headers.get("x-pcm-rate") || "16000", 10) || 16000));
         const encoding = (req.headers.get("x-pcm-encoding") || "s16le").toLowerCase();
-        if (encoding !== "s16le") return json(req, { message: "Unsupported encoding." }, 400);
+        if (encoding !== "s16le") return json(req, { message: "That audio format isn't supported." }, 400);
         const ab = await req.arrayBuffer();
         const pcm = Buffer.from(ab);
-        if (pcm.length < 320) return json(req, { message: "Audio too short." }, 400);
-        if (pcm.length > 2 * 1024 * 1024) return json(req, { message: "Audio too large." }, 413);
+        if (pcm.length < 320) return json(req, { message: "That recording is too short." }, 400);
+        if (pcm.length > 2 * 1024 * 1024) return json(req, { message: "That recording is too long." }, 413);
         try {
           const text = await transcribePcmS16le(pcm, rate);
           if (!text) return json(req, { message: "Couldn't hear anything.", text: "" }, 200);
           return json(req, { text });
         } catch (e) {
-          return json(req, { message: "Couldn't reach speech service.", detail: String(e && e.message || e) }, 502);
+          return json(req, { message: "Couldn't reach the speech service. Try again.", detail: String(e && e.message || e) }, 502);
         }
       }
 
@@ -3830,7 +3830,7 @@ export default {
           await query(`DELETE FROM family_members WHERE user_id=${sqlStr(target)}`);
           return json(req, { family: await serializeFamily(fam, me) });
         }
-        return json(req, { message: "Not found." }, 404);
+        return json(req, { message: "That couldn't be found." }, 404);
       }
 
       // ---- Calendar feeds for Today (session) ----
@@ -3865,7 +3865,7 @@ export default {
         const rows = await query(
           `DELETE FROM calendar_feeds WHERE id=${sqlStr(id)} AND user_id=${sqlStr(gate.user.id)} RETURNING id`,
         );
-        if (!rows[0]) return json(req, { message: "That calendar wasn't found." }, 404);
+        if (!rows[0]) return json(req, { message: "That calendar couldn't be found." }, 404);
         return json(req, { ok: true });
       }
 
@@ -3904,7 +3904,7 @@ export default {
               : null;
         const existing = await query(`SELECT * FROM cloud_notes WHERE id='${esc(id)}'`);
         if (existing[0]) {
-          if (existing[0].user_id !== gate.user.id) return json(req, { message: "Forbidden." }, 403);
+          if (existing[0].user_id !== gate.user.id) return json(req, { message: "You don't have access to that." }, 403);
           await query(
             `UPDATE cloud_notes SET title=${sqlStr(title)}, body=${sqlStr(noteBody)}, updated_at=${sqlStr(updated_at)}, updated_by_device_id=${sqlStr(updated_by)}, deleted_at=${sqlNullable(deleted_at)}, version=version+1 WHERE id='${esc(id)}'`,
           );
@@ -3926,7 +3926,7 @@ export default {
           const rows = await query(
             `SELECT * FROM cloud_notes WHERE id='${esc(id)}' AND user_id='${esc(gate.user.id)}'`,
           );
-          if (!rows[0]) return json(req, { message: "Note not found." }, 404);
+          if (!rows[0]) return json(req, { message: "That note couldn't be found." }, 404);
           return json(req, serializeNote(rows[0]));
         }
         if (req.method === "PATCH") {
@@ -3934,7 +3934,7 @@ export default {
           const existing = await query(
             `SELECT * FROM cloud_notes WHERE id='${esc(id)}' AND user_id='${esc(gate.user.id)}'`,
           );
-          if (!existing[0]) return json(req, { message: "Note not found." }, 404);
+          if (!existing[0]) return json(req, { message: "That note couldn't be found." }, 404);
           const title = typeof body.title === "string" ? body.title : existing[0].title;
           const noteBody = typeof body.body === "string" ? body.body : existing[0].body;
           const updated_at = typeof body.updated_at === "string" ? body.updated_at : new Date().toISOString();
@@ -3953,7 +3953,7 @@ export default {
           const existing = await query(
             `SELECT * FROM cloud_notes WHERE id='${esc(id)}' AND user_id='${esc(gate.user.id)}'`,
           );
-          if (!existing[0]) return json(req, { message: "Note not found." }, 404);
+          if (!existing[0]) return json(req, { message: "That note couldn't be found." }, 404);
           const updated_at = typeof body.updated_at === "string" ? body.updated_at : new Date().toISOString();
           const updated_by =
             typeof body.updated_by_device_id === "string" && body.updated_by_device_id
@@ -3994,7 +3994,7 @@ export default {
         const created_at = typeof body.created_at === "string" ? body.created_at : now;
         const existing = await query(`SELECT * FROM cloud_lists WHERE id='${esc(id)}'`);
         if (existing[0]) {
-          if (existing[0].user_id !== gate.user.id) return json(req, { message: "Forbidden." }, 403);
+          if (existing[0].user_id !== gate.user.id) return json(req, { message: "You don't have access to that." }, 403);
           await query(
             `UPDATE cloud_lists SET title=${sqlStr(title)}, items_json=${sqlStr(itemsJson)}, updated_at=${sqlStr(updated_at)}, updated_by_device_id=${sqlStr(updated_by)}, version=version+1 WHERE id='${esc(id)}'`,
           );
@@ -4014,7 +4014,7 @@ export default {
         if (gate.error) return gate.error;
         const id = decodeURIComponent(listShareMatch[1]);
         const row = await accessibleList(id, gate.user.id);
-        if (!row || row.deleted_at) return json(req, { message: "List not found." }, 404);
+        if (!row || row.deleted_at) return json(req, { message: "That list couldn't be found." }, 404);
         if (row.user_id !== gate.user.id) {
           return json(req, { message: "Only the person who made this list can change sharing.", code: "not_list_owner" }, 403);
         }
@@ -4037,14 +4037,14 @@ export default {
         if (req.method === "GET") {
           // Owner, or a member of the Pocket Family the list is shared with.
           const row = await accessibleList(id, gate.user.id);
-          if (!row) return json(req, { message: "List not found." }, 404);
+          if (!row) return json(req, { message: "That list couldn't be found." }, 404);
           return json(req, serializeListFor(row, gate.user.id));
         }
         if (req.method === "PATCH") {
           const body = await req.json().catch(() => ({}));
           const row = await accessibleList(id, gate.user.id);
           const existing = row ? [row] : [];
-          if (!existing[0]) return json(req, { message: "List not found." }, 404);
+          if (!existing[0]) return json(req, { message: "That list couldn't be found." }, 404);
           const title = typeof body.title === "string" ? body.title : existing[0].title;
           const itemsJson = Array.isArray(body.items)
             ? JSON.stringify(body.items)
@@ -4062,7 +4062,7 @@ export default {
         if (req.method === "DELETE") {
           const body = await req.json().catch(() => ({}));
           const row = await accessibleList(id, gate.user.id);
-          if (!row) return json(req, { message: "List not found." }, 404);
+          if (!row) return json(req, { message: "That list couldn't be found." }, 404);
           if (row.user_id !== gate.user.id) {
             return json(req, { message: "Only the person who made this list can delete it.", code: "not_list_owner" }, 403);
           }

@@ -47,7 +47,7 @@ function viewerPage(
   <meta charset="utf-8" />
   <meta name="robots" content="noindex,nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${error ? "Pocket" : escapeHtml(title || "Note")} · Pocket</title>
+  <title>${error ? "Link unavailable" : escapeHtml(title || "Note")} · Pocket</title>
   <style>
     :root { color-scheme: light; --ink:#1a1a1a; --muted:#6b6b6b; --bg:#f7f4ef; }
     body { margin:0; font-family: "Source Serif 4", Georgia, serif; background: var(--bg); color: var(--ink); }

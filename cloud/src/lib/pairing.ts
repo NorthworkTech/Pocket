@@ -30,7 +30,7 @@ export function createPairSession(input: {
   expires_at?: string;
 }): { id: string; expires_at: string } {
   if (!input.device_id?.trim()) {
-    throw Errors.badRequest("A device id is required.");
+    throw Errors.badRequest("A device ID is required.");
   }
   const code = normalizePairCode(input.code_public);
   if (!isValidPairCode(code)) {
