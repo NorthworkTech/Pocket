@@ -201,7 +201,7 @@ export function LinkPage() {
       try {
         const session = await api.getPairSession(trimmed)
         if (session.status === 'expired') {
-          setPairError('This code has expired. Generate a new one on your E1.')
+          setPairError('This code has expired. Get a new one on your E1.')
           setPairBusy(false)
           return
         }

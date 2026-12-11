@@ -2857,12 +2857,12 @@ export default {
         const link = rows[0];
         if (!link) return json(req, { message: "This E1 isn't linked.", code: "not_linked" }, 404);
         if (link.token_issued_at) {
-          return json(req, { message: "Link this Pocket again in Companion.", code: "token_already_issued" }, 409);
+          return json(req, { message: "Link this E1 again in Companion.", code: "token_already_issued" }, 409);
         }
         const token = randomToken(32);
         const now = new Date().toISOString();
         const upd = await query(`UPDATE device_links SET device_token_hash='${esc(sha256Hex(token))}', token_issued_at='${now}' WHERE id='${esc(link.id)}' AND token_issued_at IS NULL RETURNING id`);
-        if (!upd[0]) return json(req, { message: "Link this Pocket again in Companion.", code: "token_already_issued" }, 409);
+        if (!upd[0]) return json(req, { message: "Link this E1 again in Companion.", code: "token_already_issued" }, 409);
         return json(req, { ok: true, device_token: token });
       }
 
@@ -2899,12 +2899,12 @@ export default {
         if (!row) return json(req, { message: "We couldn't find that code." }, 404);
         if (row.status === "claimed") return json(req, { message: "That code was already used." }, 400);
         if (row.status !== "pending" || Date.parse(row.expires_at) < Date.now()) {
-          return json(req, { message: "This code has expired. Generate a new one on your Pocket." }, 410);
+          return json(req, { message: "This code has expired. Get a new one on your E1." }, 410);
         }
         const existingRows = await query(`SELECT user_id, id FROM device_links WHERE device_id='${esc(row.device_id)}'`);
         const existing = existingRows[0];
         if (existing && existing.user_id !== user.id) {
-          return json(req, { message: "This Pocket is linked to another account. Unlink it there first.", code: "pair_other_account" }, 409);
+          return json(req, { message: "This E1 is linked to another account. Unlink it there first.", code: "pair_other_account" }, 409);
         }
         const now = new Date().toISOString();
         const deviceToken = randomToken(32);

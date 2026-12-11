@@ -37,7 +37,7 @@ export function ControlLinkPage() {
       try {
         const session = await api.getPairSession(trimmed)
         if (session.status === 'expired') {
-          setError('This code has expired. Generate a new one on your E1.')
+          setError('This code has expired. Get a new one on your E1.')
           setBusy(false)
           return
         }
@@ -66,7 +66,7 @@ export function ControlLinkPage() {
         setError("You're offline or the server is unreachable.")
       } else if (err instanceof ApiError) {
         if (err.message.includes('expired') || err.code === 'pair_expired') {
-          setError('This code has expired. Generate a new one on your E1.')
+          setError('This code has expired. Get a new one on your E1.')
         } else if (err.code === 'pair_linked' || err.message.toLowerCase().includes('another account')) {
           setError('This E1 is linked to another account. Unlink it there first.')
         } else if (err.status === 404) {

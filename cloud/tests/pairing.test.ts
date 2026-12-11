@@ -99,7 +99,7 @@ describe("pairing codes & TTL (Spec Part D §4)", () => {
     } catch (err) {
       expect(err).toBeInstanceOf(AppError);
       expect((err as AppError).message).toBe(
-        "This code has expired. Generate a new one on your Pocket.",
+        "This code has expired. Get a new one on your E1.",
       );
     }
   });

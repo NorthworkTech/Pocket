@@ -23,14 +23,14 @@ export const Errors = {
     new AppError(
       410,
       "pair_expired",
-      "This code has expired. Generate a new one on your Pocket.",
+      "This code has expired. Get a new one on your E1.",
     ),
   pairInvalid: () => new AppError(404, "pair_invalid", "We couldn't find that code."),
   pairOtherAccount: () =>
     new AppError(
       409,
       "pair_other_account",
-      "This Pocket is linked to another account. Unlink it there first.",
+      "This E1 is linked to another account. Unlink it there first.",
     ),
   rateLimited: () => new AppError(429, "rate_limited", "Please wait a moment and try again."),
 };
