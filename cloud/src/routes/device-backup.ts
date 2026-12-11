@@ -40,7 +40,7 @@ deviceBackupRoutes.post("/backup", requireDeviceToken, async (c) => {
   run(
     `INSERT INTO device_backups (id, user_id, device_id, device_name, created_at, payload_json, size_bytes)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
-    [id, user.id, link.device_id, link.device_name || "Pocket", createdAt, payload, Buffer.byteLength(payload)],
+    [id, user.id, link.device_id, link.device_name || "E1", createdAt, payload, Buffer.byteLength(payload)],
   );
   const old = all<{ id: string }>(
     "SELECT id FROM device_backups WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT -1 OFFSET ?",

@@ -39,7 +39,7 @@ describe("pairing codes & TTL (Spec Part D §4)", () => {
     expect(isPairSessionActive(created.expires_at)).toBe(true);
     const pub = getPairSessionPublic(code);
     expect(pub.status).toBe("pending");
-    expect(pub.device_label).toBe("Pocket");
+    expect(pub.device_label).toBe("E1");
   });
 
   it("expires after 10 minutes", () => {
@@ -73,7 +73,7 @@ describe("pairing codes & TTL (Spec Part D §4)", () => {
     const user = getOrCreateUser("owner@example.com");
     const result = claimPairSession(code, user.id);
     expect(result.device_id).toBe("device-claim");
-    expect(result.device_name).toBe("Pocket");
+    expect(result.device_name).toBe("E1");
     expect(result.linked_at).toBeTruthy();
     expect(result.device_token).toBeTruthy();
 

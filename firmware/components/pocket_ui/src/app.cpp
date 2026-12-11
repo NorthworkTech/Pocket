@@ -48,6 +48,11 @@ void App::set_build_id(std::string_view id) {
 void App::boot() {
   cfg_ = store_.load();
   cloud_.set_device_token(cfg_.device_token);
+  // E Series rename: the old default names become the new one (a name the owner chose stays).
+  if (cfg_.device_name == "Pocket Classic" || cfg_.device_name == "Pocket") {
+    cfg_.device_name = kProductName;
+    store_.save(cfg_);
+  }
   if (!cfg_.fw_build_id.empty()) {
     // Keep flashed identity over any stale NVS version string.
   } else if (!cfg_.fw_version.empty() && cfg_.fw_version.rfind("POCKET-LIVE", 0) == 0) {

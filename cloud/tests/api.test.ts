@@ -141,7 +141,7 @@ describe("HTTP smoke — auth, pair, entitlement gate", () => {
     expect(claim.status).toBe(200);
     const body = await claim.json();
     expect(body.device_id).toBe("hw-001");
-    expect(body.device_name).toBe("Pocket");
+    expect(body.device_name).toBe("E1");
   });
 
   it("maps entitlement after subscription mirror upsert", async () => {

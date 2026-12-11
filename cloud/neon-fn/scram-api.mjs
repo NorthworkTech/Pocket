@@ -1969,7 +1969,7 @@ async function ensureAdminSchema() {
     created_at TIMESTAMPTZ NOT NULL,
     deleted_at TIMESTAMPTZ
   )`);
-  // Pocket Family, Calendar on Today, device backups (scram-api-v26-wording).
+  // Pocket Family, Calendar on Today, device backups (scram-api-v27-eseries).
   await query(`ALTER TABLE device_links ADD COLUMN IF NOT EXISTS backup_requested_at TIMESTAMPTZ`);
   await query(`ALTER TABLE cloud_lists ADD COLUMN IF NOT EXISTS family_id TEXT`);
   await query(`CREATE TABLE IF NOT EXISTS families (
@@ -2506,7 +2506,7 @@ export default {
     // Health does not depend on DB schema readiness so it stays useful for diagnosing DB-layer issues.
     if (path === "/health" || path === "/" || path === "/v1/health") {
       const sha256 = await getSelfSourceSha256();
-      return json(req, { ok: true, build: "scram-api-v26-wording", sourceSha256: sha256 });
+      return json(req, { ok: true, build: "scram-api-v27-eseries", sourceSha256: sha256 });
     }
     try {
       await readySchema();
@@ -2880,12 +2880,12 @@ export default {
             const now = new Date().toISOString();
             await query(`UPDATE pair_sessions SET device_token_once=NULL WHERE id='${esc(row.id)}'`);
             await query(`UPDATE device_links SET token_issued_at='${now}' WHERE device_id='${esc(row.device_id)}' AND device_token_hash='${esc(sha256Hex(row.device_token_once))}'`);
-            return json(req, { status: "claimed", device_label: "Pocket", device_token: row.device_token_once });
+            return json(req, { status: "claimed", device_label: "E1", device_token: row.device_token_once });
           }
-          return json(req, { status: "claimed", device_label: "Pocket" });
+          return json(req, { status: "claimed", device_label: "E1" });
         }
         if (row.status !== "pending" || Date.parse(row.expires_at) < Date.now()) return json(req, { status: "expired" });
-        return json(req, { status: "pending", device_label: "Pocket" });
+        return json(req, { status: "pending", device_label: "E1" });
       }
 
       if (req.method === "POST" && path === "/v1/pair/claim") {
@@ -2909,13 +2909,13 @@ export default {
         const now = new Date().toISOString();
         const deviceToken = randomToken(32);
         if (existing) {
-          await query(`UPDATE device_links SET user_id='${esc(user.id)}', device_name='Pocket', linked_at='${now}', device_token_hash='${esc(sha256Hex(deviceToken))}', token_issued_at=NULL, last_seen_at='${now}' WHERE id='${esc(existing.id)}'`);
+          await query(`UPDATE device_links SET user_id='${esc(user.id)}', device_name='E1', linked_at='${now}', device_token_hash='${esc(sha256Hex(deviceToken))}', token_issued_at=NULL, last_seen_at='${now}' WHERE id='${esc(existing.id)}'`);
         } else {
-          await query(`INSERT INTO device_links (id,user_id,device_id,device_name,linked_at,last_seen_at,device_token_hash) VALUES ('${esc(newId())}','${esc(user.id)}','${esc(row.device_id)}','Pocket','${now}','${now}','${esc(sha256Hex(deviceToken))}')`);
+          await query(`INSERT INTO device_links (id,user_id,device_id,device_name,linked_at,last_seen_at,device_token_hash) VALUES ('${esc(newId())}','${esc(user.id)}','${esc(row.device_id)}','E1','${now}','${now}','${esc(sha256Hex(deviceToken))}')`);
         }
         await query(`UPDATE pair_sessions SET status='claimed', claimed_at='${now}', claimed_by_user_id='${esc(user.id)}', device_token_once='${esc(deviceToken)}' WHERE id='${esc(row.id)}'`);
         // The device token goes only to the Pocket (pair poll), never to the phone.
-        return json(req, { device_id: row.device_id, device_name: "Pocket", linked_at: now });
+        return json(req, { device_id: row.device_id, device_name: "E1", linked_at: now });
       }
 
       if (req.method === "GET" && path === "/v1/devices") {
@@ -3522,7 +3522,7 @@ export default {
         const id = newId();
         const createdAt = new Date().toISOString();
         await query(
-          `INSERT INTO device_backups (id,user_id,device_id,device_name,created_at,payload_json,size_bytes) VALUES (${sqlStr(id)},${sqlStr(userId)},${sqlStr(deviceId)},${sqlStr(links[0]?.device_name || "Pocket")},${sqlStr(createdAt)},${sqlStr(payload)},${Buffer.byteLength(payload, "utf8")})`,
+          `INSERT INTO device_backups (id,user_id,device_id,device_name,created_at,payload_json,size_bytes) VALUES (${sqlStr(id)},${sqlStr(userId)},${sqlStr(deviceId)},${sqlStr(links[0]?.device_name || "E1")},${sqlStr(createdAt)},${sqlStr(payload)},${Buffer.byteLength(payload, "utf8")})`,
         );
         await query(
           `DELETE FROM device_backups WHERE user_id=${sqlStr(userId)} AND id NOT IN (SELECT id FROM device_backups WHERE user_id=${sqlStr(userId)} ORDER BY created_at DESC, id DESC LIMIT ${DEVICE_BACKUP_KEEP})`,
@@ -3682,7 +3682,7 @@ export default {
         const secrets = await loadSttSecrets();
         return json(req, {
           ok: true,
-          build: "scram-api-v26-wording",
+          build: "scram-api-v27-eseries",
           providers: {
             openai: Boolean(secrets.openai),
             groq: Boolean(secrets.groq),
@@ -4685,7 +4685,7 @@ function shapeAdminDevice(row) {
         const body = await req.json().catch(() => ({}));
         const deviceId = typeof body.device_id === "string" ? body.device_id.trim() : "";
         const userId = typeof body.user_id === "string" ? body.user_id.trim() : "";
-        const deviceName = typeof body.device_name === "string" && body.device_name.trim() ? body.device_name.trim().slice(0, 20) : "Pocket";
+        const deviceName = typeof body.device_name === "string" && body.device_name.trim() ? body.device_name.trim().slice(0, 20) : "E1";
         if (!deviceId || !userId) return json(req, { message: "device_id and user_id are required." }, 400);
         const userRows = await query(`SELECT id FROM users WHERE id='${esc(userId)}'`);
         if (!userRows[0]) return json(req, { message: "Target user not found." }, 404);
@@ -4737,7 +4737,7 @@ function shapeAdminDevice(row) {
         if (existing[0]) {
           await query(`UPDATE device_links SET user_id='${esc(userId)}', last_seen_at='${now}' WHERE id='${esc(existing[0].id)}'`);
         } else {
-          await query(`INSERT INTO device_links (id,user_id,device_id,device_name,linked_at,last_seen_at,device_token_hash) VALUES ('${esc(newId())}','${esc(userId)}','${esc(row.device_id)}','Pocket','${now}','${now}','${esc(sha256Hex(randomToken(32)))}')`);
+          await query(`INSERT INTO device_links (id,user_id,device_id,device_name,linked_at,last_seen_at,device_token_hash) VALUES ('${esc(newId())}','${esc(userId)}','${esc(row.device_id)}','E1','${now}','${now}','${esc(sha256Hex(randomToken(32)))}')`);
         }
         await query(`UPDATE pair_sessions SET status='claimed', claimed_at='${now}', claimed_by_user_id='${esc(userId)}' WHERE id='${esc(row.id)}'`);
         await audit(gate.user.id, "force_claim_pairing", "pair_session", id, { device_id: row.device_id, user_id: userId });

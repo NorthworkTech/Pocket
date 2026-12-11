@@ -105,9 +105,9 @@ export function getPairSessionPublic(
         row.device_id,
         sha256Hex(once),
       ]);
-      return { status: "claimed", device_label: "Pocket", device_token: once };
+      return { status: "claimed", device_label: "E1", device_token: once };
     }
-    return { status: "claimed", device_label: "Pocket" };
+    return { status: "claimed", device_label: "E1" };
   }
 
   if (row.status !== "pending" || Date.parse(row.expires_at) < Date.now()) {
@@ -117,7 +117,7 @@ export function getPairSessionPublic(
     return { status: "expired" };
   }
 
-  return { status: "pending", device_label: "Pocket" };
+  return { status: "pending", device_label: "E1" };
 }
 
 export function claimPairSession(
@@ -150,7 +150,7 @@ export function claimPairSession(
 
   const now = new Date().toISOString();
   const deviceToken = randomToken(32);
-  const deviceName = "Pocket";
+  const deviceName = "E1";
 
   if (existingLink) {
     run(

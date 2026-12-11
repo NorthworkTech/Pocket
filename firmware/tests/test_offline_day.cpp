@@ -66,7 +66,7 @@ int main() {
   // Weather: saved forecast says when it was last updated.
   auto& w = app.host_data().weather;
   w.days = {{"2026-11-16", 20, 13, "Clear"}};
-  w.fetched_at = static_cast<int64_t>(std::time(nullptr)) - 26 * 3600;
+  w.fetched_at = static_cast<int64_t>(std::time(nullptr)) - 20 * 3600;  // always "today" or "yesterday", whatever the hour
   CHECK(app.host_weather_label().rfind("Last updated yesterday at ", 0) == 0 ||
         app.host_weather_label().rfind("Last updated today at ", 0) == 0);
   w.fetched_at = static_cast<int64_t>(std::time(nullptr)) - 10 * 24 * 3600;
