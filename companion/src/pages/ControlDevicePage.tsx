@@ -75,7 +75,7 @@ export function ControlDevicePage() {
       setNetworks(sc.networks || [])
       const preferred = st.preferred_ssid || sc.networks?.[0] || ''
       setWifiSsid((prev) => prev || preferred)
-      setMsg(`Connected to ${st.ap_ssid || 'Pocket-XXXX'}. Choose a network below.`)
+      setMsg(`Connected to ${st.ap_ssid || 'E1-XXXX'}. Choose a network below.`)
       setError(null)
       return true
     } catch {
@@ -170,7 +170,7 @@ export function ControlDevicePage() {
       if (isNetworkError(err)) {
         setError(
           wifiMode === 'softap'
-            ? "Couldn't reach E1. Join the Pocket-XXXX network on this Mac first."
+            ? "Couldn't reach E1. Join the E1-XXXX network on this Mac first."
             : "You're offline or the server is unreachable.",
         )
       } else setError(err instanceof Error ? err.message : "Couldn't send Wi‑Fi.")
@@ -260,7 +260,7 @@ export function ControlDevicePage() {
             </h2>
             <p className="muted" style={{ margin: 0 }}>
               Add a home network or hotspot. Use E Series Cloud when E1 is online. Use Direct only when
-              this Mac can join the Pocket-XXXX network.
+              this Mac can join the E1-XXXX network.
             </p>
 
             <div className="control-mode-toggle" role="tablist" aria-label="Wi‑Fi method">
@@ -302,7 +302,7 @@ export function ControlDevicePage() {
               <div className="stack-sm">
                 <ol className="control-steps">
                   <li>
-                    On this Mac, join <strong>{softapStatus?.ap_ssid || 'Pocket-XXXX'}</strong> (password
+                    On this Mac, join <strong>{softapStatus?.ap_ssid || 'E1-XXXX'}</strong> (password
                     shown on E1).
                   </li>
                   <li>Return here. This page looks for E1 automatically.</li>

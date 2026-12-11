@@ -521,7 +521,7 @@ bool start_httpd() {
 void build_ap_ssid(char* out, size_t out_len) {
   uint8_t mac[6] = {};
   esp_read_mac(mac, ESP_MAC_WIFI_SOFTAP);
-  std::snprintf(out, out_len, "Pocket-%02X%02X", mac[4], mac[5]);
+  std::snprintf(out, out_len, "E1-%02X%02X", mac[4], mac[5]);
 }
 
 /** Short WPA2 password (8 chars) — easy to type from the e-ink display. Always filled. */

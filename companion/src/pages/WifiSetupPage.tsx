@@ -89,7 +89,7 @@ export function WifiSetupPage() {
           <ol className="stack-sm" style={{ paddingLeft: '1.2rem', margin: 0 }}>
             <li>
               On this phone, open Wi‑Fi settings and join{' '}
-              <strong>{status?.ap_ssid || 'Pocket-XXXX'}</strong> shown on the device.
+              <strong>{status?.ap_ssid || 'E1-XXXX'}</strong> shown on the device.
             </li>
             <li>
               Enter the password shown on E1, below the network name.

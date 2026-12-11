@@ -1,4 +1,4 @@
-/** Talk to Pocket SoftAP provision portal at 192.168.4.1 while the phone is joined to Pocket-XXXX. */
+/** Talk to Pocket SoftAP provision portal at 192.168.4.1 while the phone is joined to E1-XXXX. */
 
 export const DEVICE_PROVISION_BASE = 'http://192.168.4.1'
 
