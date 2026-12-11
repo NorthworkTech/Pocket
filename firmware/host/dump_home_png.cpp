@@ -50,7 +50,7 @@ int main(int argc, char** argv) {
   set_pin(store.mut(), "0000");
   store.mut().home_visible = 0x01FF;
   store.mut().device_id = "00000000-0000-4000-8000-000000000065";
-  store.mut().device_name = "Pocket Classic";
+  store.mut().device_name = "Northwork E1";
   TClock clock;
   TWifi wifi;
   TCloud cloud;

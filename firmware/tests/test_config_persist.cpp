@@ -111,7 +111,7 @@ int main() {
     FileConfigStore store("/tmp/pocket-cfg-does-not-exist-xyz");
     DeviceConfig d = store.load();
     CHECK(!d.onboarding_complete);
-    CHECK(d.device_name == "Pocket Classic");
+    CHECK(d.device_name == "Northwork E1");
   }
 
   if (failures) {

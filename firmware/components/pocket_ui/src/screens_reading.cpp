@@ -235,14 +235,14 @@ void App::reading_sync_from_cloud() {
   const std::string json = cloud_.books_list_json(cfg_.device_id);
   if (json.empty()) {
     reading_load_local();
-    reading_status_ = "Couldn't reach Pocket Cloud \xC2\xB7 showing books on Pocket";
+    reading_status_ = "Couldn't reach Cloud \xC2\xB7 showing books on E1";
     return;
   }
   std::vector<Book> remote;
   if (!parse_books_list(json, remote)) {
     // Never treat a garbled reply as "library is empty" — that would delete books.
     reading_load_local();
-    reading_status_ = "Pocket Cloud sent an unexpected reply \xC2\xB7 showing books on Pocket";
+    reading_status_ = "Cloud sent an unexpected reply \xC2\xB7 showing books on E1";
     return;
   }
   const std::vector<IndexEntry> old_idx = read_index(root);
@@ -372,7 +372,7 @@ void App::reading_open_book(int index) {
   if (index < 0 || index >= static_cast<int>(books_.size())) return;
   const auto& b = books_[index];
   if (b.local_path.empty()) {
-    reading_status_ = wifi_.connected() ? "Sync first." : "Not on Pocket yet. Sync on Wi-Fi.";
+    reading_status_ = wifi_.connected() ? "Sync first." : "Not on E1 yet. Sync on Wi-Fi.";
     mark_content_dirty();
     return;
   }

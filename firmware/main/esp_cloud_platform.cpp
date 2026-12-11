@@ -144,13 +144,13 @@ std::string EspCloud::create_pair_session(const std::string& device_id) {
     ESP_LOGW(TAG, "pair create sent=%d HTTP %d resp=%s free_int=%u", sent ? 1 : 0, status, resp.c_str(),
              static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL)));
     if (!sent) {
-      last_error_ = "Pocket is on Wi-Fi but can't reach the internet yet.";
+      last_error_ = "E1 is on Wi-Fi but can't reach the internet yet.";
     } else if (status == 401 || status == 403) {
-      last_error_ = "Pocket Cloud didn't accept this Pocket. Update Pocket and try again.";
+      last_error_ = "E Series Cloud didn't accept this E1. Update E1 and try again.";
     } else if (status >= 500) {
-      last_error_ = "Pocket Cloud is having trouble right now.";
+      last_error_ = "E Series Cloud is having trouble right now.";
     } else {
-      last_error_ = "Pocket Cloud returned an error (" + std::to_string(status) + ").";
+      last_error_ = "E Series Cloud returned an error (" + std::to_string(status) + ").";
     }
     return {};
   }

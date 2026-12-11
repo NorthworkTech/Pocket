@@ -122,7 +122,7 @@ int main() {
   App app(store, clock, wifi, cloud, disp, &storage, &audio);
   app.boot();
   CHECK(app.screen() == ScreenId::OnboardingWelcome);
-  CHECK(app.config().device_name == "Pocket Classic");
+  CHECK(app.config().device_name == "Northwork E1");
 
   // Power must not jump to Lock during setup
   app.handle(InputEvent::PowerLong);
@@ -184,7 +184,7 @@ int main() {
   CHECK(app.config().onboarding_complete);
 
   // No naming screen ever
-  CHECK(app.config().device_name == "Pocket Classic");
+  CHECK(app.config().device_name == "Northwork E1");
 
   // Firmware-risk card forces erase
   {

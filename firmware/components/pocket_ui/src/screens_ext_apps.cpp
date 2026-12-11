@@ -82,7 +82,7 @@ void App::render_ext_app() {
   draw_status_bar();
   if (ext_app_index_ < 0 || ext_app_index_ >= static_cast<int>(ext_apps_.size())) {
     ui::header(canvas_, "Apps", true);
-    ui::empty_state(canvas_, ui::Icon::Info, "This app was removed", "It's no longer on this Pocket.");
+    ui::empty_state(canvas_, ui::Icon::Info, "This app was removed", "It's no longer on this E1.");
     return;
   }
   const ExtApp& app = ext_apps_[static_cast<size_t>(ext_app_index_)];
@@ -97,10 +97,10 @@ void App::render_ext_app() {
     ui::header(canvas_, app.name, true);
     if (app.status == "connect" || app.status == "reconnect") {
       ui::empty_state(canvas_, ui::Icon::Phone, app.status == "reconnect" ? "Sign in again" : "Sign in on your phone",
-                      "Open Pocket Companion, then Account \xE2\x86\x92 Apps, and sign in to " + app.name + ".");
+                      "Open Companion, then Account \xE2\x86\x92 Apps, and sign in to " + app.name + ".");
     } else {
       ui::empty_state(canvas_, ui::Icon::Cloud, "Getting " + app.name + " ready",
-                      "It appears here after your Pocket's next check-in.");
+                      "It appears here after your E1's next check-in.");
     }
     return;
   }

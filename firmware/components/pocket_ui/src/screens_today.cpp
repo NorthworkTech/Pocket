@@ -106,7 +106,7 @@ void App::render_today() {
   std::string k_line, k_meta;
   if (!next_calendar_event(&k_line, &k_meta)) {
     k_line = calendar_.empty() ? "No upcoming events" : "Nothing else coming up";
-    k_meta = cfg_.companion_linked ? "Link a calendar in Pocket Companion" : "Link Pocket to see your calendar";
+    k_meta = cfg_.companion_linked ? "Link a calendar in Companion" : "Link E1 to see your calendar";
     if (!calendar_.empty()) k_meta = "Next 7 days are clear";
   }
 

@@ -60,7 +60,7 @@ struct TOta : PlatformOta {
 int main() {
   const char* kManifest =
       R"({"build_id":"POCKET-LIVE-v999-next","version":"9.9.0","url":"https://x/fw.bin","size":1500000,)"
-      R"("version_name":"PocketOS 27.1 Beta","notes":["Faster PIN","New screensavers"]})";
+      R"("version_name":"FrostOS 27.1 Beta","notes":["Faster PIN","New screensavers"]})";
 
   // --- Check & install ------------------------------------------------------
   {

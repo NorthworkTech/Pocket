@@ -257,7 +257,7 @@ void App::render_clock() {
     if (focus_.index >= focus_.count) focus_.index = focus_.count - 1;
     int y = kListTop;
     if (n == 0) {
-      ui::empty_state(canvas_, Icon::Alarm, "No alarms yet", "Pocket rings even when it's locked.", 330);
+      ui::empty_state(canvas_, Icon::Alarm, "No alarms yet", "E1 rings even when it's locked.", 330);
       y = kBottomCtaY - kRowPitch;
     }
     for (int i = 0; i < n && i < 8; ++i) {

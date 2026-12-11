@@ -25,7 +25,7 @@ const std::vector<RootEntry>& settings_root_entries() {
   static const std::vector<RootEntry> k = {
       {nullptr, "CONNECTIONS", Icon::Home, ScreenId::SettingsRoot},
       {"Wi-Fi", nullptr, Icon::Wifi, ScreenId::SettingsWifi},
-      {"Pocket Cloud", nullptr, Icon::Cloud, ScreenId::SettingsCloud},
+      {"E Series Cloud", nullptr, Icon::Cloud, ScreenId::SettingsCloud},
       {nullptr, "PERSONALIZE", Icon::Home, ScreenId::SettingsRoot},
       {"Display", nullptr, Icon::Display, ScreenId::SettingsDisplay},
       {"Sound & quiet hours", nullptr, Icon::Sound, ScreenId::SettingsSound},
@@ -180,7 +180,7 @@ void App::render_settings() {
       y = ui::kv(canvas_, y, sd ? "Notes & data" : "Internal storage",
                  gb(storage_->free_bytes(storage_->data_root())) + " free");
     }
-    ui::section(canvas_, y + 6, "On Pocket");
+    ui::section(canvas_, y + 6, "On E1");
     y += 40;
     y = ui::kv(canvas_, y, "Books", std::to_string(books_.size()));
     y = ui::kv(canvas_, y, "Music", std::to_string(music_tracks_.size()) + (music_tracks_.size() == 1 ? " track" : " tracks"));
@@ -203,7 +203,7 @@ void App::render_settings() {
     focus_.count = 3;
     for (int i = 0; i < 3; ++i) ui::row(canvas_, row_y(kListTop, i), rows[i], i == focus_.index);
     canvas_.draw_text_wrapped(kSideMargin, row_y(kListTop, 3) + 4, kContentW, kWrapGap,
-                              "Pocket already refreshes the screen with every change and when you pause. Turn this "
+                              "E1 already refreshes the screen with every change and when you pause. Turn this "
                               "on only if you still notice faint ghosting.",
                               Canvas::TextRole::Caption, Gray::G0);
     return;
@@ -218,7 +218,7 @@ void App::render_settings() {
     y = ui::kv(canvas_, y, "Made by", "Northwork");
     y = ui::kv(canvas_, y, "Name", cfg_.device_name);
     y = ui::kv(canvas_, y, "Version", ver);
-    y = ui::kv(canvas_, y, "Pocket Cloud", cfg_.cloud_entitled ? "Subscribed" : "Not subscribed");
+    y = ui::kv(canvas_, y, "Cloud", cfg_.cloud_entitled ? "Subscribed" : "Not subscribed");
     y = ui::kv(canvas_, y, "Companion", cfg_.companion_linked ? "Linked" : "Not linked");
     ui::section(canvas_, y + 2, "What's new");
     canvas_.draw_text_wrapped(kSideMargin, y + 34, kContentW, kWrapGap,
@@ -226,7 +226,7 @@ void App::render_settings() {
                               Canvas::TextRole::Secondary, Gray::G0);
     focus_.count = 3;
     const Row acts[3] = {{"Controls tips", RowKind::Nav},
-                         {reset_armed_ ? "Press again to erase everything" : "Reset Pocket\xE2\x80\xA6",
+                         {reset_armed_ ? "Press again to erase everything" : "Reset E1\xE2\x80\xA6",
                           reset_armed_ ? RowKind::Action : RowKind::Plain},
                          {"Back", RowKind::Back}};
     for (int i = 0; i < 3; ++i) ui::row(canvas_, row_y(560, i), acts[i], i == focus_.index);
@@ -234,7 +234,7 @@ void App::render_settings() {
   }
 
   if (s == ScreenId::SettingsCloud) {
-    ui::header(canvas_, "Pocket Cloud", true);
+    ui::header(canvas_, "E Series Cloud", true);
     const char* status = "Not subscribed";
     if (cfg_.cloud_status == "trialing") status = "Trial";
     else if (cfg_.cloud_status == "active") status = "Subscribed";
@@ -243,7 +243,7 @@ void App::render_settings() {
     y = ui::kv(canvas_, y, "Companion", cfg_.companion_linked ? "Linked" : "Not linked");
     canvas_.draw_text_wrapped(kSideMargin, y, kContentW, kWrapGap,
                               wifi_.connected() ? "Sync Notes, Lists, Music and Reading with your phone."
-                                                : "Offline. Everything stays on Pocket until Wi-Fi returns.",
+                                                : "Offline. Everything stays on E1 until Wi-Fi returns.",
                               Canvas::TextRole::Secondary, Gray::G0);
     const int top = kListTop + 180;
     focus_.count = 3;
@@ -252,7 +252,7 @@ void App::render_settings() {
                          {"Link Companion", RowKind::Nav, {}, false, Icon::Phone, true}};
     for (int i = 0; i < 3; ++i) ui::row(canvas_, row_y(top, i), acts[i], i == focus_.index);
     canvas_.draw_text_wrapped(kSideMargin, row_y(top, 3) + 8, kContentW, kWrapGap,
-                              "7-day free trial. Cancel anytime in Companion. Link shows a QR for the Pocket app.",
+                              "7-day free trial. Cancel anytime in Companion. Link shows a QR code to scan.",
                               Canvas::TextRole::Caption, Gray::G0);
     if (now_ms_ < error_until_ms_ && !error_msg_.empty()) ui::toast(canvas_, error_msg_);
     return;
@@ -383,7 +383,7 @@ void App::render_settings() {
                                 "Add a network from your phone \xE2\x80\x94 your Personal Hotspot or another Wi-Fi.",
                                 Canvas::TextRole::Body, Gray::G0);
       canvas_.draw_text_wrapped(kSideMargin, kListTop + 120, kContentW, kWrapGap,
-                                "Pocket opens a short setup network and stays unlocked until you finish or cancel.",
+                                "E1 opens a short setup network and stays unlocked until you finish or cancel.",
                                 Canvas::TextRole::Secondary, Gray::G0);
       focus_.count = 3;
       const Row acts[3] = {{"Personal Hotspot", RowKind::Nav, {}, false, Icon::Phone, true},
@@ -443,7 +443,7 @@ void App::render_settings() {
     int y = kListTop + 80;
     if (n_known == 0) {
       canvas_.draw_text_wrapped(kSideMargin, y, kContentW, kWrapGap,
-                                "No saved networks yet. Add one from the Pocket app on your phone.",
+                                "No saved networks yet. Add one from Companion on your phone.",
                                 Canvas::TextRole::Secondary, Gray::G0);
       y += kRowPitch + 16;
     }

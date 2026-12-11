@@ -99,10 +99,10 @@ void App::render_sd_gate() {
   const char* body = "Reformat prepares the card for music and books. Eject leaves it unused.";
   if (sd_kind_ == SdContentKind::FirmwareRisk) {
     head = "This card looks modified";
-    body = "Reformat before Pocket uses it, or eject to keep its files.";
+    body = "Reformat before E1 uses it, or eject to keep its files.";
   } else if (sd_kind_ == SdContentKind::Media) {
     head = "Card has media files";
-    body = "Reformat clears the card for Pocket. Eject keeps your files.";
+    body = "Reformat clears the card for E1. Eject keeps your files.";
   }
   ui::empty_state(canvas_, ui::Icon::Sd, head, body, 360);
   focus_.count = 2;

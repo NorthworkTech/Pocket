@@ -119,7 +119,7 @@ void App::music_sync_from_cloud() {
   const std::string json = cloud_.music_list_json(cfg_.device_id, on_sd);
   if (json.empty()) {
     // Fetch failed — never let a network error hide the tracks already on Pocket.
-    music_status_ = "Couldn't reach Pocket Cloud \xC2\xB7 showing tracks on Pocket";
+    music_status_ = "Couldn't reach Cloud \xC2\xB7 showing tracks on E1";
     return;
   }
   std::vector<MusicTrack> remote;
@@ -287,7 +287,7 @@ void App::handle_music(InputEvent e) {
       music_index_ = focus_.index;
       const auto& t = music_tracks_[music_index_];
       if (t.local_path.empty()) {
-        music_status_ = wifi_.connected() ? "Sync first." : "Not on Pocket yet. Sync on Wi-Fi.";
+        music_status_ = wifi_.connected() ? "Sync first." : "Not on E1 yet. Sync on Wi-Fi.";
         mark_content_dirty();
         return;
       }

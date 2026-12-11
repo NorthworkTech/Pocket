@@ -17,7 +17,7 @@ inline constexpr size_t kMaxKnownWifi = 8;
 
 /** Device config (Spec §11.1 + Part B). Persisted via NVS and optional SD mirror. */
 struct DeviceConfig {
-  std::string device_name = "Pocket Classic";
+  std::string device_name = "Northwork E1";
   uint8_t pin_length = 4;
   std::array<uint8_t, 32> pin_hash{};
   uint8_t pin_salt[16]{};
@@ -79,7 +79,7 @@ struct DeviceConfig {
 };
 
 /** Consumer product branding (UI). Flash markers stay in `fw_build_id` only. */
-inline constexpr const char* kProductName = "Pocket Classic";
+inline constexpr const char* kProductName = "Northwork E1";
 inline constexpr const char* kConsumerVersion = "2.5.2";
 /** Body/list placeholder while a voice clip waits for cloud STT (honest offline UX). */
 inline constexpr const char* kVoicePendingText =

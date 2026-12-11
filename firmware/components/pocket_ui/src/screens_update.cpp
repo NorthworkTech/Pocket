@@ -36,7 +36,7 @@ bool App::parse_firmware_latest(const std::string& json, FirmwareUpdateInfo* out
   out->version_name = root.get_string("version_name");
   if (out->version_name.empty()) {
     const std::string dv = root.get_string("display_version");
-    out->version_name = dv.empty() ? std::string("Pocket update") : std::string(kOsName) + " " + dv;
+    out->version_name = dv.empty() ? std::string("FrostOS update") : std::string(kOsName) + " " + dv;
   }
   out->notes.clear();
   if (const JsonValue* notes = root.get("notes"); notes && notes->is_array()) {
@@ -67,7 +67,7 @@ void App::begin_firmware_update() {
   if (!parse_firmware_latest(meta, &info)) return result("Couldn't reach the update server. Try again later.");
   if (!info.build_id.empty() && info.build_id == cfg_.fw_build_id) return result("up-to-date");
   if (!ota_) return result("Updates aren't available on this build.");
-  if (info.size_bytes > kOtaSlotBytes) return result("This update is too large for Pocket.");
+  if (info.size_bytes > kOtaSlotBytes) return result("This update is too large for E1.");
 
   // 2) Found one — show what it is before anything is downloaded.
   update_info_ = info;
@@ -79,7 +79,7 @@ void App::begin_firmware_update() {
 void App::install_firmware_update() {
   const int batt = clock_.battery_percent();
   if (batt >= 0 && batt < 20) {
-    ota_status_ = "Charge Pocket to at least 20% to install this update.";
+    ota_status_ = "Charge E1 to at least 20% to install this update.";
     nav_.replace(ScreenId::SettingsUpdateResult);
     after_nav();
     return;
@@ -115,9 +115,9 @@ void App::render_update() {
   if (s == ScreenId::SettingsUpdateProgress && ota_installing_) {
     ui::waves(canvas_, kContentTop + 8, 250);
     canvas_.draw_text_centered(kCanvasW / 2, 360, "Installing update", Canvas::TextRole::ScreenTitle, Gray::G0);
-    const std::string& name = update_info_.version_name.empty() ? std::string("Pocket update") : update_info_.version_name;
+    const std::string& name = update_info_.version_name.empty() ? std::string("FrostOS update") : update_info_.version_name;
     canvas_.draw_text_centered(kCanvasW / 2, 416, name, Canvas::TextRole::Secondary, Gray::G0);
-    canvas_.draw_text_centered(kCanvasW / 2, 460, "Pocket restarts when it's done.", Canvas::TextRole::Caption, Gray::G0);
+    canvas_.draw_text_centered(kCanvasW / 2, 460, "E1 restarts when it's done.", Canvas::TextRole::Caption, Gray::G0);
     canvas_.draw_text_centered(kCanvasW / 2, 486, "Keep it nearby and charged.", Canvas::TextRole::Caption, Gray::G0);
     // Progress (repainted alone as the download advances).
     const int pct = std::clamp(ota_progress_, 0, 100);
@@ -155,7 +155,7 @@ void App::render_update() {
     y += 36;
     if (update_info_.notes.empty()) {
       y = canvas_.draw_text_wrapped(kSideMargin, y, kContentW, kWrapGap,
-                                    "Improvements and fixes for Pocket.", Canvas::TextRole::Secondary, Gray::G0);
+                                    "Improvements and fixes for E1.", Canvas::TextRole::Secondary, Gray::G0);
     }
     for (const auto& n : update_info_.notes) {
       if (y > kBottomCtaY - kRowPitch - 60) break;
@@ -171,7 +171,7 @@ void App::render_update() {
   // Result.
   const bool current = ota_status_ == "up-to-date";
   if (current) {
-    ui::empty_state(canvas_, Icon::Check, "Pocket is up to date", kOsDisplayName, 380);
+    ui::empty_state(canvas_, Icon::Check, "E1 is up to date", kOsDisplayName, 380);
   } else {
     ui::empty_state(canvas_, Icon::Info, "Software update", ota_status_, 380);
   }

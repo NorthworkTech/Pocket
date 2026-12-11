@@ -56,7 +56,7 @@ struct TCloud : PlatformCloud {
   std::string pair_status(const std::string&) override { return "pending"; }
   void refresh_entitlement(DeviceConfig&) override {}
   std::string stt_transcribe(const std::vector<uint8_t>&) override { return {}; }
-  std::string last_error() const override { return "Pocket is on Wi-Fi but can't reach the internet yet."; }
+  std::string last_error() const override { return "E1 is on Wi-Fi but can't reach the internet yet."; }
 };
 struct TDisp : PlatformDisplay {
   void present(const Canvas&, RefreshMode) override {}

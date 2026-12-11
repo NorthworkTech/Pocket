@@ -139,7 +139,7 @@ void App::maybe_battery_saver() {
   if (!battery_saver_ && b <= 15) {
     battery_saver_ = true;
     if (nav_.current() != ScreenId::Lock && nav_.current() != ScreenId::Pin) {
-      error_msg_ = "Battery saver on \xE2\x80\x94 Pocket checks in less often until you charge.";
+      error_msg_ = "Battery saver on \xE2\x80\x94 E1 checks in less often until you charge.";
       error_until_ms_ = now_ms_ + 5000;
       transient_error_armed_ = true;
     }
@@ -313,7 +313,7 @@ void App::render_restore() {
   draw_status_bar();
   ui::header(canvas_, "Welcome back");
   ui::empty_state(canvas_, ui::Icon::Cloud, "Restore from a backup?",
-                  "Bring back your settings, alarms and reading places. Notes and lists come back from Pocket Cloud "
+                  "Bring back your settings, alarms and reading places. Notes and lists come back from E Series Cloud "
                   "either way.",
                   330);
   if (!restore_offer_label_.empty())
@@ -352,7 +352,7 @@ bool App::offer_restore_if_any() {
   restore_offer_json_ = body;
   const std::string when = b->get_string("created_at");
   const std::string from = b->get_string("device_name");
-  restore_offer_label_ = "From " + (from.empty() ? std::string("your Pocket") : from) +
+  restore_offer_label_ = "From " + (from.empty() ? std::string("your E1") : from) +
                          (when.size() >= 10 ? " \xC2\xB7 " + when.substr(0, 10) : std::string());
   return true;
 }

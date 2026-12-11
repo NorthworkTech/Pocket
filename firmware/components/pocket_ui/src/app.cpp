@@ -188,7 +188,7 @@ void App::ring_find_my_pocket() {
   }
   if (audio_) audio_->set_volume(cfg_.volume_percent);
   if (nav_.current() != ScreenId::Lock && nav_.current() != ScreenId::Pin) {
-    error_msg_ = "Found it \xE2\x80\x94 Pocket Companion asked Pocket to chime.";
+    error_msg_ = "Found it \xE2\x80\x94 Companion asked E1 to chime.";
     error_until_ms_ = now_ms_ + 5000;
     transient_error_armed_ = true;
     mark_content_dirty();
@@ -661,14 +661,14 @@ void App::maybe_wifi_auto_reconnect() {
 bool App::mint_pair_session() {
   // Right after joining Wi-Fi the link can need a few seconds (DHCP/DNS settle, SoftAP
   // teardown). Retry with backoff for ~10 s and say what's happening meanwhile.
-  show_status("Connecting to Pocket Cloud\xE2\x80\xA6");
+  show_status("Connecting to E Series Cloud\xE2\x80\xA6");
   display_.wait_idle(1500);  // don't overlap the panel refresh with TLS (power peaks)
   pair_error_.clear();
   static constexpr uint32_t kBackoffMs[] = {0, 1000, 2000, 3000, 4000};
   for (uint32_t wait : kBackoffMs) {
     if (wait) clock_.sleep_ms(wait);
     if (!wifi_.connected()) {
-      pair_error_ = "Pocket lost its Wi-Fi connection.";
+      pair_error_ = "E1 lost its Wi-Fi connection.";
       break;
     }
     const std::string code = cloud_.create_pair_session(cfg_.device_id);
@@ -683,7 +683,7 @@ bool App::mint_pair_session() {
   pair_code_.clear();
   pair_status_ = "expired";
   if (pair_error_.empty()) pair_error_ = cloud_.last_error();
-  if (pair_error_.empty()) pair_error_ = "Pocket couldn't reach Pocket Cloud.";
+  if (pair_error_.empty()) pair_error_ = "E1 couldn't reach E Series Cloud.";
   error_msg_ = "Couldn't get a pairing code \xE2\x80\x94 " + pair_error_;
   error_until_ms_ = now_ms_ + 4000;
   return false;
@@ -1113,8 +1113,8 @@ void App::tick(uint32_t now_ms) {
     if (b >= 0 && level < battery_warned_ && nav_.current() != ScreenId::Lock &&
         nav_.current() != ScreenId::ClockRinging) {
       battery_warned_ = level;
-      error_msg_ = level == 5 ? "Battery critically low \xE2\x80\x94 charge Pocket now."
-                              : "Battery low \xE2\x80\x94 charge Pocket soon.";
+      error_msg_ = level == 5 ? "Battery critically low \xE2\x80\x94 charge E1 now."
+                              : "Battery low \xE2\x80\x94 charge E1 soon.";
       error_until_ms_ = now_ms_ + 5000;
       transient_error_armed_ = true;
       play_sound(SoundId::Attention);
@@ -1639,13 +1639,13 @@ void App::render_lock() {
   }
   const bool plain = cfg_.screensaver == kScreensaverPlain;
   if (plain) {
-    const int wm_w = canvas_.text_width("Pocket", Canvas::TextRole::WordMark);
+    const int wm_w = canvas_.text_width("Northwork", Canvas::TextRole::WordMark);
     const int mark = 30;
     const int total = mark + 14 + wm_w;
     const int x0 = (kCanvasW - total) / 2;
     const int y = 330;
     draw_pocket_mark(x0 + mark, y + canvas_.text_height(Canvas::TextRole::WordMark) / 2);
-    canvas_.draw_text(x0 + mark + 14, y, "Pocket", Canvas::TextRole::WordMark, Gray::G0);
+    canvas_.draw_text(x0 + mark + 14, y, "Northwork", Canvas::TextRole::WordMark, Gray::G0);
     canvas_.dotted_hline(kCanvasW / 2 - 60, y + 72, 120, Gray::G0, 3);
     int ly = y + 92;
     if (!cfg_.lock_message.empty()) {
@@ -1683,10 +1683,10 @@ void App::render_lock() {
   }
   const int wm_h = canvas_.text_height(Canvas::TextRole::WordMark);
   const int wm_y = kArtH + (lines.empty() ? 38 : lines.size() == 1 ? 16 : 6);
-  const int wm_w = canvas_.text_width("Pocket", Canvas::TextRole::WordMark);
+  const int wm_w = canvas_.text_width("Northwork", Canvas::TextRole::WordMark);
   const int x0 = (kCanvasW - (wm_w + 38)) / 2;
   draw_pocket_mark(x0 + 26, wm_y + wm_h / 2);
-  canvas_.draw_text(x0 + 38, wm_y, "Pocket", Canvas::TextRole::WordMark, Gray::G0);
+  canvas_.draw_text(x0 + 38, wm_y, "Northwork", Canvas::TextRole::WordMark, Gray::G0);
   int ly = wm_y + wm_h + 4;
   for (const auto& l : lines) {
     const int mw = std::min(kContentW, canvas_.text_width(l.first, l.second));

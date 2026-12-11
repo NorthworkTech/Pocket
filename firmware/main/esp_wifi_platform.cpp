@@ -199,9 +199,9 @@ esp_err_t handle_options(httpd_req_t* req) {
 const char* join_reason_text(uint8_t r) {
   switch (r) {
     case 0:
-      return "Pocket couldn't join that network in time.";
+      return "E1 couldn't join that network in time.";
     case 201:  // NO_AP_FOUND
-      return "Pocket can't find that network. Move closer or check it's 2.4 GHz.";
+      return "E1 can't find that network. Move closer or check it's 2.4 GHz.";
     case 2:    // AUTH_EXPIRE
     case 15:   // 4WAY_HANDSHAKE_TIMEOUT
     case 202:  // AUTH_FAIL
@@ -210,9 +210,9 @@ const char* join_reason_text(uint8_t r) {
     case 211:  // NO_AP_FOUND_IN_AUTHMODE_THRESHOLD
       return "That password didn't work. Check it and try again.";
     case 203:  // ASSOC_FAIL
-      return "The router refused Pocket. Try again in a moment.";
+      return "The router refused E1. Try again in a moment.";
     default:
-      return "Pocket couldn't join that network. Try again.";
+      return "E1 couldn't join that network. Try again.";
   }
 }
 
@@ -308,13 +308,13 @@ esp_err_t handle_wifi_post(httpd_req_t* req) {
   ESP_LOGI(TAG, "provision credentials received for %s", ssid);
 
   httpd_resp_set_type(req, "application/json");
-  return httpd_resp_send(req, "{\"ok\":true,\"message\":\"Connecting Pocket to Wi-Fi\"}", HTTPD_RESP_USE_STRLEN);
+  return httpd_resp_send(req, "{\"ok\":true,\"message\":\"Connecting E1 to Wi-Fi\"}", HTTPD_RESP_USE_STRLEN);
 }
 
 static const char kPortalHtml[] = R"HTML(<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Pocket Classic · Wi‑Fi</title>
+<title>Northwork E1 · Wi‑Fi</title>
 <style>
 body{font-family:system-ui,sans-serif;margin:1.25rem;max-width:28rem;color:#111;background:#f7f5f2}
 h1{font-size:1.35rem;margin:0 0 .35rem}p{color:#555;line-height:1.4}
@@ -328,8 +328,8 @@ button.sec{background:#fff;color:#111;border:1px solid #ccc}
 .hint{font-size:.9rem;color:#666}
 a.back{display:inline-block;margin-top:1rem;color:#111;font-weight:600}
 </style></head><body>
-<h1>Pocket Classic</h1>
-<p id="blurb">Choose a network for Pocket to join.</p>
+<h1>Northwork E1</h1>
+<p id="blurb">Choose a network for E1 to join.</p>
 <div class="modes">
 <button type="button" id="modeHome" class="sec">Home Wi‑Fi</button>
 <button type="button" id="modePhone">Use phone data</button>
@@ -341,9 +341,9 @@ a.back{display:inline-block;margin-top:1rem;color:#111;font-weight:600}
 <button type="button" id="toggleManual" class="sec">Enter name instead</button>
 <label for="password" id="passLabel">Password</label>
 <input id="password" type="password" autocomplete="current-password"/>
-<button id="go" type="button">Connect Pocket</button>
+<button id="go" type="button">Connect E1</button>
 <div class="msg" id="msg">Looking for networks…</div>
-<a class="back" id="returnLink" href="https://northwork.app/pocket/app/link">Back to Pocket Companion</a>
+<a class="back" id="returnLink" href="https://northwork.app/pocket/app/link">Back to E Series Companion</a>
 <script>
 const msg=document.getElementById('msg');
 const sel=document.getElementById('ssid');
@@ -365,11 +365,11 @@ function setMode(isPhone){
   document.getElementById('modeHome').className=phone?'sec':'';
   document.getElementById('modePhone').className=phone?'':'sec';
   document.getElementById('blurb').innerHTML=phone
-    ?'Choose this phone’s <strong>Personal Hotspot</strong> so Pocket uses cell data.'
+    ?'Choose this phone’s <strong>Personal Hotspot</strong> so E1 uses cell data.'
     :'Choose your <strong>home network</strong>.';
   document.getElementById('hint').textContent=phone
-    ?'After connecting, leave the Pocket network and turn Personal Hotspot back on.'
-    :'Pocket joins the network. When it shows a pairing code, open Pocket Companion.';
+    ?'After connecting, leave the E1 setup network and turn Personal Hotspot back on.'
+    :'E1 joins the network. When it shows a pairing code, open E Series Companion.';
   document.getElementById('ssidLabel').textContent=phone?'Personal Hotspot':'Home network';
   document.getElementById('passLabel').textContent=phone?'Hotspot password':'Password';
   sortFill();
@@ -415,10 +415,10 @@ async function sendWifi(){
     const res=await fetch('/api/wifi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     const j=await res.json();
     if(!res.ok){msg.textContent=j.message||'Couldn\'t send. Try again.';return false;}
-    msg.textContent='Pocket is joining '+ssid+'…';
+    msg.textContent='E1 is joining '+ssid+'…';
     watchJoin(ssid);
     return true;
-  }catch(e){msg.textContent='Couldn\'t send. Stay on the Pocket network and try again.';return false;}
+  }catch(e){msg.textContent='Couldn\'t send. Stay on the E1 setup network and try again.';return false;}
 }
 function done(html){msg.innerHTML=html;document.getElementById('go').disabled=false;}
 async function watchJoin(ssid){
@@ -431,23 +431,23 @@ async function watchJoin(ssid){
     if(!st){
       // Pocket closes its setup network once it is online — that is the success path.
       if(seenConnecting||i>3){
-        done('<strong>Pocket is online.</strong> Its setup network has closed. Rejoin your usual Wi-Fi'+
-          (phone?' (turn Personal Hotspot back on)':'')+', then link Pocket using the code on its screen.'+
-          '<br><a class="back" href="'+ret+(ret.includes('?')?'&':'?')+'wifi=1">Continue in Pocket Companion</a>');
+        done('<strong>E1 is online.</strong> Its setup network has closed. Rejoin your usual Wi-Fi'+
+          (phone?' (turn Personal Hotspot back on)':'')+', then link E1 using the code on its screen.'+
+          '<br><a class="back" href="'+ret+(ret.includes('?')?'&':'?')+'wifi=1">Continue in E Series Companion</a>');
         return;
       }
       continue;
     }
-    if(st.join==='connecting'){seenConnecting=true;msg.textContent='Pocket is joining '+ssid+'…';continue;}
+    if(st.join==='connecting'){seenConnecting=true;msg.textContent='E1 is joining '+ssid+'…';continue;}
     if(st.join==='failed'){done('<strong>Couldn\'t connect.</strong> '+(st.join_error||'Check the password and try again.'));return;}
     if(st.join==='connected'){
-      done('<strong>Pocket is online.</strong> Rejoin your usual Wi-Fi'+(phone?' (turn Personal Hotspot back on)':'')+
-        ', then link Pocket using the code on its screen.<br><a class="back" href="'+ret+(ret.includes('?')?'&':'?')+
-        'wifi=1">Continue in Pocket Companion</a>');
+      done('<strong>E1 is online.</strong> Rejoin your usual Wi-Fi'+(phone?' (turn Personal Hotspot back on)':'')+
+        ', then link E1 using the code on its screen.<br><a class="back" href="'+ret+(ret.includes('?')?'&':'?')+
+        'wifi=1">Continue in E Series Companion</a>');
       return;
     }
   }
-  done('Still waiting for Pocket. Check its screen for details.');
+  done('Still waiting for E1. Check its screen for details.');
 }
 async function load(){
   try{
@@ -458,12 +458,12 @@ async function load(){
     if(!window._nets.length){msg.textContent='No networks found. Enter a network name.';manual.style.display='block';sel.style.display='none';}
     setMode(phone);
     if(preSsid){
-      msg.textContent='Sending network from Pocket Companion…';
+      msg.textContent='Sending network from E Series Companion…';
       await sendWifi();
       return;
     }
-    msg.textContent=phone?'Enter the hotspot password, then tap Connect Pocket.':'Enter the Wi‑Fi password, then tap Connect Pocket.';
-  }catch(e){msg.textContent='Couldn\'t reach Pocket. Stay connected to the Pocket network.';}
+    msg.textContent=phone?'Enter the hotspot password, then tap Connect E1.':'Enter the Wi‑Fi password, then tap Connect E1.';
+  }catch(e){msg.textContent='Couldn\'t reach E1. Stay connected to the E1 setup network.';}
 }
 document.getElementById('go').onclick=()=>void sendWifi();
 load();

@@ -867,7 +867,7 @@ void App::render_notes() {
     const int n = static_cast<int>(data_.lists.size());
     if (n == 0) {
       ui::empty_state(canvas_, Icon::Check, "No lists yet",
-                      "Shopping, packing, to-dos. Lists stay on Pocket and sync when linked.", 360);
+                      "Shopping, packing, to-dos. Lists stay on E1 and sync when linked.", 360);
       focus_.count = 1;
     } else {
       focus_.count = n + 1;
@@ -1178,7 +1178,7 @@ void App::render_pass() {
   ui::header(canvas_, "Pass", true);
   if (cfg_.parental_hide_pass_share) {
     ui::empty_state(canvas_, Icon::Lock, "Pass sharing is off",
-                    "Turned off in parental controls from Pocket Companion.", 360);
+                    "Turned off in parental controls from Companion.", 360);
     return;
   }
   if (data_.passes.empty()) {

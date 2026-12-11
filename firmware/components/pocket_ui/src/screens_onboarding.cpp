@@ -97,11 +97,11 @@ void App::render_onboarding() {
 
   switch (s) {
     case ScreenId::OnboardingWelcome: {
-      title("Welcome to Pocket");
+      title("Welcome to E1");
       int y = canvas_.draw_text_wrapped(kSideMargin, below_title(ty) - 4, kWrapW, kLineGap,
                                         "Notes, lists, and daily tools \xE2\x80\x94 quiet, focused, always with you.",
                                         Canvas::TextRole::Body, Gray::G0);
-      y = lead(y + 8, "Setup takes about three minutes with the Pocket app on your phone.");
+      y = lead(y + 8, "Setup takes about three minutes with Companion on your phone.");
       const int art_y = y + 24;
       const int art_h = kBottomCtaY - 24 - art_y;
       if (art_h > 120) {
@@ -114,8 +114,8 @@ void App::render_onboarding() {
       break;
     }
     case ScreenId::OnboardingCompanionDownload: {
-      title("Get the Pocket app");
-      const int y = lead(below_title(ty) - 4, "Scan with your phone's camera to install Pocket.");
+      title("Get Companion");
+      const int y = lead(below_title(ty) - 4, "Scan with your phone's camera to install Companion.");
       const int qr = 200;
       const int qy = y + 30;
       qr_card(canvas_, qy, qr, companion_download_url());
@@ -141,7 +141,7 @@ void App::render_onboarding() {
         break;
       }
       const char* head = "Card detected";
-      const char* body = "Reformat for Pocket music and files, or eject.";
+      const char* body = "Reformat for E1 music and files, or eject.";
       const char* acts[2] = {"Reformat and continue", "Eject"};
       if (sd_kind_ == SdContentKind::Absent) {
         head = "No card inserted";
@@ -150,10 +150,10 @@ void App::render_onboarding() {
         acts[1] = "Continue without a card";
       } else if (sd_kind_ == SdContentKind::FirmwareRisk) {
         head = "This card looks modified";
-        body = "Reformat before Pocket uses it, or eject to keep its files.";
+        body = "Reformat before E1 uses it, or eject to keep its files.";
       } else if (sd_kind_ == SdContentKind::Media) {
         head = "Card has media files";
-        body = "Reformat clears the card for Pocket. Eject keeps your files.";
+        body = "Reformat clears the card for E1. Eject keeps your files.";
       } else if (sd_kind_ == SdContentKind::Empty) {
         head = "Empty card ready";
         body = "Reformat prepares the card, or eject to leave it unused.";
@@ -167,7 +167,7 @@ void App::render_onboarding() {
     }
     case ScreenId::OnboardingWifiList: {
       title("Choose Wi-Fi");
-      int y = lead(below_title(ty) - 4, "You'll enter the password in the Pocket app.");
+      int y = lead(below_title(ty) - 4, "You'll enter the password in Companion.");
       const int top = y + 16;
       constexpr int kMaxVisible = 7;
       const int shown = std::min(static_cast<int>(wifi_networks_.size()), kMaxVisible);
@@ -222,11 +222,11 @@ void App::render_onboarding() {
       break;
     }
     case ScreenId::OnboardingCompanionQr: {
-      title("Link Pocket");
+      title("Link E1");
       if (pair_code_.empty()) {
         // No network calls while drawing: the screen states what failed and how to retry.
-        std::string body = pair_error_.empty() ? std::string("Pocket couldn't reach Pocket Cloud.") : pair_error_;
-        if (!cfg_.wifi_ssid.empty() && wifi_.connected()) body += " Pocket is on " + cfg_.wifi_ssid + ".";
+        std::string body = pair_error_.empty() ? std::string("E1 couldn't reach E Series Cloud.") : pair_error_;
+        if (!cfg_.wifi_ssid.empty() && wifi_.connected()) body += " E1 is on " + cfg_.wifi_ssid + ".";
         ui::empty_state(canvas_, Icon::Cloud, "Couldn't get a pairing code", body, 360);
         focus_.count = 2;
         ui::row(canvas_, kBottomCtaY - kRowPitch, Row{"Try again", RowKind::Action, {}, false, Icon::Update, true},
@@ -235,7 +235,7 @@ void App::render_onboarding() {
                 focus_.index == 1);
         break;
       }
-      const int y = lead(below_title(ty) - 4, "In the Pocket app, scan this code to link Pocket to your account.");
+      const int y = lead(below_title(ty) - 4, "In Companion, scan this code to link E1 to your account.");
       const int qr = 176;
       const int qy = y + 26;
       qr_card(canvas_, qy, qr, pair_code_.empty() ? std::string() : companion_pair_url(pair_code_));
@@ -261,7 +261,7 @@ void App::render_onboarding() {
     }
     case ScreenId::OnboardingPinLength: {
       title("Choose a PIN");
-      const int y = lead(below_title(ty) - 4, "Unlock Pocket with a short code. You can change it later in Settings.");
+      const int y = lead(below_title(ty) - 4, "Unlock E1 with a short code. You can change it later in Settings.");
       focus_.count = 2;
       ui::row(canvas_, y + 24, Row{"4 digits", RowKind::Value, "Quicker"}, focus_.index == 0);
       ui::row(canvas_, y + 24 + kRowPitch, Row{"6 digits", RowKind::Value, "Stronger"}, focus_.index == 1);
@@ -331,7 +331,7 @@ void App::render_onboarding() {
         centered(canvas_, 384, cfg_.device_name.empty() ? std::string(kProductName) : cfg_.device_name,
                  Canvas::TextRole::Secondary);
         canvas_.draw_text_wrapped(kSideMargin + 30, 436, kContentW - 60, kLineGap,
-                                  "Take a 30-second tour of the controls, or start using Pocket.",
+                                  "Take a 30-second tour of the controls, or start using E1.",
                                   Canvas::TextRole::Secondary, Gray::G0);
         focus_.count = 2;
         ui::button(canvas_, kBottomCtaY - kRowPitch, "Go to Home", focus_.index == 0);
@@ -448,7 +448,7 @@ void App::handle_onboarding(InputEvent e) {
   }
 
   if (s == ScreenId::OnboardingWelcome && e == InputEvent::Select) {
-    if (cfg_.device_name.empty()) cfg_.device_name = "Pocket";
+    if (cfg_.device_name.empty()) cfg_.device_name = kProductName;
     store_.save(cfg_);
     play_sound(SoundId::Click);
     // Straight on to Storage: the Link step's QR opens Pocket Companion in the browser, so a
@@ -866,7 +866,7 @@ void App::handle_onboarding(InputEvent e) {
         }
         play_sound(SoundId::Success);
         cfg_.onboarding_complete = true;
-        if (cfg_.device_name.empty()) cfg_.device_name = "Pocket";
+        if (cfg_.device_name.empty()) cfg_.device_name = kProductName;
         cfg_.seen_whats_new_build = cfg_.fw_build_id;
         store_.save(cfg_);
         go_home();
@@ -895,7 +895,7 @@ void App::handle_onboarding(InputEvent e) {
       }
       play_sound(SoundId::Success);
       cfg_.onboarding_complete = true;
-      if (cfg_.device_name.empty()) cfg_.device_name = "Pocket";
+      if (cfg_.device_name.empty()) cfg_.device_name = kProductName;
       cfg_.seen_whats_new_build = cfg_.fw_build_id;
       store_.save(cfg_);
       go_home();

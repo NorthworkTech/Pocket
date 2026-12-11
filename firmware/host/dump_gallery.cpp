@@ -66,7 +66,7 @@ int main(int argc, char** argv) {
   store.mut().pin_length = 4;
   set_pin(store.mut(), "0000");
   store.mut().home_visible = 0x01FF;
-  store.mut().device_name = "Pocket";
+  store.mut().device_name = "Northwork E1";
   TClock clock;
   TWifi wifi;
   TCloud cloud;
@@ -105,7 +105,7 @@ int main(int argc, char** argv) {
       "cloud", "update", "update-progress", "update-result", "ringing", "update-available", "today", "storage", "advanced", "restore"};
   const int n_screens = static_cast<int>(ScreenId::OnboardingRestore) + 1;
   FirmwareUpdateInfo upd;
-  upd.version_name = "PocketOS 27.1 Beta";
+  upd.version_name = "FrostOS 27.1 Beta";
   upd.size_bytes = 1572864;
   upd.notes = {"Tap the power button for Home. Hold it to lock.", "Smooth PIN entry and cleaner screen updates everywhere.", "Five new screensavers, and a quieter lock screen.", "Faster, longer dictation with clear progress."};
   app.host_set_update(upd);
