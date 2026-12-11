@@ -4,7 +4,7 @@ import { relativeTime } from '../lib/utils'
 import { Icon } from './Icon'
 
 const QUEUED_MSG =
-  "Pocket will chime the next time it checks in — within a minute while it's awake, up to 10 minutes on the lock screen."
+  "E1 will chime the next time it checks in — within a minute while it's awake, up to 10 minutes on the lock screen."
 
 /** "Find my Pocket" card: queues a one-off chime that Pocket plays on its next check-in. */
 export function FindMyPocket({
@@ -30,7 +30,7 @@ export function FindMyPocket({
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable. Try again when you're connected.")
       else if (err instanceof Error && err.message) setError(err.message)
-      else setError("Couldn't reach Pocket Cloud. Try again.")
+      else setError("Couldn't reach E Series Cloud. Try again.")
     } finally {
       setBusy(false)
     }
@@ -43,18 +43,18 @@ export function FindMyPocket({
           <Icon name="bell" size={18} stroke={2} />
         </span>
         <h2 id="find-pocket-title" className="card-heading__title">
-          Find my Pocket
+          Find my E1
         </h2>
       </div>
-      <p className="muted">Play a short chime on Pocket to find it nearby.</p>
+      <p className="muted">Play a short chime on E1 to find it nearby.</p>
       {!online && lastSeen ? (
         <p className="muted card-note">
-          Pocket last checked in {relativeTime(lastSeen)}. A chime waits up to 30 minutes for it to come back online.
+          E1 last checked in {relativeTime(lastSeen)}. A chime waits up to 30 minutes for it to come back online.
         </p>
       ) : null}
       <button type="button" className="btn btn-primary btn-block" disabled={busy} onClick={() => void onRing()}>
         <Icon name="bell" size={18} stroke={2.2} />
-        {busy ? 'Sending…' : 'Play sound on Pocket'}
+        {busy ? 'Sending…' : 'Play sound on E1'}
       </button>
       <div aria-live="polite">
         {queued ? (

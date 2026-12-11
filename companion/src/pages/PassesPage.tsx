@@ -9,7 +9,7 @@ export function PassesPage() {
     <div className="page stack">
       <PageHeader title="Passes" back={{ to: '/home', label: 'Home' }} />
       <EmptyState icon="pass" title="Coming soon">
-        Boarding passes and tickets from your Pocket will show here in a free update.
+        Boarding passes and tickets from your E1 will show here in a free update.
       </EmptyState>
     </div>
   )

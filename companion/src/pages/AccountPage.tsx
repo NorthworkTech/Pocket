@@ -29,20 +29,20 @@ export function AccountPage() {
         <div className="stack-sm" style={{ gap: 0, minWidth: 0 }}>
           <span style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis' }}>{user?.email ?? '—'}</span>
           <span className="muted" style={{ fontSize: '0.875rem' }}>
-            Pocket Cloud · {plan}
+            E Series Cloud · {plan}
           </span>
         </div>
       </div>
 
-      <Group title="Pocket">
+      <Group title="E1">
         <Row icon="device" to="/devices" title="Devices" />
-        <Row icon="family" to="/family" title="Pocket Family" detail="Share lists with the people you live with" />
-        <Row icon="calendar" to="/calendar" title="Calendar" detail="Your events on Pocket's Today" />
-        <Row icon="sparkle" to="/apps" title="Apps" detail="Apps from Northwork on your Pocket" />
-        <Row icon="link" to="/link" title="Link a Pocket" />
+        <Row icon="family" to="/family" title="Family" detail="Share lists with the people you live with" />
+        <Row icon="calendar" to="/calendar" title="Calendar" detail="Your events on E1's Today" />
+        <Row icon="sparkle" to="/apps" title="Apps" detail="Apps from Northwork on your E1" />
+        <Row icon="link" to="/link" title="Link an E1" />
       </Group>
 
-      <Group title="Pocket Cloud">
+      <Group title="E Series Cloud">
         <Row icon="cloud" tone="accent" to="/billing" title="Subscription" value={plan} />
         <Row icon="backup" to="/backup" title="Backup & restore" />
         <Row icon="external" to="/connectors" title="Connectors" detail="Google Drive, Dropbox, OneDrive" />
@@ -50,7 +50,7 @@ export function AccountPage() {
 
       <Group title="More">
         <Row icon="code" to="/developer" title="Developer" />
-        {user?.is_admin || user?.role === 'admin' ? <Row icon="settings" to="/admin/" title="Pocket Cloud admin" /> : null}
+        {user?.is_admin || user?.role === 'admin' ? <Row icon="settings" to="/admin/" title="E Series Cloud admin" /> : null}
         <Row icon="logout" tone="danger" title="Sign out" onClick={() => void onSignOut()} />
       </Group>
     </div>

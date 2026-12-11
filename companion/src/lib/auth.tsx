@@ -46,7 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(null)
         setEntitlement(null)
         setOffline(true)
-        setError('Pocket Cloud is temporarily unavailable.')
+        setError('E Series Cloud is temporarily unavailable.')
         return
       }
 
@@ -73,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           })
           if (!res.ok) {
             if (res.status === 403) {
-              throw new ApiError('Sync paused. Resubscribe to use Pocket Cloud on this phone.', 403)
+              throw new ApiError('Sync paused. Resubscribe to use E Series Cloud on this phone.', 403)
             }
             throw new ApiError('flush failed', res.status)
           }
@@ -89,7 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setOffline(true)
         setError(
           err instanceof ApiError && err.code === 'not_connected'
-            ? 'Pocket Cloud is temporarily unavailable.'
+            ? 'E Series Cloud is temporarily unavailable.'
             : "You're offline or the server is unreachable.",
         )
       } else {

@@ -40,7 +40,7 @@ export function DevicesPage() {
   return (
     <div className="page stack">
       <PageHeader
-        title="Your Pocket"
+        title="Your E1"
         subtitle="Name, sound, display and Wi-Fi for each linked device."
         action={
           <Link className="btn btn-secondary btn-sm" to="/link">
@@ -53,10 +53,10 @@ export function DevicesPage() {
 
       {showHelp ? (
         <div className="panel stack-sm" role="dialog" aria-label="Link instructions">
-          <p>On your Pocket: open Link, then continue in this app.</p>
+          <p>On your E1: open Link, then continue in this app.</p>
           <div className="actions-row">
             <Link className="btn btn-primary" to="/link">
-              Link a Pocket
+              Link an E1
             </Link>
             <button type="button" className="btn btn-ghost" onClick={() => setShowHelp(false)}>
               Close
@@ -70,14 +70,14 @@ export function DevicesPage() {
       ) : devices.length === 0 ? (
         <EmptyState
           icon="device"
-          title="No Pocket linked yet"
+          title="No E1 linked yet"
           action={
             <Link className="btn btn-primary" to="/link">
-              Link a Pocket
+              Link an E1
             </Link>
           }
         >
-          On Pocket, open Link. You'll share Wi-Fi from this phone, then confirm the code on the device.
+          On E1, open Link. You'll share Wi-Fi from this phone, then confirm the code on the device.
         </EmptyState>
       ) : (
         devices.map((d) => (
@@ -86,7 +86,7 @@ export function DevicesPage() {
               <PocketMark size={22} />
             </div>
             <div className="device-card__body">
-              <span className="device-card__name">{d.device_name || 'Pocket'}</span>
+              <span className="device-card__name">{d.device_name || 'E1'}</span>
               <span className="device-card__meta">
                 <span className={isOnline(d) ? 'dot online' : 'dot'} />
                 {isOnline(d)

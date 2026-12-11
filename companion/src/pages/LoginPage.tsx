@@ -75,9 +75,9 @@ export function LoginPage() {
       <div className="page stack auth-page">
         <WordMark to="/" />
         <div className="stack-sm">
-          <h1>Sign in to Pocket</h1>
+          <h1>Sign in to E Series</h1>
           <p className="muted">
-            Pocket uses your Northwork account — the same one you use on northwork.app and in the Community.
+            E Series uses your Northwork account — the same one you use on northwork.app and in the Community.
           </p>
         </div>
         <div className="panel stack">
@@ -95,7 +95,7 @@ export function LoginPage() {
             </p>
           ) : null}
           <p className="muted small">
-            New to Northwork? You can create an account on the next screen. Already have a Pocket Cloud
+            New to Northwork? You can create an account on the next screen. Already have an E Series Cloud
             account? Use the same email to keep everything.
           </p>
           <button type="button" className="btn btn-ghost btn-block" onClick={() => setUseEmail(true)}>
@@ -109,7 +109,7 @@ export function LoginPage() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     if (!cloudReady) {
-      setError('Pocket Cloud is temporarily unavailable. Try again later.')
+      setError('E Series Cloud is temporarily unavailable. Try again later.')
       return
     }
     setState('busy')
@@ -129,7 +129,7 @@ export function LoginPage() {
       if (isNetworkError(err)) {
         setError(
           err instanceof ApiError && err.code === 'not_connected'
-            ? 'Pocket Cloud is temporarily unavailable. Try again later.'
+            ? 'E Series Cloud is temporarily unavailable. Try again later.'
             : "You're offline or the server is unreachable.",
         )
       } else if (err instanceof ApiError) {
@@ -144,17 +144,17 @@ export function LoginPage() {
     <div className="page stack auth-page">
       <WordMark to="/" />
       <div className="stack-sm">
-        <h1>{mode === 'signup' ? 'Create your account' : 'Sign in to Pocket'}</h1>
+        <h1>{mode === 'signup' ? 'Create your account' : 'Sign in to E Series'}</h1>
         <p className="muted">
           {mode === 'signup'
-            ? 'Create a Pocket Cloud account with your email and a password.'
-            : 'Use the email and password for your Pocket Cloud account.'}
+            ? 'Create an E Series Cloud account with your email and a password.'
+            : 'Use the email and password for your E Series Cloud account.'}
         </p>
         {!phone ? (
           <p className="muted">
             Companion works on your phone. On a Mac, you can{' '}
-            <Link to="/control">control Pocket</Link> (Wi‑Fi and settings) or open Pocket Cloud admin.{' '}
-            <Link to="/get-companion">Download Companion</Link> on your phone to link Pocket and use it
+            <Link to="/control">control E1</Link> (Wi‑Fi and settings) or open E Series Cloud admin.{' '}
+            <Link to="/get-companion">Download Companion</Link> on your phone to link E1 and use it
             every day.
           </p>
         ) : null}
@@ -163,7 +163,7 @@ export function LoginPage() {
       {onNorthwork ? null : (
       <div className="panel" role="note">
         <p>
-          <strong>Pocket has moved to Northwork.</strong> Companion now lives at{' '}
+          <strong>Companion has moved to Northwork.</strong> Companion now lives at{' '}
           <a href="https://northwork.app/pocket/app/">northwork.app/pocket/app</a> and uses your Northwork
           account. This address will stop working soon.
         </p>
@@ -173,7 +173,7 @@ export function LoginPage() {
       {!cloudReady || offline ? (
         <div className="panel" role="status">
           <p className="muted">
-            Pocket Cloud is temporarily unavailable. Try signing in again in a few minutes.
+            E Series Cloud is temporarily unavailable. Try signing in again in a few minutes.
           </p>
           {authError ? <p className="muted">{authError}</p> : null}
         </div>
@@ -262,12 +262,12 @@ export function LoginPage() {
       </form>
 
       <p className="footer-note">
-        Pocket Cloud syncs Notes, Lists, Music, and Reading between Pocket and Companion on your
+        E Series Cloud syncs Notes, Lists, Music, and Reading between E1 and Companion on your
         phone.
       </p>
       {returnTo.startsWith('/pair') || returnTo.startsWith('/link') ? (
         <p className="muted" style={{ textAlign: 'center', fontSize: '0.875rem' }}>
-          After sign-in you&apos;ll continue linking your Pocket.{' '}
+          After sign-in you&apos;ll continue linking your E1.{' '}
           <Link to={returnTo}>Back to linking</Link>
         </p>
       ) : null}

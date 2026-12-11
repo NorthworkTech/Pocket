@@ -14,7 +14,7 @@ export function WordMark({ to = '/home' }: { to?: string }) {
   return (
     <Link to={to} className="wordmark">
       <PocketMark />
-      <span>Pocket</span>
+      <span>E Series</span>
       <span className="wordmark__by">by Northwork</span>
     </Link>
   )

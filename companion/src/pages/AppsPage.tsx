@@ -87,7 +87,7 @@ export function AppsPage() {
         window.location.assign(r.auth_url)
         return
       }
-      setMsg(r.needs_auth ? r.message || `${app.name} needs a sign-in that isn't available yet.` : `${app.name} is on its way to your Pocket.`)
+      setMsg(r.needs_auth ? r.message || `${app.name} needs a sign-in that isn't available yet.` : `${app.name} is on its way to your E1.`)
       await load()
     } catch (err) {
       setError(errorText(err))
@@ -113,7 +113,7 @@ export function AppsPage() {
     setError(null)
     try {
       await api.uninstallApp(app.id)
-      setMsg(`${app.name} removed from your Pocket.`)
+      setMsg(`${app.name} removed from your E1.`)
       await load()
     } catch (err) {
       setError(errorText(err))
@@ -127,7 +127,7 @@ export function AppsPage() {
       <PageHeader
         title="Apps"
         back={{ to: '/account', label: 'Account' }}
-        subtitle="Apps from Northwork appear on your Pocket's Home screen."
+        subtitle="Apps from Northwork appear on your E1's Home screen."
       />
       {error ? <ErrorState message={error} onRetry={() => void load()} /> : null}
       {msg ? <p className="badge badge--accent">{msg}</p> : null}
@@ -137,7 +137,7 @@ export function AppsPage() {
       ) : (
         <>
           {installed.length ? (
-            <Group title="On your Pocket" footer="Your Pocket picks up changes within a few minutes.">
+            <Group title="On your E1" footer="Your E1 picks up changes within a few minutes.">
               {installed.map((a) => (
                 <Row
                   key={a.id}
@@ -175,7 +175,7 @@ export function AppsPage() {
             </Group>
           ) : null}
           {!installed.length && !notInstalled.length ? (
-            <p className="muted">No apps yet. Developers publish Pocket apps on northwork.dev.</p>
+            <p className="muted">No apps yet. Developers publish E Series apps on northwork.dev.</p>
           ) : null}
         </>
       )}

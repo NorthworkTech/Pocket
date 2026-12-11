@@ -55,7 +55,7 @@ export function LinkPage() {
   const addNetwork = params.get('add') === '1'
   const deviceId = params.get('device') || ''
   const wifiDone = params.get('wifi') === '1'
-  useDocumentTitle(addNetwork ? 'Add Wi‑Fi' : 'Link Pocket Classic')
+  useDocumentTitle(addNetwork ? 'Add Wi‑Fi' : 'Link Northwork E1')
 
   const [wifiPhase, setWifiPhase] = useState<WifiPhase>(
     codeFromQuery || wifiDone ? 'sent' : 'form',
@@ -144,7 +144,7 @@ export function LinkPage() {
           id = list.devices[0]?.id || list.devices[0]?.device_id || ''
         }
         if (!id) {
-          setWifiError('Link a Pocket first, then add Wi‑Fi from Devices.')
+          setWifiError('Link an E1 first, then add Wi‑Fi from Devices.')
           setWifiPhase('error')
           return
         }
@@ -176,7 +176,7 @@ export function LinkPage() {
       window.location.href = `${DEVICE_PROVISION_BASE}/?${q.toString()}&return=${ret}`
     } catch (err) {
       setWifiPhase('error')
-      setWifiError(err instanceof Error ? err.message : "Couldn't send Wi‑Fi to Pocket.")
+      setWifiError(err instanceof Error ? err.message : "Couldn't send Wi‑Fi to E1.")
     } finally {
       setWifiBusy(false)
     }
@@ -192,7 +192,7 @@ export function LinkPage() {
     }
     const trimmed = useCode.trim().toUpperCase()
     if (!trimmed) {
-      setPairError('Enter the code shown on your Pocket.')
+      setPairError('Enter the code shown on your E1.')
       return
     }
     setPairBusy(true)
@@ -201,19 +201,19 @@ export function LinkPage() {
       try {
         const session = await api.getPairSession(trimmed)
         if (session.status === 'expired') {
-          setPairError('This code has expired. Generate a new one on your Pocket.')
+          setPairError('This code has expired. Generate a new one on your E1.')
           setPairBusy(false)
           return
         }
         if (session.status === 'claimed') {
-          setPairError('This Pocket is linked to another account. Unlink it there first.')
+          setPairError('This E1 is linked to another account. Unlink it there first.')
           setPairBusy(false)
           return
         }
       } catch (err) {
         if (err instanceof ApiError && err.status === 404) {
           setPairError(
-            "We couldn't find that code. Wait until Pocket shows the pairing screen, then try again.",
+            "We couldn't find that code. Wait until E1 shows the pairing screen, then try again.",
           )
           setPairBusy(false)
           return
@@ -259,15 +259,15 @@ export function LinkPage() {
     <div className="page stack" style={{ maxWidth: '28rem', paddingTop: '2rem' }}>
       <WordMark to="/" />
       <div className="stack-sm">
-        <h1>{addNetwork ? 'Add a Wi‑Fi network' : 'Link Pocket Classic'}</h1>
+        <h1>{addNetwork ? 'Add a Wi‑Fi network' : 'Link Northwork E1'}</h1>
         <p className="muted">
           {skipWifi || codeFromQuery
-            ? 'Scan the code on Pocket, or type its pairing code, to link it to this Pocket Cloud account.'
+            ? 'Scan the code on E1, or type its pairing code, to link it to this E Series Cloud account.'
             : addNetwork
-              ? 'Enter the network here. If Pocket is already online, Companion sends it through Pocket Cloud.'
+              ? 'Enter the network here. If E1 is already online, Companion sends it through E Series Cloud.'
               : phone
                 ? 'Enter this phone’s Personal Hotspot name and password.'
-                : 'Enter your home Wi‑Fi here. Pocket Classic joins that network, then you enter the pairing code.'}
+                : 'Enter your home Wi‑Fi here. Northwork E1 joins that network, then you enter the pairing code.'}
         </p>
       </div>
 
@@ -305,16 +305,16 @@ export function LinkPage() {
 
           {softReachable ? (
             <p className="muted" style={{ margin: 0 }}>
-              Connected to Pocket’s setup network.
+              Connected to E1’s setup network.
             </p>
           ) : addNetwork ? (
             <p className="muted" style={{ margin: 0 }}>
-              Pocket should already be on Wi‑Fi. Pocket Cloud sends it the network within about a
+              E1 should already be on Wi‑Fi. E Series Cloud sends it the network within about a
               minute.
             </p>
           ) : (
             <p className="muted" style={{ margin: 0 }}>
-              After you tap Send, briefly join the Pocket Wi‑Fi network shown on the device so Companion
+              After you tap Send, briefly join the E1 setup network shown on the device so Companion
               can pass along your password. You return here automatically.
             </p>
           )}
@@ -369,19 +369,19 @@ export function LinkPage() {
             {wifiBusy
               ? 'Sending…'
               : addNetwork
-                ? 'Send to Pocket'
+                ? 'Send to E1'
                 : phone
                   ? 'Send hotspot & continue'
                   : 'Send password & continue'}
           </button>
           {!addNetwork ? (
             <button type="button" className="btn btn-block" onClick={goPairWithoutWifi}>
-              Skip — Pocket is already online
+              Skip — E1 is already online
             </button>
           ) : null}
           {status?.ap_ssid ? (
             <p className="muted" style={{ fontSize: '0.85rem', margin: 0 }}>
-              Pocket’s network · {status.ap_ssid}
+              E1’s network · {status.ap_ssid}
             </p>
           ) : null}
         </form>
@@ -389,12 +389,12 @@ export function LinkPage() {
         <div className="panel stack">
           <p>
             {skipWifi || codeFromQuery
-              ? 'Scan the code on Pocket, or type the pairing code, to finish linking.'
+              ? 'Scan the code on E1, or type the pairing code, to finish linking.'
               : addNetwork
-                ? 'Pocket is saving that network and will use it when online. No pairing code needed.'
+                ? 'E1 is saving that network and will use it when online. No pairing code needed.'
                 : phone
-                  ? 'Pocket is joining your Personal Hotspot. Turn the hotspot back on, wait for the pairing code on Pocket, then link below.'
-                  : 'Pocket is joining Wi‑Fi. Wait for the pairing code on Pocket, then link below.'}
+                  ? 'E1 is joining your Personal Hotspot. Turn the hotspot back on, wait for the pairing code on E1, then link below.'
+                  : 'E1 is joining Wi‑Fi. Wait for the pairing code on E1, then link below.'}
           </p>
           {addNetwork && !codeFromQuery ? (
             <Link className="btn btn-primary btn-block" to="/devices">
@@ -422,8 +422,8 @@ export function LinkPage() {
                   onClick={() => setOnlineReady(true)}
                 >
                   {phone
-                    ? 'Hotspot is on — link Pocket'
-                    : 'I’m online — link Pocket'}
+                    ? 'Hotspot is on — link E1'
+                    : 'I’m online — link E1'}
                 </button>
               ) : !isAuthenticated ? (
                 <Link
@@ -445,11 +445,11 @@ export function LinkPage() {
                       }}
                       disabled={pairBusy}
                     >
-                      <Icon name="qr" size={20} /> Scan the code on Pocket
+                      <Icon name="qr" size={20} /> Scan the code on E1
                     </button>
                     <div className="or-divider">or type the code</div>
                     <div className="field">
-                      <label htmlFor="code">Pairing code from Pocket</label>
+                      <label htmlFor="code">Pairing code from E1</label>
                       <input
                         id="code"
                         name="code"
@@ -480,7 +480,7 @@ export function LinkPage() {
                     className={codeFromQuery ? 'btn btn-primary btn-block' : 'btn btn-block'}
                     disabled={pairBusy}
                   >
-                    {pairBusy ? 'Linking…' : 'Link this Pocket'}
+                    {pairBusy ? 'Linking…' : 'Link this E1'}
                   </button>
                   {scanOpen ? (
                     <QrScanner

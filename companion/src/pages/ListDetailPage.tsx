@@ -220,7 +220,7 @@ export function ListDetailPage() {
           </section>
         ) : (
           <Group>
-            <Row icon="family" to="/family" title="Share with family" detail="Set up Pocket Family to share this list." />
+            <Row icon="family" to="/family" title="Share with family" detail="Set up Family to share this list." />
           </Group>
         )
       ) : (
@@ -237,7 +237,7 @@ export function ListDetailPage() {
 
       {confirmDelete ? (
         <div className="panel stack" role="alertdialog" aria-label="Delete list">
-          <p>Delete this list on Pocket and in Pocket Cloud? This can't be undone.</p>
+          <p>Delete this list on E1 and in E Series Cloud? This can't be undone.</p>
           <div className="actions-row">
             <button type="button" className="btn btn-danger" onClick={() => void onDelete()}>
               Delete list

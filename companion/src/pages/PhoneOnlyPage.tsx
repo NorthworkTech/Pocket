@@ -10,7 +10,7 @@ function QrImg({ url }: { url: string }) {
       src={src}
       width={180}
       height={180}
-      alt="QR code to open Pocket Companion on your phone"
+      alt="QR code to open E Series Companion on your phone"
       style={{
         display: 'block',
         margin: '0 auto',
@@ -37,8 +37,8 @@ export function PhoneOnlyPage() {
         <WordMark to="/" />
         <h1>Download Companion</h1>
         <p className="muted">
-          Companion is the phone app for Pocket — not a desktop website. Add it to your Home Screen,
-          then sign in to link your device and use Pocket Cloud.
+          Companion is the phone app for E1 — not a desktop website. Add it to your Home Screen,
+          then sign in to link your device and use E Series Cloud.
         </p>
         <ol className="panel stack-sm" style={{ listStyle: 'decimal', paddingLeft: '1.35rem', margin: 0 }}>
           <li>Share → Add to Home Screen</li>
@@ -52,7 +52,7 @@ export function PhoneOnlyPage() {
           Sign in
         </Link>
         <Link className="btn btn-ghost btn-block" to="/">
-          Back to Pocket
+          Back to E Series
         </Link>
       </div>
     )
@@ -63,7 +63,7 @@ export function PhoneOnlyPage() {
       <WordMark to="/" />
       <h1>Download Companion</h1>
       <p className="muted">
-        Pocket Companion is a phone app — not a desktop website. Scan the QR code or open this page on
+        E Series Companion is a phone app — not a desktop website. Scan the QR code or open this page on
         your phone to download Companion.
       </p>
       <div className="panel stack" style={{ alignItems: 'center', textAlign: 'center' }}>
@@ -77,7 +77,7 @@ export function PhoneOnlyPage() {
       </p>
       <div className="actions-row" style={{ justifyContent: 'center' }}>
         <Link className="btn btn-ghost" to="/">
-          Back to Pocket
+          Back to E Series
         </Link>
         <Link className="btn btn-secondary" to="/login?return_to=%2Fadmin%2F">
           Owner sign-in

@@ -56,7 +56,7 @@ export function BackupPage() {
     try {
       const r = await api.requestDeviceBackup(d.device_id)
       setPending((prev) => ({ ...prev, [d.device_id]: r.queued_at }))
-      setMsg(`${d.device_name || 'Pocket'} will back up the next time it checks in.`)
+      setMsg(`${d.device_name || 'E1'} will back up the next time it checks in.`)
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
       else setError('Something went wrong. Try again.')
@@ -100,7 +100,7 @@ export function BackupPage() {
     setError(null)
     try {
       await api.restoreBackup(id)
-      setMsg('Snapshot restored. Pocket updates when it next syncs.')
+      setMsg('Snapshot restored. E1 updates when it next syncs.')
       setConfirmId(null)
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
@@ -118,7 +118,7 @@ export function BackupPage() {
       <PageHeader
         title="Backup"
         back={{ to: '/account', label: 'Account' }}
-        subtitle="Notes and Lists are always kept in Pocket Cloud. Backups add your Pocket's settings, alarms, and reading places, and a new Pocket offers to restore them during setup."
+        subtitle="Notes and Lists are always kept in E Series Cloud. Backups add your E1's settings, alarms, and reading places, and a new E1 offers to restore them during setup."
       />
 
       {error ? <ErrorState message={error} onRetry={() => void load()} /> : null}
@@ -130,24 +130,24 @@ export function BackupPage() {
         <>
           {latestDevice ? (
             <Group
-              title="Latest Pocket backup"
-              footer={`From ${latestDevice.device_name || 'Pocket'} · ${relativeTime(latestDevice.created_at)}`}
+              title="Latest E1 backup"
+              footer={`From ${latestDevice.device_name || 'E1'} · ${relativeTime(latestDevice.created_at)}`}
             >
-              <Row icon="backup" tone="accent" title={backupWhen(latestDevice.created_at)} detail={latestDevice.device_name || 'Pocket'} />
+              <Row icon="backup" tone="accent" title={backupWhen(latestDevice.created_at)} detail={latestDevice.device_name || 'E1'} />
               <Row icon="settings" title="Settings" value={latestDevice.settings_count ? 'Saved' : 'None'} />
               <Row icon="bell" title="Alarms" value={plural(latestDevice.alarm_count, 'alarm')} />
               <Row icon="reading" title="Reading places" value={plural(latestDevice.reading_count, 'book')} />
             </Group>
           ) : (
-            <EmptyState icon="backup" title="No Pocket backup yet">
-              Pocket backs up to Pocket Cloud. Request a backup below and it runs at the next check-in.
+            <EmptyState icon="backup" title="No E1 backup yet">
+              E1 backs up to E Series Cloud. Request a backup below and it runs at the next check-in.
             </EmptyState>
           )}
 
           {devices.length ? (
             <Group
               title="Back up now"
-              footer="Pocket backs up the next time it checks in — usually within a few minutes when it's on Wi‑Fi."
+              footer="E1 backs up the next time it checks in — usually within a few minutes when it's on Wi‑Fi."
             >
               {devices.map((d) => {
                 const waiting = pending[d.device_id]
@@ -155,7 +155,7 @@ export function BackupPage() {
                   <Row
                     key={d.id}
                     icon="device"
-                    title={d.device_name || 'Pocket'}
+                    title={d.device_name || 'E1'}
                     detail={waiting ? 'Waiting for check-in' : d.last_seen_at ? `Seen ${relativeTime(d.last_seen_at)}` : 'Not checked in yet'}
                     value={waiting ? 'Requested' : 'Back up now'}
                     onClick={() => void onRequest(d)}
@@ -168,12 +168,12 @@ export function BackupPage() {
           ) : null}
 
           {deviceBackups.length > 1 ? (
-            <Group title="Earlier Pocket backups">
+            <Group title="Earlier E1 backups">
               {deviceBackups.slice(1).map((b) => (
                 <Row
                   key={b.id}
                   title={backupWhen(b.created_at)}
-                  detail={`${b.device_name || 'Pocket'} · ${plural(b.alarm_count, 'alarm')} · ${plural(b.reading_count, 'book')}`}
+                  detail={`${b.device_name || 'E1'} · ${plural(b.alarm_count, 'alarm')} · ${plural(b.reading_count, 'book')}`}
                 />
               ))}
             </Group>
@@ -196,7 +196,7 @@ export function BackupPage() {
 
       {confirmId ? (
         <div className="panel stack" role="alertdialog" aria-label="Restore snapshot">
-          <p>Restoring replaces your Notes &amp; Lists in Pocket Cloud with this snapshot. Pocket syncs afterward.</p>
+          <p>Restoring replaces your Notes &amp; Lists in E Series Cloud with this snapshot. E1 syncs afterward.</p>
           <div className="actions-row">
             <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void onRestore(confirmId)}>
               Restore

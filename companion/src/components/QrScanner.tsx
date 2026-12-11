@@ -11,7 +11,7 @@ type Detector = { detect: (src: CanvasImageSource) => Promise<Array<{ rawValue: 
 export function QrScanner({ onCode, onClose }: { onCode: (code: string) => void; onClose: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [error, setError] = useState<string | null>(null)
-  const [hint, setHint] = useState('Point the camera at the code on Pocket.')
+  const [hint, setHint] = useState('Point the camera at the code on E1.')
   // Latest callback without restarting the camera when the parent re-renders.
   const onCodeRef = useRef(onCode)
   onCodeRef.current = onCode
@@ -68,7 +68,7 @@ export function QrScanner({ onCode, onClose }: { onCode: (code: string) => void;
     function found(text: string) {
       const code = pairCodeFromScan(text)
       if (!code) {
-        setHint("That isn't a Pocket pairing code. Scan the code on Pocket's Link screen.")
+        setHint("That isn't an E1 pairing code. Scan the code on E1's Link screen.")
         return
       }
       if (done) return
@@ -110,7 +110,7 @@ export function QrScanner({ onCode, onClose }: { onCode: (code: string) => void;
   }, [])
 
   return (
-    <div className="qr-sheet" role="dialog" aria-modal="true" aria-label="Scan the code on Pocket">
+    <div className="qr-sheet" role="dialog" aria-modal="true" aria-label="Scan the code on E1">
       <div className="qr-frame">
         <video ref={videoRef} className="qr-video" muted playsInline />
         <div className="qr-target" aria-hidden="true" />

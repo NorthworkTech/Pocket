@@ -76,13 +76,13 @@ export function MusicPage() {
       setError(
         sdPresent
           ? `Keep each WAV under ${formatBytes(maxBytes)}.`
-          : `Keep each WAV under ${formatBytes(FALLBACK_INTERNAL)}, or add a microSD card to Pocket for files up to ${formatBytes(FALLBACK_SD)}. Pocket detects the card when it's online.`,
+          : `Keep each WAV under ${formatBytes(FALLBACK_INTERNAL)}, or add a microSD card to E1 for files up to ${formatBytes(FALLBACK_SD)}. E1 detects the card when it's online.`,
       )
       return
     }
     const name = file.name || 'track.wav'
     if (!/\.wav$/i.test(name) && file.type && !file.type.includes('wav')) {
-      setError('Only WAV files play on Pocket right now.')
+      setError('Only WAV files play on E1 right now.')
       return
     }
     setUploading(true)
@@ -94,7 +94,7 @@ export function MusicPage() {
         mime: file.type || 'audio/wav',
         audio_b64,
       })
-      setMsg(`Uploaded ${name}. On Pocket: Home → Music → Sync from Companion.`)
+      setMsg(`Uploaded ${name}. On E1: Home → Music → Sync from Companion.`)
       await load()
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
@@ -107,11 +107,11 @@ export function MusicPage() {
   }
 
   async function onDelete(id: string, title: string) {
-    if (!window.confirm(`Remove “${title}” from your Pocket Cloud library?`)) return
+    if (!window.confirm(`Remove “${title}” from your E Series Cloud library?`)) return
     setError(null)
     try {
       await api.deleteMusic(id)
-      setMsg('Removed from Pocket Cloud. Sync on Pocket to remove it from the device.')
+      setMsg('Removed from E Series Cloud. Sync on E1 to remove it from the device.')
       await load()
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
@@ -138,8 +138,8 @@ export function MusicPage() {
         </span>
         <p className="muted" style={{ fontSize: '0.875rem' }}>
           {sdPresent
-            ? `microSD card detected. WAV files can be up to ${formatBytes(maxBytes)}, and Sync on Pocket saves them to the card.`
-            : `WAV files under ${formatBytes(FALLBACK_INTERNAL)} fit in Pocket's storage. Add a microSD card for files up to ${formatBytes(FALLBACK_SD)}. Pocket detects it when it's online.`}
+            ? `microSD card detected. WAV files can be up to ${formatBytes(maxBytes)}, and Sync on E1 saves them to the card.`
+            : `WAV files under ${formatBytes(FALLBACK_INTERNAL)} fit in E1's storage. Add a microSD card for files up to ${formatBytes(FALLBACK_SD)}. E1 detects it when it's online.`}
         </p>
       </div>
 
@@ -150,7 +150,7 @@ export function MusicPage() {
         <SkeletonList rows={3} />
       ) : tracks.length === 0 && !error ? (
         <EmptyState icon="music" title="No tracks yet">
-          Upload a WAV, then Sync on Pocket to play it through the speaker.
+          Upload a WAV, then Sync on E1 to play it through the speaker.
         </EmptyState>
       ) : (
         <Group title={`${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`}>

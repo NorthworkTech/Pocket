@@ -68,7 +68,7 @@ export function WifiSetupPage() {
       setPhase('sent')
     } catch (err) {
       setPhase('error')
-      setError(err instanceof Error ? err.message : "Couldn't send Wi‑Fi to Pocket.")
+      setError(err instanceof Error ? err.message : "Couldn't send Wi‑Fi to E1.")
     } finally {
       setBusy(false)
     }
@@ -78,9 +78,9 @@ export function WifiSetupPage() {
     <div className="page stack" style={{ maxWidth: '28rem', paddingTop: '2rem' }}>
       <WordMark to="/" />
       <div className="stack-sm">
-        <h1>Wi‑Fi for your Pocket</h1>
+        <h1>Wi‑Fi for your E1</h1>
         <p className="muted">
-          Pocket has a dial, not a keyboard. You type the home Wi‑Fi password here on your phone.
+          E1 has a dial, not a keyboard. You type the home Wi‑Fi password here on your phone.
         </p>
       </div>
 
@@ -92,7 +92,7 @@ export function WifiSetupPage() {
               <strong>{status?.ap_ssid || 'Pocket-XXXX'}</strong> shown on the device.
             </li>
             <li>
-              Enter the password shown on Pocket, below the network name.
+              Enter the password shown on E1, below the network name.
             </li>
             <li>Return here. This page continues automatically.</li>
           </ol>
@@ -106,14 +106,14 @@ export function WifiSetupPage() {
             </p>
           ) : null}
           <button type="button" className="btn btn-primary btn-block" onClick={() => void tryReachDevice()}>
-            I’ve joined Pocket Wi‑Fi — continue
+            I’ve joined the E1 network — continue
           </button>
         </div>
       ) : null}
 
       {phase === 'connected' ? (
         <form className="panel stack" onSubmit={onSubmit}>
-          <p className="muted">Connected to Pocket. Choose your home network and enter its password.</p>
+          <p className="muted">Connected to E1. Choose your home network and enter its password.</p>
           <div className="field">
             <label htmlFor="ssid">Network</label>
             {networks.length > 0 ? (
@@ -150,7 +150,7 @@ export function WifiSetupPage() {
             </p>
           ) : null}
           <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
-            {busy ? 'Sending…' : 'Connect Pocket'}
+            {busy ? 'Sending…' : 'Connect E1'}
           </button>
         </form>
       ) : null}
@@ -158,14 +158,14 @@ export function WifiSetupPage() {
       {phase === 'sent' ? (
         <div className="panel stack">
           <p>
-            Sent. Pocket is connecting. Rejoin your home Wi‑Fi on this phone, then sign in to Pocket
-            Cloud and link your Pocket.
+            Sent. E1 is connecting. Rejoin your home Wi‑Fi on this phone, then sign in to E Series
+            Cloud and link your E1.
           </p>
           <Link className="btn btn-primary btn-block" to="/login?return_to=/pair">
             Sign in or create an account
           </Link>
           <Link className="btn btn-secondary btn-block" to="/pair">
-            Link Pocket
+            Link E1
           </Link>
         </div>
       ) : null}

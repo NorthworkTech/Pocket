@@ -18,7 +18,7 @@ function formatFamilyCode(code: string): string {
 }
 
 export function FamilyPage() {
-  useDocumentTitle('Pocket Family')
+  useDocumentTitle('Family')
   const [family, setFamily] = useState<Family | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -74,10 +74,10 @@ export function FamilyPage() {
   async function onShare() {
     if (!family?.join_code) return
     const pretty = formatFamilyCode(family.join_code)
-    const text = `Join "${family.name}" on Pocket: open the Pocket Companion app, go to Account → Pocket Family and enter ${pretty}.`
+    const text = `Join "${family.name}" on E Series: open the E Series Companion app, go to Account → Family and enter ${pretty}.`
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'Join our Pocket Family', text })
+        await navigator.share({ title: 'Join our family on E Series', text })
         return
       }
     } catch (err) {
@@ -96,9 +96,9 @@ export function FamilyPage() {
   return (
     <div className="page stack">
       <PageHeader
-        title="Pocket Family"
+        title="Family"
         back={{ to: '/account', label: 'Account' }}
-        subtitle={`Share lists with up to ${family?.max_members ?? 6} people. Everyone can tick things off here or on their Pocket.`}
+        subtitle={`Share lists with up to ${family?.max_members ?? 6} people. Everyone can tick things off here or on their E1.`}
       />
 
       {error ? <ErrorState message={error} onRetry={() => void load()} /> : null}
@@ -169,7 +169,7 @@ export function FamilyPage() {
                     {formatFamilyCode(family.join_code)}
                   </span>
                   <p className="muted" style={{ margin: 0 }}>
-                    Works until {formatDate(family.join_code_expires_at)}. They enter it under Account → Pocket Family.
+                    Works until {formatDate(family.join_code_expires_at)}. They enter it under Account → Family.
                   </p>
                   <div className="actions-row">
                     <button type="button" className="btn btn-primary" onClick={() => void onShare()}>

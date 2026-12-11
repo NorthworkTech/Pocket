@@ -58,7 +58,7 @@ export function BillingPage() {
 
   return (
     <div className="page stack">
-      <PageHeader title="Pocket Cloud" back={{ to: '/account', label: 'Account' }} />
+      <PageHeader title="E Series Cloud" back={{ to: '/account', label: 'Account' }} />
 
       {error ? <ErrorState message={error} onRetry={() => void refresh()} /> : null}
 
@@ -87,8 +87,8 @@ export function BillingPage() {
       </section>
 
       <Group title="Included">
-        <Row icon="notes" title="Notes & Lists sync" detail="Edit on Pocket or phone" />
-        <Row icon="music" title="Music & Reading library" detail="Send tracks and books to Pocket" />
+        <Row icon="notes" title="Notes & Lists sync" detail="Edit on E1 or phone" />
+        <Row icon="music" title="Music & Reading library" detail="Send tracks and books to E1" />
         <Row icon="backup" title="Backup & restore" />
         <Row icon="external" title="Connectors" detail="Drive, Dropbox, OneDrive" />
       </Group>
@@ -117,7 +117,7 @@ export function BillingSuccessPage() {
           </Link>
         }
       >
-        Pocket Cloud is active. Your Notes and Lists now sync with Pocket.
+        E Series Cloud is active. Your Notes and Lists now sync with E1.
       </EmptyState>
     </div>
   )
@@ -132,7 +132,7 @@ export function BillingCancelPage() {
         title="Checkout canceled"
         action={
           <Link className="btn btn-secondary" to="/billing">
-            Back to Pocket Cloud
+            Back to E Series Cloud
           </Link>
         }
       >

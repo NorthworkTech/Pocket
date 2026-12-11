@@ -77,7 +77,7 @@ export function ConnectorsPage() {
 
       {error ? <ErrorState message={error} onRetry={() => void load()} /> : null}
 
-      <Group footer="Pocket exports copies — your originals stay in Pocket Cloud.">
+      <Group footer="E1 exports copies — your originals stay in E Series Cloud.">
         {ORDER.map((provider) => {
           const connected = statusFor(provider) === 'connected'
           return (

@@ -92,7 +92,7 @@ type RequestOptions = {
 
 async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
   if (!isApiConfigured() && import.meta.env.PROD) {
-    throw new ApiError('Pocket Cloud is not connected yet.', 0, { offline: true, code: 'not_connected' })
+    throw new ApiError('E Series Cloud is not connected yet.', 0, { offline: true, code: 'not_connected' })
   }
 
   const base = getApiBase()

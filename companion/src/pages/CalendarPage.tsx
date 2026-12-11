@@ -89,7 +89,7 @@ export function CalendarPage() {
       <PageHeader
         title="Calendar"
         back={{ to: '/account', label: 'Account' }}
-        subtitle="Your next seven days, on Pocket's Today screen."
+        subtitle="Your next seven days, on E1's Today screen."
       />
 
       {error ? <ErrorState message={error} onRetry={() => void load()} /> : null}
@@ -98,7 +98,7 @@ export function CalendarPage() {
       {loading ? (
         <SkeletonList rows={1} />
       ) : feeds.length ? (
-        <Group title="On Today" footer={`${feeds.length} of ${max} calendars. Pocket Cloud checks them about every 10 minutes.`}>
+        <Group title="On Today" footer={`${feeds.length} of ${max} calendars. E Series Cloud checks them about every 10 minutes.`}>
           {feeds.map((f) => (
             <Row
               key={f.id}

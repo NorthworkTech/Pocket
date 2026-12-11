@@ -68,7 +68,7 @@ export function NotesListPage() {
     <div className="page stack">
       <PageHeader
         title="Notes"
-        subtitle={notes.length ? `${notes.length} ${notes.length === 1 ? 'note' : 'notes'} · synced with Pocket` : undefined}
+        subtitle={notes.length ? `${notes.length} ${notes.length === 1 ? 'note' : 'notes'} · synced with E1` : undefined}
         action={
           <button type="button" className="btn btn-primary btn-sm" disabled={creating} onClick={() => void onNew()}>
             <Icon name="plus" size={16} stroke={2.4} /> New
@@ -90,7 +90,7 @@ export function NotesListPage() {
             </button>
           }
         >
-          Hold the side button on Pocket to dictate. Notes sync here automatically.
+          Hold the side button on E1 to dictate. Notes sync here automatically.
         </EmptyState>
       ) : (
         <ul className="group__list">

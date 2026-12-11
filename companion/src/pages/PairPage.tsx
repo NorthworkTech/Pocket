@@ -7,7 +7,7 @@ import { ErrorState } from '../components/ErrorState'
 import { useDocumentTitle } from '../components/useDocumentTitle'
 
 export function PairPage() {
-  useDocumentTitle('Link your Pocket')
+  useDocumentTitle('Link your E1')
   const { isAuthenticated, loading: authLoading } = useAuth()
   const [params] = useSearchParams()
   const navigate = useNavigate()
@@ -35,12 +35,12 @@ export function PairPage() {
       try {
         const session = await api.getPairSession(trimmed)
         if (session.status === 'expired') {
-          setError('This code has expired. Generate a new one on your Pocket.')
+          setError('This code has expired. Generate a new one on your E1.')
           setBusy(false)
           return
         }
         if (session.status === 'claimed') {
-          setError('This Pocket is linked to another account. Unlink it there first.')
+          setError('This E1 is linked to another account. Unlink it there first.')
           setBusy(false)
           return
         }
@@ -67,9 +67,9 @@ export function PairPage() {
         setError("You're offline or the server is unreachable.")
       } else if (err instanceof ApiError) {
         if (err.message.includes('expired') || err.code === 'pair_expired') {
-          setError('This code has expired. Generate a new one on your Pocket.')
+          setError('This code has expired. Generate a new one on your E1.')
         } else if (err.code === 'pair_linked' || err.message.toLowerCase().includes('another account')) {
-          setError('This Pocket is linked to another account. Unlink it there first.')
+          setError('This E1 is linked to another account. Unlink it there first.')
         } else if (err.status === 404) {
           setError("We couldn't find that code.")
         } else {
@@ -94,8 +94,8 @@ export function PairPage() {
   return (
     <div className="page stack">
       <div className="stack-sm">
-        <h1>Link your Pocket</h1>
-        <p className="muted">You&apos;re connecting a Pocket device to this account.</p>
+        <h1>Link your E1</h1>
+        <p className="muted">You&apos;re connecting an E1 device to this account.</p>
         {code ? <p className="chip">Code · {code}</p> : null}
       </div>
 
@@ -127,7 +127,7 @@ export function PairPage() {
           )
         ) : null}
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
-          {busy ? 'Linking…' : 'Link this Pocket'}
+          {busy ? 'Linking…' : 'Link this E1'}
         </button>
         <Link className="btn btn-secondary btn-block" to="/devices">
           Cancel

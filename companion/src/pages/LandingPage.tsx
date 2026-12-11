@@ -14,7 +14,7 @@ const FEATURES = [
   {
     key: 'notes',
     title: 'Notes',
-    body: 'Dictate on the device and edit on your phone. Pocket Cloud keeps your notes in sync.',
+    body: 'Dictate on the device and edit on your phone. E Series Cloud keeps your notes in sync.',
   },
   {
     key: 'lists',
@@ -24,7 +24,7 @@ const FEATURES = [
   {
     key: 'music',
     title: 'Music',
-    body: 'Add tracks in Companion and play them on Pocket. Simple controls, no feeds.',
+    body: 'Add tracks in Companion and play them on E1. Simple controls, no feeds.',
   },
   {
     key: 'reading',
@@ -64,7 +64,7 @@ function DeviceHero() {
           fontSize="22"
           fontWeight="600"
         >
-          Pocket
+          Northwork
         </text>
         <text
           x="160"
@@ -74,7 +74,7 @@ function DeviceHero() {
           fontFamily="Outfit, sans-serif"
           fontSize="13"
         >
-          Classic
+          E1
         </text>
         <g fill="none" stroke="#1a1f1c" strokeWidth="1.5">
           <rect x="78" y="150" width="52" height="52" rx="10" />
@@ -194,13 +194,13 @@ function DownloadPanel() {
       <div className="landing-download">
         <h2 className="landing-section__title">Download Companion</h2>
         <p className="landing-section__lede">
-          Companion is the phone app for Pocket. Add it to your Home Screen, create an account, then
-          link your Pocket.
+          Companion is the phone app for E1. Add it to your Home Screen, create an account, then
+          link your E1.
         </p>
         <ol className="landing-steps">
           <li>Share → Add to Home Screen</li>
-          <li>Create your Pocket Cloud account</li>
-          <li>Link Pocket when it shows a QR code</li>
+          <li>Create your E Series Cloud account</li>
+          <li>Link E1 when it shows a QR code</li>
         </ol>
         <div className="landing-hero__ctas">
           <Link className="landing-btn landing-btn--solid landing-btn--lg" to="/login?mode=signup">
@@ -251,7 +251,7 @@ export function LandingPage() {
 }
 
 function LegacyLandingPage() {
-  useDocumentTitle('Pocket')
+  useDocumentTitle('')
   const { isAuthenticated, loading } = useAuth()
   const [feature, setFeature] = useState<(typeof FEATURES)[number]['key']>('notes')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -280,7 +280,7 @@ function LegacyLandingPage() {
       <nav className="landing-nav" aria-label="Marketing">
         <a className="landing-brand" href="#top">
           <span className="landing-brand__mark" aria-hidden="true" />
-          <span>Pocket</span>
+          <span>E Series</span>
         </a>
         <div className="landing-nav__links">
           <a href="#shop">Shop</a>
@@ -355,7 +355,7 @@ function LegacyLandingPage() {
         <header className="landing-hero">
           <p className="landing-hero__brand">
             <span className="landing-hero__word" style={{ ['--i' as string]: 0 }}>
-              Pocket
+              E Series
             </span>
           </p>
           <h1 className="landing-hero__title">
@@ -384,15 +384,15 @@ function LegacyLandingPage() {
         <section id="shop" className="landing-section landing-shop">
           <h2 className="landing-section__title">Shop</h2>
           <p className="landing-section__lede">
-            Buy a Pocket, then download Companion on your phone. The lineup starts with Pocket
-            Classic.
+            Buy an E1, then download Companion on your phone. The E Series starts with Northwork
+            E1.
           </p>
           <div className="landing-shop__card">
             <div className="landing-shop__meta">
               <p className="landing-shop__eyebrow">Device</p>
-              <h3>Pocket Classic</h3>
+              <h3>Northwork E1</h3>
               <p>
-                Calm e-ink for Notes, Lists, Music, and Reading. Works offline, with optional Pocket
+                Calm e-ink for Notes, Lists, Music, and Reading. Works offline, with optional E Series
                 Cloud sync through Companion on your phone.
               </p>
             </div>
@@ -403,7 +403,7 @@ function LegacyLandingPage() {
                 <span aria-hidden="true">→</span>
               </a>
               <p className="landing-shop__note">
-                The store opens here when Pocket Classic ships. Owners can use Companion and the
+                The store opens here when Northwork E1 ships. Owners can use Companion and the
                 official firmware below.
               </p>
             </div>
@@ -415,7 +415,7 @@ function LegacyLandingPage() {
             <span>Everyday</span> <span>tools,</span> <span>quietly</span>
           </h2>
           <p className="landing-section__lede">
-            Pocket keeps useful apps close, without feeds or badges. Companion handles linking, sync,
+            E1 keeps useful apps close, without feeds or badges. Companion handles linking, sync,
             and everything that belongs on a phone.
           </p>
           <div className="landing-features__grid">
@@ -462,16 +462,16 @@ function LegacyLandingPage() {
         </section>
 
         <section className="landing-section landing-cloud">
-          <h2 className="landing-section__title">Pocket Cloud</h2>
+          <h2 className="landing-section__title">E Series Cloud</h2>
           <p className="landing-section__lede">
             Optional sync for Notes, Lists, Music, Reading, backup, and connectors —{' '}
-            <strong>$2.99 a month</strong> with a 7-day free trial. Pocket works offline without it.
+            <strong>$2.99 a month</strong> with a 7-day free trial. E1 works offline without it.
             Manage everything in Companion on your phone.
           </p>
           <div className="landing-hero__ctas">
             <DownloadCompanionCta className="landing-btn landing-btn--solid landing-btn--lg" />
             <a className="landing-btn landing-btn--soft landing-btn--lg" href="#shop">
-              Shop Classic
+              Shop E1
             </a>
           </div>
         </section>
@@ -479,13 +479,13 @@ function LegacyLandingPage() {
         <section id="owners" className="landing-section landing-owners">
           <h2 className="landing-section__title">Owners</h2>
           <p className="landing-section__lede">
-            Keep Pocket up to date with over-the-air updates when it’s online, or recover it over USB
+            Keep E1 up to date with over-the-air updates when it’s online, or recover it over USB
             from the official release.
           </p>
           <div className="landing-owners__grid">
             <div className="landing-owners__item">
               <h3>Over-the-air updates</h3>
-              <p>In Settings → Software update, Pocket downloads the signed update when it’s online.</p>
+              <p>In Settings → Software update, E1 downloads the signed update when it’s online.</p>
             </div>
             <div className="landing-owners__item">
               <h3>USB recovery</h3>
@@ -499,14 +499,14 @@ function LegacyLandingPage() {
             </div>
             <div className="landing-owners__item">
               <h3>Companion</h3>
-              <p>Linking, sync, and Pocket Cloud billing happen in Companion on your phone.</p>
+              <p>Linking, sync, and E Series Cloud billing happen in Companion on your phone.</p>
             </div>
             <div className="landing-owners__item">
               <h3>Mac control</h3>
               <p>
                 On a Mac,{' '}
-                <Link to="/control">control Pocket</Link> to add Wi‑Fi and change settings for a linked
-                Pocket.
+                <Link to="/control">control E1</Link> to add Wi‑Fi and change settings for a linked
+                E1.
               </p>
             </div>
           </div>
@@ -532,7 +532,7 @@ function LegacyLandingPage() {
             <span>Source</span> <span>available,</span> <span>closed</span> <span>platform</span>
           </h2>
           <p className="landing-section__lede">
-            The source is available to read. Pocket runs the software it ships with, and extensions go
+            The source is available to read. E1 runs the software it ships with, and extensions go
             through developer review.
           </p>
           <ul className="landing-values__list">
@@ -557,9 +557,9 @@ function LegacyLandingPage() {
       <footer className="landing-footer">
         <div className="landing-footer__inner">
           <div className="landing-footer__brand">
-            <p className="landing-footer__name">Pocket</p>
+            <p className="landing-footer__name">E Series</p>
             <p>
-              Calm e-ink devices for everyday life, with Companion on your phone and optional Pocket
+              Calm e-ink devices for everyday life, with Companion on your phone and optional E Series
               Cloud.
             </p>
           </div>
@@ -572,7 +572,7 @@ function LegacyLandingPage() {
                   <a href="#download">Download Companion</a>
                 </li>
                 <li>
-                  <a href="#shop">Shop Classic</a>
+                  <a href="#shop">Shop E1</a>
                 </li>
                 <li>
                   <a href="#owners">Firmware and recovery</a>
@@ -594,7 +594,7 @@ function LegacyLandingPage() {
                   <Link to="/control">Mac control</Link>
                 </li>
                 <li>
-                  <Link to="/admin/">Pocket Cloud admin</Link>
+                  <Link to="/admin/">E Series Cloud admin</Link>
                 </li>
                 <li>
                   <a href={FIRMWARE_RELEASE} target="_blank" rel="noreferrer">
@@ -609,7 +609,7 @@ function LegacyLandingPage() {
               </ul>
             </div>
           </div>
-          <p className="landing-footer__copy">Pocket by Northwork</p>
+          <p className="landing-footer__copy">E Series by Northwork</p>
           <div className="landing-footer__rings" aria-hidden="true" />
         </div>
       </footer>

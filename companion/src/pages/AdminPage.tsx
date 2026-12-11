@@ -105,7 +105,7 @@ const TABS: { id: Tab; label: string }[] = [
 ]
 
 export function AdminPage() {
-  useDocumentTitle('Pocket Cloud admin')
+  useDocumentTitle('E Series Cloud admin')
   const { user, loading: authLoading, isAuthenticated } = useAuth()
   const [tab, setTab] = useState<Tab>('overview')
   const [error, setError] = useState<string | null>(null)
@@ -132,7 +132,7 @@ export function AdminPage() {
     secret_key: '',
     webhook_secret: '',
     price_monthly_id: '',
-    product_name: 'Pocket Cloud',
+    product_name: 'E Series Cloud',
   })
 
   const isAdmin = Boolean(user && (user.is_admin || user.role === 'admin'))
@@ -184,7 +184,7 @@ export function AdminPage() {
     setStripeForm((f) => ({
       ...f,
       price_monthly_id: data.price_monthly_id || '',
-      product_name: data.product_name || 'Pocket Cloud',
+      product_name: data.product_name || 'E Series Cloud',
       secret_key: '',
       webhook_secret: '',
     }))
@@ -227,8 +227,8 @@ export function AdminPage() {
   if (!isAdmin) {
     return (
       <div className="page stack">
-        <h1>Pocket Cloud admin</h1>
-        <p className="muted">This area is only for Pocket Cloud admins.</p>
+        <h1>E Series Cloud admin</h1>
+        <p className="muted">This area is only for E Series Cloud admins.</p>
         <Link className="btn btn-secondary" to="/home">
           Back home
         </Link>
@@ -320,7 +320,7 @@ export function AdminPage() {
   }
 
   async function pushWifi(d: AdminDevice) {
-    const ssid = window.prompt('Wi-Fi network name to push to this Pocket')
+    const ssid = window.prompt('Wi-Fi network name to push to this E1')
     if (ssid == null || !ssid.trim()) return
     const password = window.prompt('Wi-Fi password (leave blank for open networks)') || ''
     await patchDevice(d.id, { ssid: ssid.trim(), password }, 'Wi-Fi credentials queued for next check-in.')
@@ -513,7 +513,7 @@ export function AdminPage() {
   return (
     <div className="page page--wide stack admin-page">
       <div className="stack-sm">
-        <p className="eyebrow">Pocket Cloud</p>
+        <p className="eyebrow">E Series Cloud</p>
         <h1>Admin</h1>
         <p className="muted">Users, devices, pairing, badges, Stripe, and subscriptions for ops.</p>
       </div>
@@ -638,7 +638,7 @@ export function AdminPage() {
                     className="btn btn-ghost"
                     disabled={busy}
                     onClick={() =>
-                      void patchUser(u.id, { entitlement_status: 'active' }, 'Permanent Pocket Cloud granted.')
+                      void patchUser(u.id, { entitlement_status: 'active' }, 'Permanent E Series Cloud granted.')
                     }
                   >
                     Grant permanent Cloud
@@ -667,7 +667,7 @@ export function AdminPage() {
           <form className="panel stack" onSubmit={(e) => void onForceLinkDevice(e)}>
             <h2>Force-pair a device</h2>
             <p className="muted">
-              Attach a Pocket directly to a user's account by device id — bypasses the phone QR/claim flow entirely.
+              Attach an E1 directly to a user's account by device id — bypasses the phone QR/claim flow entirely.
               Useful while updates can't ship: the firmware only needs the shared device key + device id, so this
               takes effect on the device's next check-in.
             </p>
@@ -700,7 +700,7 @@ export function AdminPage() {
                 className="input"
                 value={forceLinkForm.device_name}
                 onChange={(e) => setForceLinkForm((f) => ({ ...f, device_name: e.target.value }))}
-                placeholder="Pocket"
+                placeholder="E1"
               />
             </div>
             <button type="submit" className="btn btn-primary" disabled={busy}>
@@ -715,7 +715,7 @@ export function AdminPage() {
               )
               return (
                 <li key={d.id} className="panel stack-sm">
-                  <div className="list-title">{d.device_name || 'Pocket'}</div>
+                  <div className="list-title">{d.device_name || 'E1'}</div>
                   <div className="list-meta">
                     {d.user_email} · linked {relativeTime(d.linked_at)}
                     {d.last_seen_at ? ` · seen ${relativeTime(d.last_seen_at)}` : ''}

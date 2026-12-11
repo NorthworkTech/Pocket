@@ -107,7 +107,7 @@ export function BooksPage() {
         format,
         file_b64,
       })
-      setMsg(`Uploaded ${file.name}. On Pocket: Home → Reading → Sync from Companion.`)
+      setMsg(`Uploaded ${file.name}. On E1: Home → Reading → Sync from Companion.`)
       await load()
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
@@ -120,11 +120,11 @@ export function BooksPage() {
   }
 
   async function onDelete(id: string, title: string) {
-    if (!window.confirm(`Remove “${title}” from your Pocket Cloud library?`)) return
+    if (!window.confirm(`Remove “${title}” from your E Series Cloud library?`)) return
     setError(null)
     try {
       await api.deleteBook(id)
-      setMsg('Removed from Pocket Cloud. Sync on Pocket to remove it from the device.')
+      setMsg('Removed from E Series Cloud. Sync on E1 to remove it from the device.')
       await load()
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
@@ -156,7 +156,7 @@ export function BooksPage() {
           <Icon name="info" size={18} stroke={2} />
         </span>
         <p className="muted" style={{ fontSize: '0.875rem' }}>
-          EPUB or plain text up to {formatBytes(MAX_UPLOAD_BYTES)}. Pocket sets books in a serif typeface, paged for
+          EPUB or plain text up to {formatBytes(MAX_UPLOAD_BYTES)}. E1 sets books in a serif typeface, paged for
           e-ink. For a large library, add a microSD card.
         </p>
       </div>
@@ -168,7 +168,7 @@ export function BooksPage() {
         <SkeletonList rows={3} />
       ) : books.length === 0 && !error ? (
         <EmptyState icon="reading" title="No books yet">
-          Upload an EPUB or TXT, then Sync on Pocket to start reading.
+          Upload an EPUB or TXT, then Sync on E1 to start reading.
         </EmptyState>
       ) : (
         <Group title={`${books.length} ${books.length === 1 ? 'book' : 'books'}`}>

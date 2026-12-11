@@ -5,7 +5,7 @@ const links: { to: string; label: string; icon: IconName; end?: boolean }[] = [
   { to: '/home', label: 'Home', icon: 'home', end: true },
   { to: '/notes', label: 'Notes', icon: 'notes' },
   { to: '/lists', label: 'Lists', icon: 'lists' },
-  { to: '/devices', label: 'Pocket', icon: 'device' },
+  { to: '/devices', label: 'E1', icon: 'device' },
   { to: '/account', label: 'Account', icon: 'user' },
 ]
 

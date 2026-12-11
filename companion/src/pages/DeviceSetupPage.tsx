@@ -6,10 +6,10 @@ import { ErrorState } from '../components/ErrorState'
 import { useDocumentTitle } from '../components/useDocumentTitle'
 
 export function DeviceSetupPage() {
-  useDocumentTitle('Name your Pocket')
+  useDocumentTitle('Name your E1')
   const { id = '' } = useParams()
   const navigate = useNavigate()
-  const [name, setName] = useState('Pocket')
+  const [name, setName] = useState('E1')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -18,7 +18,7 @@ export function DeviceSetupPage() {
     ;(async () => {
       try {
         const d = await api.getDevice(id)
-        if (!cancelled) setName(d.device_name || 'Pocket')
+        if (!cancelled) setName(d.device_name || 'E1')
       } catch {
         // Keep default
       }
@@ -29,9 +29,9 @@ export function DeviceSetupPage() {
   }, [id])
 
   async function save(value: string) {
-    const trimmed = value.trim() || 'Pocket'
+    const trimmed = value.trim() || 'E1'
     const validation = validateDeviceName(trimmed)
-    if (validation && trimmed !== 'Pocket') {
+    if (validation && trimmed !== 'E1') {
       setError(validation)
       return
     }
@@ -61,7 +61,7 @@ export function DeviceSetupPage() {
   return (
     <div className="page stack">
       <div className="stack-sm">
-        <h1>Name your Pocket</h1>
+        <h1>Name your E1</h1>
         <p className="muted">This name appears on your phone. You can change it later.</p>
       </div>
 
@@ -73,7 +73,7 @@ export function DeviceSetupPage() {
             name="device_name"
             value={name}
             maxLength={20}
-            placeholder="Pocket"
+            placeholder="E1"
             onChange={(e) => setName(sanitizeDeviceName(e.target.value))}
           />
           <span className="muted" style={{ fontSize: '0.8rem' }}>
@@ -98,12 +98,12 @@ export function DeviceSetupPage() {
           type="button"
           className="btn btn-secondary btn-block"
           disabled={busy}
-          onClick={() => void save('Pocket')}
+          onClick={() => void save('E1')}
         >
           Use default name
         </button>
         <Link className="btn btn-ghost btn-block" to="/billing">
-          Continue to Pocket Cloud
+          Continue to E Series Cloud
         </Link>
       </form>
     </div>

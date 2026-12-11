@@ -1,7 +1,7 @@
 {
-  "name": "Pocket Companion",
-  "short_name": "Companion",
-  "description": "Phone Companion for Pocket — link your device, sync with Pocket Cloud, and manage notes, lists, music, and reading.",
+  "name": "E Series Companion",
+  "short_name": "E Series",
+  "description": "Phone companion for Northwork E1 — link your device, sync with E Series Cloud, and manage notes, lists, music, and reading.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

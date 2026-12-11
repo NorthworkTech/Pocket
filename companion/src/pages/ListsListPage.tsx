@@ -68,7 +68,7 @@ export function ListsListPage() {
     <div className="page stack">
       <PageHeader
         title="Lists"
-        subtitle={lists.length ? 'Checklists shared with Pocket' : undefined}
+        subtitle={lists.length ? 'Checklists shared with E1' : undefined}
         action={
           <button type="button" className="btn btn-primary btn-sm" onClick={() => void onNew()}>
             <Icon name="plus" size={16} stroke={2.4} /> New
@@ -90,7 +90,7 @@ export function ListsListPage() {
             </button>
           }
         >
-          Groceries, packing, to-dos — tick items off on Pocket or here.
+          Groceries, packing, to-dos — tick items off on E1 or here.
         </EmptyState>
       ) : (
         <ul className="group__list">

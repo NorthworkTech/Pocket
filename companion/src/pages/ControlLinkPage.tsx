@@ -10,7 +10,7 @@ import './control.css'
 
 /** Desktop pairing — same Cloud claim path as phone Companion `/pair`. */
 export function ControlLinkPage() {
-  useDocumentTitle('Link Pocket')
+  useDocumentTitle('Link E1')
   const { isAuthenticated, loading: authLoading, user, logout } = useAuth()
   const [params] = useSearchParams()
   const navigate = useNavigate()
@@ -37,12 +37,12 @@ export function ControlLinkPage() {
       try {
         const session = await api.getPairSession(trimmed)
         if (session.status === 'expired') {
-          setError('This code has expired. Generate a new one on your Pocket.')
+          setError('This code has expired. Generate a new one on your E1.')
           setBusy(false)
           return
         }
         if (session.status === 'claimed') {
-          setError('This Pocket is linked to another account. Unlink it there first.')
+          setError('This E1 is linked to another account. Unlink it there first.')
           setBusy(false)
           return
         }
@@ -66,9 +66,9 @@ export function ControlLinkPage() {
         setError("You're offline or the server is unreachable.")
       } else if (err instanceof ApiError) {
         if (err.message.includes('expired') || err.code === 'pair_expired') {
-          setError('This code has expired. Generate a new one on your Pocket.')
+          setError('This code has expired. Generate a new one on your E1.')
         } else if (err.code === 'pair_linked' || err.message.toLowerCase().includes('another account')) {
-          setError('This Pocket is linked to another account. Unlink it there first.')
+          setError('This E1 is linked to another account. Unlink it there first.')
         } else if (err.status === 404) {
           setError("We couldn't find that code.")
         } else {
@@ -109,9 +109,9 @@ export function ControlLinkPage() {
 
       <div className="control-hero stack">
         <p className="eyebrow">Mac control</p>
-        <h1>Link your Pocket</h1>
+        <h1>Link your E1</h1>
         <p className="muted control-lede">
-          On Pocket, open Link and enter the code it shows. For a new Pocket, set up Wi‑Fi from
+          On E1, open Link and enter the code it shows. For a new E1, set up Wi‑Fi from
           Companion on your phone first, then add more networks here.
         </p>
         {code ? <p className="chip">Code · {code}</p> : null}
@@ -147,7 +147,7 @@ export function ControlLinkPage() {
         ) : null}
 
         <button type="submit" className="btn btn-primary" disabled={busy} style={{ alignSelf: 'flex-start' }}>
-          {busy ? 'Linking…' : 'Link this Pocket'}
+          {busy ? 'Linking…' : 'Link this E1'}
         </button>
         <Link className="btn btn-secondary" to="/control" style={{ alignSelf: 'flex-start' }}>
           Cancel

@@ -7,7 +7,7 @@ import { useDocumentTitle } from '../components/useDocumentTitle'
 import { Group, PageHeader, Row } from '../components/ui'
 
 export function UpgradePage() {
-  useDocumentTitle("Pocket Cloud isn't active")
+  useDocumentTitle("E Series Cloud isn't active")
   const { entitlement } = useAuth()
   const [params] = useSearchParams()
   const pastDue = params.get('reason') === 'past_due' || entitlement?.status === 'past_due'
@@ -61,14 +61,14 @@ export function UpgradePage() {
 
   return (
     <div className="page stack">
-      <PageHeader title="Pocket Cloud" back={{ to: '/home', label: 'Home' }} />
+      <PageHeader title="E Series Cloud" back={{ to: '/home', label: 'Home' }} />
       <section className="promo">
         <span className="eyebrow" style={{ color: 'rgba(255,255,255,0.7)' }}>
           Not active
         </span>
-        <h2 style={{ fontSize: '1.5rem' }}>Sync Pocket with your phone</h2>
+        <h2 style={{ fontSize: '1.5rem' }}>Sync E1 with your phone</h2>
         <p className="muted">
-          Your Notes still live on Pocket. Subscribe to edit them here, back them up, and keep copies where you
+          Your Notes still live on E1. Subscribe to edit them here, back them up, and keep copies where you
           already work.
         </p>
         {error ? <ErrorState message={error} onRetry={() => void startCheckout()} /> : null}

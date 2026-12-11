@@ -16,7 +16,7 @@ function isOnline(lastSeen: string | null | undefined): boolean {
 
 /** Mac / desktop web control — not Companion. Same Pocket Cloud account & pairing. */
 export function ControlPage() {
-  useDocumentTitle('Control Pocket')
+  useDocumentTitle('Control E1')
   const { user, isAuthenticated, loading: authLoading, logout } = useAuth()
   const [devices, setDevices] = useState<Device[]>([])
   const [error, setError] = useState<string | null>(null)
@@ -60,10 +60,10 @@ export function ControlPage() {
         </header>
         <div className="control-hero stack">
           <p className="eyebrow">Mac control</p>
-          <h1>Control Pocket from your Mac</h1>
+          <h1>Control E1 from your Mac</h1>
           <p className="muted control-lede">
-            Sign in with the Pocket Cloud account you use in Companion. Add Wi‑Fi networks, rename
-            your device, and change settings while Pocket is online.
+            Sign in with the E Series Cloud account you use in Companion. Add Wi‑Fi networks, rename
+            your device, and change settings while E1 is online.
           </p>
           <div className="actions-row">
             <Link className="btn btn-primary" to={`/login?return_to=${encodeURIComponent('/control')}`}>
@@ -94,14 +94,14 @@ export function ControlPage() {
 
       <div className="control-hero stack">
         <p className="eyebrow">Mac control</p>
-        <h1>Your Pockets</h1>
+        <h1>Your devices</h1>
         <p className="muted control-lede">
-          Remote Wi‑Fi and settings use Pocket Cloud while the device is online. Everyday Notes, Lists,
+          Remote Wi‑Fi and settings use E Series Cloud while the device is online. Everyday Notes, Lists,
           Music, and Reading stay in Companion on your phone.
         </p>
         <div className="actions-row">
           <Link className="btn btn-primary" to="/control/link">
-            Link a Pocket
+            Link an E1
           </Link>
           <button type="button" className="btn btn-secondary" disabled={loading} onClick={() => void load()}>
             Refresh
@@ -115,9 +115,9 @@ export function ControlPage() {
         <p className="muted">Loading devices…</p>
       ) : devices.length === 0 ? (
         <div className="panel stack control-panel">
-          <h2 style={{ margin: 0, fontSize: '1.15rem' }}>No Pocket linked yet</h2>
+          <h2 style={{ margin: 0, fontSize: '1.15rem' }}>No E1 linked yet</h2>
           <p className="muted" style={{ margin: 0 }}>
-            On Pocket, finish Wi‑Fi setup (or skip it if Pocket is already online), open Link, and
+            On E1, finish Wi‑Fi setup (or skip it if E1 is already online), open Link, and
             enter the pairing code here.
           </p>
           <Link className="btn btn-primary" to="/control/link" style={{ alignSelf: 'flex-start' }}>
@@ -132,7 +132,7 @@ export function ControlPage() {
               <li key={d.id}>
                 <Link className="control-device-card" to={`/control/devices/${d.id}`}>
                   <div className="control-device-card__main">
-                    <span className="control-device-card__name">{d.device_name || 'Pocket'}</span>
+                    <span className="control-device-card__name">{d.device_name || 'E1'}</span>
                     <span className={`chip ${online ? 'chip-accent' : ''}`}>
                       {online ? 'Online' : 'Offline'}
                     </span>
@@ -140,7 +140,7 @@ export function ControlPage() {
                   <span className="muted" style={{ fontSize: '0.9rem' }}>
                     {d.last_seen_at
                       ? `Last seen ${relativeTime(d.last_seen_at)}`
-                      : 'Waiting for Pocket to check in over Wi‑Fi'}
+                      : 'Waiting for E1 to check in over Wi‑Fi'}
                   </span>
                   <span className="control-device-card__cta">Open controls →</span>
                 </Link>

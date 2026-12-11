@@ -87,7 +87,7 @@ export function HomeOrderEditor({ device, onSaved }: { device: Device; onSaved: 
           Home screen
         </h2>
       </div>
-      <p className="muted">Choose the order apps appear on Pocket's Home screen.</p>
+      <p className="muted">Choose the order apps appear on E1's Home screen.</p>
 
       <Group>
         {order.map((key, i) => {
@@ -141,14 +141,14 @@ export function HomeOrderEditor({ device, onSaved }: { device: Device; onSaved: 
             onClick={() => {
               setOrder(DEFAULT_ORDER)
               setMsg(null)
-              setAnnounce('Default order restored. Save to send it to Pocket.')
+              setAnnounce('Default order restored. Save to send it to E1.')
             }}
           >
             Use default order
           </button>
         ) : null}
       </div>
-      <p className="muted card-note">Changes reach Pocket the next time it checks in.</p>
+      <p className="muted card-note">Changes reach E1 the next time it checks in.</p>
       <div aria-live="polite">
         {msg ? (
           <p className="inline-note inline-note--accent">

@@ -30,7 +30,7 @@ async function deviceFetch<T>(path: string, init?: RequestInit): Promise<T> {
     })
     const data = (await res.json().catch(() => ({}))) as T & { message?: string }
     if (!res.ok) {
-      throw new Error((data as { message?: string }).message || 'Pocket did not accept that request.')
+      throw new Error((data as { message?: string }).message || 'E1 did not accept that request.')
     }
     return data
   } finally {

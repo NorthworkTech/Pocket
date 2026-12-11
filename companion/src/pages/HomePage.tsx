@@ -96,7 +96,7 @@ export function HomePage() {
               <PocketMark size={22} />
             </div>
             <div className="device-card__body">
-              <span className="device-card__name">Looking for your Pocket…</span>
+              <span className="device-card__name">Looking for your E1…</span>
             </div>
           </div>
         ) : (
@@ -105,8 +105,8 @@ export function HomePage() {
               <Icon name="plus" size={22} />
             </div>
             <div className="device-card__body">
-              <span className="device-card__name">Link your Pocket</span>
-              <span className="device-card__meta">Open Link on Pocket, then continue here</span>
+              <span className="device-card__name">Link your E1</span>
+              <span className="device-card__meta">Open Link on E1, then continue here</span>
             </div>
             <Icon name="chevron-right" size={18} />
           </Link>
@@ -118,7 +118,7 @@ export function HomePage() {
               <PocketMark size={22} />
             </div>
             <div className="device-card__body">
-              <span className="device-card__name">{d.device_name || 'Pocket'}</span>
+              <span className="device-card__name">{d.device_name || 'E1'}</span>
               <span className="device-card__meta">
                 <span className={online(d) ? 'dot online' : 'dot'} />
                 {online(d)
@@ -140,7 +140,7 @@ export function HomePage() {
               <span className="row">
                 <Badge tone="accent">Trial</Badge>
                 <span className="muted" style={{ fontSize: '0.875rem', fontWeight: 400 }}>
-                  {trialDays} days of Pocket Cloud left
+                  {trialDays} days of E Series Cloud left
                 </span>
               </span>
               <Icon name="chevron-right" size={16} className="cell__chevron" />
@@ -156,7 +156,7 @@ export function HomePage() {
               <SkeletonList rows={3} />
             ) : notes.length === 0 ? (
               <EmptyState icon="notes" title="No notes yet">
-                Hold the side button on Pocket to dictate. Notes appear here.
+                Hold the side button on E1 to dictate. Notes appear here.
               </EmptyState>
             ) : (
               <ul className="group__list">
@@ -181,8 +181,8 @@ export function HomePage() {
               {(
                 [
                   ['/lists', 'lists', 'Lists', 'Checklists'],
-                  ['/music', 'music', 'Music', 'Tracks on Pocket'],
-                  ['/reading', 'reading', 'Reading', 'Books on Pocket'],
+                  ['/music', 'music', 'Music', 'Tracks on E1'],
+                  ['/reading', 'reading', 'Reading', 'Books on E1'],
                   ['/backup', 'backup', 'Backup', 'Copies & restore'],
                 ] as const
               ).map(([to, icon, label, meta]) => (
@@ -200,11 +200,11 @@ export function HomePage() {
       ) : (
         <section className="promo">
           <span className="eyebrow" style={{ color: 'rgba(255,255,255,0.7)' }}>
-            Pocket Cloud
+            E Series Cloud
           </span>
-          <h2 style={{ fontSize: '1.5rem' }}>Your Pocket, on your phone</h2>
+          <h2 style={{ fontSize: '1.5rem' }}>Your E1, on your phone</h2>
           <p className="muted">
-            Sync Notes, Lists, Music and Reading between Pocket and Companion — plus backup and connectors.
+            Sync Notes, Lists, Music and Reading between E1 and Companion — plus backup and connectors.
           </p>
           <div className="row" style={{ gap: '0.75rem' }}>
             {trialAvailable ? (

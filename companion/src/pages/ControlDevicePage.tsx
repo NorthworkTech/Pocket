@@ -45,14 +45,14 @@ export function ControlDevicePage() {
   const [busy, setBusy] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
 
-  useDocumentTitle(device?.device_name ? `Control · ${device.device_name}` : 'Control Pocket')
+  useDocumentTitle(device?.device_name ? `Control · ${device.device_name}` : 'Control E1')
 
   const load = useCallback(async () => {
     setLoadError(null)
     try {
       const d = await api.getDevice(id)
       setDevice(d)
-      setName(d.device_name || 'Pocket')
+      setName(d.device_name || 'E1')
       setLockMessage(d.lock_message || '')
       setVolume(typeof d.volume_percent === 'number' ? d.volume_percent : 80)
       setBrightness(typeof d.brightness_percent === 'number' ? d.brightness_percent : 50)
@@ -105,7 +105,7 @@ export function ControlDevicePage() {
     try {
       const d = await api.updateDevice(id, { device_name: name.trim() })
       setDevice({ ...d, last_seen_at: d.last_seen_at ?? device?.last_seen_at ?? null })
-      setMsg('Name saved. Pocket picks it up on its next check-in.')
+      setMsg('Name saved. E1 picks it up on its next check-in.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
       else setError("Couldn't save the name.")
@@ -129,7 +129,7 @@ export function ControlDevicePage() {
       setLockMessage(d.lock_message || '')
       setVolume(typeof d.volume_percent === 'number' ? d.volume_percent : volume)
       setBrightness(typeof d.brightness_percent === 'number' ? d.brightness_percent : brightness)
-      setMsg('Settings saved. Pocket applies them on its next check-in while online.')
+      setMsg('Settings saved. E1 applies them on its next check-in while online.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
       else setError("Couldn't save settings.")
@@ -150,19 +150,19 @@ export function ControlDevicePage() {
     try {
       if (wifiMode === 'softap') {
         await sendDeviceWifi(wifiSsid.trim(), wifiPassword)
-        setMsg('Sent. Pocket is connecting. Rejoin your usual Wi‑Fi on this Mac.')
+        setMsg('Sent. E1 is connecting. Rejoin your usual Wi‑Fi on this Mac.')
         setWifiPassword('')
       } else {
         if (!online) {
           setError(
-            'Pocket appears to be offline. Bring Pocket online first, or choose Direct below.',
+            'E1 appears to be offline. Bring E1 online first, or choose Direct below.',
           )
           setBusy(false)
           return
         }
         await api.queueDeviceWifi(id, { ssid: wifiSsid.trim(), password: wifiPassword })
         setMsg(
-          `“${wifiSsid.trim()}” sent. Pocket adds it within about a minute while it's online.`,
+          `“${wifiSsid.trim()}” sent. E1 adds it within about a minute while it's online.`,
         )
         setWifiPassword('')
       }
@@ -170,7 +170,7 @@ export function ControlDevicePage() {
       if (isNetworkError(err)) {
         setError(
           wifiMode === 'softap'
-            ? "Couldn't reach Pocket. Join the Pocket-XXXX network on this Mac first."
+            ? "Couldn't reach E1. Join the Pocket-XXXX network on this Mac first."
             : "You're offline or the server is unreachable.",
         )
       } else setError(err instanceof Error ? err.message : "Couldn't send Wi‑Fi.")
@@ -195,7 +195,7 @@ export function ControlDevicePage() {
         <header className="control-top">
           <WordMark to="/" />
         </header>
-        <p className="muted">Sign in to control this Pocket.</p>
+        <p className="muted">Sign in to control this E1.</p>
         <Link className="btn btn-primary" to={`/login?return_to=${encodeURIComponent(`/control/devices/${id}`)}`}>
           Sign in
         </Link>
@@ -235,20 +235,20 @@ export function ControlDevicePage() {
           <div className="control-hero stack">
             <p className="eyebrow">Mac control</p>
             <div className="row-between" style={{ alignItems: 'flex-start', gap: '1rem' }}>
-              <h1 style={{ margin: 0 }}>{device.device_name || 'Pocket'}</h1>
+              <h1 style={{ margin: 0 }}>{device.device_name || 'E1'}</h1>
               <span className={`chip ${online ? 'chip-accent' : ''}`}>{online ? 'Online' : 'Offline'}</span>
             </div>
             <p className="muted" style={{ margin: 0 }}>
               {device.last_seen_at
                 ? `Last seen ${relativeTime(device.last_seen_at)}`
-                : 'Waiting for Pocket to check in over Wi‑Fi.'}
+                : 'Waiting for E1 to check in over Wi‑Fi.'}
             </p>
             {!online ? (
               <div className="control-offline panel stack-sm">
                 <strong>Device offline</strong>
                 <p className="muted" style={{ margin: 0 }}>
-                  Wi‑Fi and settings sent through Pocket Cloud apply once Pocket is online. You can still
-                  save a name, or use Direct below if Pocket is showing its setup network.
+                  Wi‑Fi and settings sent through E Series Cloud apply once E1 is online. You can still
+                  save a name, or use Direct below if E1 is showing its setup network.
                 </p>
               </div>
             ) : null}
@@ -259,7 +259,7 @@ export function ControlDevicePage() {
               Add a Wi‑Fi network
             </h2>
             <p className="muted" style={{ margin: 0 }}>
-              Add a home network or hotspot. Use Pocket Cloud when Pocket is online. Use Direct only when
+              Add a home network or hotspot. Use E Series Cloud when E1 is online. Use Direct only when
               this Mac can join the Pocket-XXXX network.
             </p>
 
@@ -274,7 +274,7 @@ export function ControlDevicePage() {
                   setError(null)
                 }}
               >
-                Pocket Cloud
+                E Series Cloud
               </button>
               <button
                 type="button"
@@ -293,7 +293,7 @@ export function ControlDevicePage() {
 
             {wifiMode === 'cloud' && !online ? (
               <p className="muted" style={{ margin: 0 }}>
-                Pocket must be online to receive Wi‑Fi through Pocket Cloud. Bring it online first, or
+                E1 must be online to receive Wi‑Fi through E Series Cloud. Bring it online first, or
                 choose Direct.
               </p>
             ) : null}
@@ -303,20 +303,20 @@ export function ControlDevicePage() {
                 <ol className="control-steps">
                   <li>
                     On this Mac, join <strong>{softapStatus?.ap_ssid || 'Pocket-XXXX'}</strong> (password
-                    shown on Pocket).
+                    shown on E1).
                   </li>
-                  <li>Return here. This page looks for Pocket automatically.</li>
+                  <li>Return here. This page looks for E1 automatically.</li>
                 </ol>
                 <button type="button" className="btn btn-secondary" onClick={() => void trySoftAp()}>
-                  {softapStatus ? 'Scan again' : 'I’ve joined Pocket’s network'}
+                  {softapStatus ? 'Scan again' : 'I’ve joined E1’s network'}
                 </button>
                 {softapStatus ? (
                   <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-                    Connected to Pocket · {networks.length} network{networks.length === 1 ? '' : 's'} found
+                    Connected to E1 · {networks.length} network{networks.length === 1 ? '' : 's'} found
                   </p>
                 ) : (
                   <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-                    Can’t reach Pocket yet.
+                    Can’t reach E1 yet.
                   </p>
                 )}
               </div>
@@ -367,8 +367,8 @@ export function ControlDevicePage() {
                 {busy
                   ? 'Sending…'
                   : wifiMode === 'softap'
-                    ? 'Send to Pocket'
-                    : 'Send to Pocket'}
+                    ? 'Send to E1'
+                    : 'Send to E1'}
               </button>
             </form>
           </section>
@@ -395,7 +395,7 @@ export function ControlDevicePage() {
           <form className="panel stack control-panel" onSubmit={(e) => void onSaveSettings(e)}>
             <h2 style={{ margin: 0, fontSize: '1.15rem' }}>Settings</h2>
             <p className="muted" style={{ margin: 0 }}>
-              The same settings as on Pocket. Changes apply when Pocket next checks in.
+              The same settings as on E1. Changes apply when E1 next checks in.
             </p>
             <div className="field">
               <label htmlFor="control_lock_message">Lock screen message (optional)</label>
@@ -403,7 +403,7 @@ export function ControlDevicePage() {
                 id="control_lock_message"
                 value={lockMessage}
                 maxLength={40}
-                placeholder="e.g. Emma's Pocket"
+                placeholder="e.g. Emma's E1"
                 onChange={(e) => setLockMessage(sanitizeLockMessage(e.target.value))}
               />
             </div>

@@ -44,14 +44,14 @@ export function DeviceDetailPage() {
   const [wifiSsid, setWifiSsid] = useState('')
   const [wifiPassword, setWifiPassword] = useState('')
 
-  useDocumentTitle(device?.device_name || 'Pocket Classic')
+  useDocumentTitle(device?.device_name || 'Northwork E1')
 
   async function load() {
     setError(null)
     try {
       const d = await api.getDevice(id)
       setDevice(d)
-      setName(d.device_name || 'Pocket')
+      setName(d.device_name || 'E1')
       setLockMessage(d.lock_message || '')
       setVolume(typeof d.volume_percent === 'number' ? d.volume_percent : 80)
       setBrightness(typeof d.brightness_percent === 'number' ? d.brightness_percent : 50)
@@ -86,7 +86,7 @@ export function DeviceDetailPage() {
     try {
       const d = await api.updateDevice(id, { device_name: name.trim() })
       setDevice({ ...d, last_seen_at: d.last_seen_at ?? device?.last_seen_at ?? null })
-      setMsg('Name saved. Pocket picks up the new name on its next check-in.')
+      setMsg('Name saved. E1 picks up the new name on its next check-in.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
       else setError('Something went wrong. Try again.')
@@ -104,7 +104,7 @@ export function DeviceDetailPage() {
       const d = await api.updateDevice(id, { lock_message: lockMessage.trim() })
       setDevice({ ...d, last_seen_at: d.last_seen_at ?? device?.last_seen_at ?? null })
       setLockMessage(d.lock_message || '')
-      setMsg('Lock message saved. Pocket picks it up on its next check-in.')
+      setMsg('Lock message saved. E1 picks it up on its next check-in.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
       else setError('Something went wrong. Try again.')
@@ -122,7 +122,7 @@ export function DeviceDetailPage() {
       setDevice({ ...d, last_seen_at: d.last_seen_at ?? device?.last_seen_at ?? null })
       setVolume(typeof d.volume_percent === 'number' ? d.volume_percent : volume)
       setBrightness(typeof d.brightness_percent === 'number' ? d.brightness_percent : brightness)
-      setMsg('Saved. Pocket applies volume and brightness at its next check-in. You can also change them in Settings on Pocket.')
+      setMsg('Saved. E1 applies volume and brightness at its next check-in. You can also change them in Settings on E1.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
       else setError('Something went wrong. Try again.')
@@ -142,7 +142,7 @@ export function DeviceDetailPage() {
         hide_pass_share: hidePassShare,
         block_connectors: blockConnectors,
       })
-      setMsg('Parental controls saved. Pocket applies them when online.')
+      setMsg('Parental controls saved. E1 applies them when online.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
       else setError("Couldn't save parental controls.")
@@ -162,7 +162,7 @@ export function DeviceDetailPage() {
     setMsg(null)
     try {
       await api.queueDeviceWifi(id, { ssid: wifiSsid.trim(), password: wifiPassword })
-      setMsg("Wi‑Fi sent. Pocket adds it within about a minute while it's online.")
+      setMsg("Wi‑Fi sent. E1 adds it within about a minute while it's online.")
       setWifiSsid('')
       setWifiPassword('')
     } catch (err) {
@@ -195,12 +195,12 @@ export function DeviceDetailPage() {
     : [
         'Linked',
         online ? 'Online' : 'Offline',
-        isEntitled ? 'Pocket Cloud active' : 'Pocket Cloud inactive',
+        isEntitled ? 'E Series Cloud active' : 'E Series Cloud inactive',
       ].join(' · ')
 
   return (
     <div className="page stack">
-      <PageHeader title={device?.device_name || 'Pocket'} back={{ to: '/devices', label: 'Your Pocket' }} />
+      <PageHeader title={device?.device_name || 'E1'} back={{ to: '/devices', label: 'Your E1' }} />
 
       {error ? (
         error.includes('unreachable') ? (
@@ -226,7 +226,7 @@ export function DeviceDetailPage() {
               <span className="device-card__meta">
                 {device.last_seen_at
                   ? `Last seen ${relativeTime(device.last_seen_at)}`
-                  : 'Waiting for Pocket to check in over Wi‑Fi'}
+                  : 'Waiting for E1 to check in over Wi‑Fi'}
               </span>
             </div>
           </div>
@@ -258,7 +258,7 @@ export function DeviceDetailPage() {
                 id="lock_message"
                 value={lockMessage}
                 maxLength={40}
-                placeholder="e.g. Emma's Pocket"
+                placeholder="e.g. Emma's E1"
                 onChange={(e) => setLockMessage(sanitizeLockMessage(e.target.value))}
               />
               <span className="muted" style={{ fontSize: '0.8rem' }}>
@@ -273,7 +273,7 @@ export function DeviceDetailPage() {
           <div className="panel stack">
             <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Volume &amp; brightness</h2>
             <p className="muted" style={{ margin: 0 }}>
-              The same settings as Settings on Pocket.
+              The same settings as Settings on E1.
             </p>
             <div className="field">
               <label htmlFor="volume_percent">Speaker volume — {volume}%</label>
@@ -315,7 +315,7 @@ export function DeviceDetailPage() {
           <form className="panel stack" onSubmit={(e) => void onQueueWifi(e)}>
             <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Add a Wi‑Fi network</h2>
             <p className="muted" style={{ margin: 0 }}>
-              Pocket Classic must already be online. Companion sends the network through Pocket Cloud.
+              Northwork E1 must already be online. Companion sends the network through E Series Cloud.
             </p>
             <div className="field">
               <label htmlFor="wifi_ssid">Network name</label>
@@ -336,7 +336,7 @@ export function DeviceDetailPage() {
               />
             </div>
             <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
-              Send to Pocket
+              Send to E1
             </button>
             <Link className="btn btn-block" to={`/link?add=1&device=${encodeURIComponent(id)}`}>
               Set up with Link instead
@@ -346,7 +346,7 @@ export function DeviceDetailPage() {
           <form className="panel stack" onSubmit={(e) => void onSaveParental(e)}>
             <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Parental controls</h2>
             <p className="muted" style={{ margin: 0 }}>
-              Require the on-device PIN before opening selected apps. The PIN never leaves Pocket.
+              Require the on-device PIN before opening selected apps. The PIN never leaves E1.
             </p>
             {PARENTAL_APPS.map((app) => (
               <label key={app.id} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
@@ -389,7 +389,7 @@ export function DeviceDetailPage() {
             </button>
           ) : (
             <div className="panel stack">
-              <p>Unlink this Pocket from your account? Notes already on Pocket stay there.</p>
+              <p>Unlink this E1 from your account? Notes already on E1 stay there.</p>
               <div className="actions-row">
                 <button type="button" className="btn btn-danger" disabled={busy} onClick={() => void onUnlink()}>
                   Unlink

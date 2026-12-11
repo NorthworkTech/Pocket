@@ -123,7 +123,7 @@ export function NoteDetailPage() {
   }
 
   const syncLabel =
-    sync === 'saving' ? 'Saving…' : sync === 'synced' ? 'Synced with Pocket' : sync === 'retry' ? "Couldn't sync — will retry" : null
+    sync === 'saving' ? 'Saving…' : sync === 'synced' ? 'Synced with E1' : sync === 'retry' ? "Couldn't sync — will retry" : null
 
   return (
     <div className="page stack">
@@ -189,7 +189,7 @@ export function NoteDetailPage() {
 
       {confirmDelete ? (
         <div className="panel stack" role="alertdialog" aria-label="Delete note">
-          <p>Delete this note on Pocket and in Pocket Cloud? This can't be undone.</p>
+          <p>Delete this note on E1 and in E Series Cloud? This can't be undone.</p>
           <div className="actions-row">
             <button type="button" className="btn btn-danger" onClick={() => void onDelete()}>
               Delete note
