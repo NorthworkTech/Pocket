@@ -1,6 +1,6 @@
-# Pocket Cloud API
+# E Series Cloud API
 
-Backend for **Pocket Cloud** ($2.99/mo) — magic-link auth, device pairing, entitlement, Notes/Lists LWW sync, backups, share links, Stripe billing, and connector stubs.
+Backend for **E Series Cloud** ($2.99/month, 7-day free trial) — magic-link auth, device pairing, entitlement, Notes/Lists LWW sync, backups, share links, Stripe billing, and connector stubs.
 
 Default listen: `http://localhost:8787`
 
@@ -56,7 +56,7 @@ See `.env.example`. Important vars:
 - `GET /v1/entitlement`
 - `GET /v1/device/attest` — `Authorization: Bearer <device_token>`
 
-### Billing (Pocket Cloud only)
+### Billing (E Series Cloud only)
 - `GET /v1/billing/catalog`
 - `POST /v1/billing/checkout` → Checkout URL (`trial_period_days=7` if eligible)
 - `POST /v1/billing/portal` → Customer Portal URL
@@ -75,5 +75,6 @@ See `.env.example`. Important vars:
 ## Notes
 
 - Storage: **sql.js** (WASM SQLite) — no native compile step.
-- Product name in Stripe/catalog is always **Pocket Cloud** (never “Connect”).
+- Product name in Stripe/catalog is always **E Series Cloud** (never “Connect” or “Pocket Cloud”).
+- Production runs the Neon Function `neon-fn/scram-api.mjs`, a separate implementation of the same API; keep its user-facing messages identical to `src/`.
 - See `IMPLEMENTATION.md` for stub vs real matrix.

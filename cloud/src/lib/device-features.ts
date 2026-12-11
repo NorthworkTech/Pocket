@@ -56,7 +56,7 @@ export function parseHomeOrder(
   const seen = new Set<string>();
   for (const k of raw) {
     if (typeof k !== "string" || !(HOME_KEYS as readonly string[]).includes(k)) {
-      return { ok: false, message: "Home screen order has an app Pocket doesn't know." };
+      return { ok: false, message: "Home screen order has an app your E1 doesn't know." };
     }
     if (seen.has(k)) return { ok: false, message: "Home screen order lists an app twice." };
     seen.add(k);

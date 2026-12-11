@@ -55,7 +55,7 @@ deviceTokenRoutes.post("/token", async (c) => {
   const deviceId = String(body.device_id || c.req.header("x-device-id") || "").trim();
   if (!deviceId) throw Errors.badRequest("A device ID is required.");
   const r = issueLegacyDeviceToken(deviceId);
-  if (r === "not_linked") return c.json({ message: "This Pocket isn't linked.", code: "not_linked" }, 404);
+  if (r === "not_linked") return c.json({ message: "This E1 isn't linked.", code: "not_linked" }, 404);
   if (!r) return c.json({ message: "Link this Pocket again in Companion.", code: "token_already_issued" }, 409);
   return c.json({ ok: true, device_token: r.device_token });
 });

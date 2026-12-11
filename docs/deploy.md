@@ -1,8 +1,8 @@
-# Pocket — deploy from `main`
+# E Series — deploy from `main`
 
 Every push to **`main`** runs GitHub Actions:
 
-1. **CI** — Pocket Cloud tests + build, Companion PWA build, firmware host tests  
+1. **CI** — E Series Cloud tests + build, E Series Companion PWA build, firmware host tests  
 2. **Deploy** — builds artifacts, then deploys whatever provider secrets are present
 
 Agents land work on `main` (merge immediately). You should not need to merge PRs or click Deploy.
@@ -11,10 +11,10 @@ Agents land work on `main` (merge immediately). You should not need to merge PRs
 
 | Surface | Provider | Trigger | Secrets / vars |
 | --- | --- | --- | --- |
-| Companion PWA | **northwork.app/pocket/app** (Worker `pocket-companion`) | push `main` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
-| Companion PWA | Vercel (optional) | push `main` | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID_COMPANION` |
-| Pocket Cloud API | Fly.io (optional) | push `main` | `FLY_API_TOKEN` (+ one-time `fly apps create` / volume / app secrets) |
-| Pocket Cloud API | Railway (optional) | push `main` | `RAILWAY_TOKEN` (+ optional var `RAILWAY_SERVICE_ID`) |
+| E Series Companion PWA | **northwork.app/pocket/app** (Worker `pocket-companion`) | push `main` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
+| E Series Companion PWA | Vercel (optional) | push `main` | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID_COMPANION` |
+| E Series Cloud API | Fly.io (optional) | push `main` | `FLY_API_TOKEN` (+ one-time `fly apps create` / volume / app secrets) |
+| E Series Cloud API | Railway (optional) | push `main` | `RAILWAY_TOKEN` (+ optional var `RAILWAY_SERVICE_ID`) |
 
 Firmware is **not** flashed from CI (needs hardware). See firmware flash / OTA below.
 
@@ -32,7 +32,7 @@ Add under **Repo → Settings → Secrets and variables → Actions**.
 | `CLOUDFLARE_API_TOKEN` | CF Pages | Cloudflare API token with Pages edit |
 | `CLOUDFLARE_ACCOUNT_ID` | CF Pages | Cloudflare dashboard → Account ID |
 
-### Pocket Cloud API (pick one host)
+### E Series Cloud API (pick one host)
 
 | Name | Required for | Notes |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ brew install esptool
 esptool --chip esp32s3 -p /dev/cu.usbmodem1101 write-flash --flash-mode dio --flash-size 16MB --flash-freq 80m 0x0 ~/Downloads/pocket-merged.bin
 ```
 
-After reset: full e-ink refresh, then **Welcome to Pocket** (or Lock). Rotary Up/Down moves focus; press selects.
+After reset: full e-ink refresh, then **Welcome to E1** (or Lock). Rotary Up/Down moves focus; press selects.
 
 ## Expected URLs (after secrets / Pages enable)
 
@@ -111,6 +111,6 @@ After reset: full e-ink refresh, then **Welcome to Pocket** (or Lock). Rotary Up
 | --- | --- |
 | Companion | `https://northwork.app/pocket/app/` |
 | Companion (Vercel) | from Vercel project (custom domain later: `app.getpocket.device`) |
-| Pocket Cloud | from Fly/Railway (`*.fly.dev` or Railway domain) |
+| E Series Cloud | from Fly/Railway (`*.fly.dev` or Railway domain) |
 
 Until provider secrets or Pages are enabled, **no live deploy URL** exists — only CI green on `main`.

@@ -142,7 +142,7 @@ deviceSyncRoutes.post("/sync", requireDeviceToken, async (c) => {
   }
 
   if (!c.get("entitlement")?.entitled) {
-    const message = "Pocket Cloud is needed to sync notes and lists.";
+    const message = "E Series Cloud is needed to sync notes and lists.";
     return c.json({ message, entitled: false, error: { code: "not_entitled", message } }, 402);
   }
 

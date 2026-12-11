@@ -85,7 +85,7 @@ appRoutes.post("/install", requireSession, async (c) => {
   const app = registryApps().get(id);
   if (!app) throw new AppError(404, "not_found", "That app isn't available.");
   const devices = resolveDevices(user.id, body.devices);
-  if (!devices) throw new AppError(403, "device_not_yours", "Choose one of your own Pockets.");
+  if (!devices) throw new AppError(403, "device_not_yours", "Choose one of your own E1 devices.");
   const others = installsFor(user.id).filter((r) => r.app_id !== id);
   const owned = all<{ device_id: string }>("SELECT device_id FROM device_links WHERE user_id = ?", [user.id]).map(
     (r) => r.device_id,
@@ -94,7 +94,7 @@ appRoutes.post("/install", requireSession, async (c) => {
     (d) => others.filter((r) => wallTargets(r.devices_json, d)).length >= APP_MAX_PER_DEVICE,
   );
   if (full.length) {
-    return c.json({ message: "A Pocket can show 6 apps. Remove one first.", code: "too_many", devices: full }, 409);
+    return c.json({ message: "An E1 can show 6 apps. Remove one first.", code: "too_many", devices: full }, 409);
   }
   run("DELETE FROM app_installs WHERE user_id = ? AND app_id = ?", [user.id, id]);
   run("INSERT INTO app_installs (user_id, app_id, devices_json, installed_at) VALUES (?, ?, ?, ?)", [

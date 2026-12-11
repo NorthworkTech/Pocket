@@ -51,7 +51,7 @@ export const config = {
   stripeSecretKey: process.env.STRIPE_SECRET_KEY || "",
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET || "",
   stripePriceMonthlyId: process.env.STRIPE_PRICE_MONTHLY_ID || "",
-  stripeProductName: process.env.STRIPE_PRODUCT_NAME || "Pocket Cloud",
+  stripeProductName: process.env.STRIPE_PRODUCT_NAME || "E Series Cloud",
   backupRetentionCount: Math.max(3, envInt("BACKUP_RETENTION_COUNT", 3)),
   shareDefaultExpiryDays: envInt("SHARE_DEFAULT_EXPIRY_DAYS", 30),
   get stripeMockMode(): boolean {

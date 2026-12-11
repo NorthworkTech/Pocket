@@ -1,13 +1,13 @@
-# Stripe payment setup (Pocket Cloud)
+# Stripe payment setup (E Series Cloud)
 
-Pocket Cloud billing is **$2.99/month** only (no yearly plan). The companion Billing page calls the Cloud API; Stripe Checkout and Customer Portal handle payment.
+E Series Cloud billing is **$2.99/month** only (no yearly plan), with a 7-day free trial. The E Series Companion Billing page calls the Cloud API; Stripe Checkout and Customer Portal handle payment.
 
 If `STRIPE_SECRET_KEY` is **unset**, Cloud runs in **mock billing** (checkout instantly grants trial/active). Leave secrets empty for local/dev.
 
 ## 1. Create the product in Stripe
 
 1. Open [Stripe Dashboard](https://dashboard.stripe.com) → **Products** → **Add product**.
-2. Name: **Pocket Cloud** (do not use “Connect”).
+2. Name: **E Series Cloud** (do not use “Connect” or “Pocket Cloud”).
 3. Pricing:
    - Model: **Recurring**
    - Price: **$2.99 USD**
@@ -15,13 +15,13 @@ If `STRIPE_SECRET_KEY` is **unset**, Cloud runs in **mock billing** (checkout in
    - Do **not** create a yearly price.
 4. Save and copy the **Price ID** (`price_…`).
 
-Optional: set env `STRIPE_PRODUCT_NAME=Pocket Cloud` (this is already the default).
+Optional: set env `STRIPE_PRODUCT_NAME="E Series Cloud"` (this is already the default). If an older product name was saved in Companion **Admin → Stripe**, it overrides the default; update it there.
 
 ## 2. API keys
 
 1. Stripe → **Developers** → **API keys**.
 2. Copy the **Secret key** (`sk_test_…` for test, `sk_live_…` for production).
-3. Preferred: open Companion **Admin → Stripe** and paste the secret key, monthly **Price ID**, and webhook
+3. Preferred: open E Series Companion **Admin → Stripe** and paste the secret key, monthly **Price ID**, and webhook
    signing secret. Keys are stored server-side (never paste them into chat).
 4. Alternative (host env on Cloud / Neon Function):
 
@@ -93,7 +93,7 @@ Companion build needs `VITE_API_BASE` pointing at the same Cloud origin.
 ## 7. Verify
 
 1. Deploy Cloud with the three Stripe env vars above.
-2. Open companion → sign in → **Billing** → Start checkout.
+2. Open E Series Companion → sign in → **Billing** → Start checkout.
 3. Use a Stripe test card (`4242…`) in test mode.
 4. Confirm:
    - Webhook deliveries succeed in Stripe Dashboard
@@ -110,7 +110,7 @@ Leave `STRIPE_SECRET_KEY` empty. `POST /v1/billing/checkout` completes a mock se
 STRIPE_SECRET_KEY=sk_…
 STRIPE_WEBHOOK_SECRET=whsec_…
 STRIPE_PRICE_MONTHLY_ID=price_…
-STRIPE_PRODUCT_NAME=Pocket Cloud   # optional
+STRIPE_PRODUCT_NAME="E Series Cloud"   # optional
 PUBLIC_BASE_URL=https://…
 PWA_ORIGIN=https://…
 ```

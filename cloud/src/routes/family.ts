@@ -70,7 +70,7 @@ familyRoutes.post("/", async (c) => {
   const parsed = parseFamilyName(body?.name);
   if (!parsed.ok) throw Errors.badRequest(parsed.message);
   if (myFamily(user.id)) {
-    throw new AppError(409, "family_exists", "You're already in a Pocket Family.");
+    throw new AppError(409, "family_exists", "You're already in a family.");
   }
   const id = newId();
   const now = new Date().toISOString();
@@ -133,13 +133,13 @@ familyRoutes.post("/join", async (c) => {
   const current = myFamily(user.id);
   if (current) {
     if (current.id === fam.id) return c.json({ family: serializeFamily(current, user.id) });
-    throw new AppError(409, "family_exists", "You're already in a Pocket Family. Leave it first.");
+    throw new AppError(409, "family_exists", "You're already in a family. Leave it first.");
   }
   const count = get<{ n: number }>("SELECT COUNT(*) AS n FROM family_members WHERE family_id = ?", [
     fam.id,
   ]);
   if (Number(count?.n ?? 0) >= FAMILY_MAX_MEMBERS) {
-    throw new AppError(409, "family_full", `A Pocket Family can have up to ${FAMILY_MAX_MEMBERS} people.`);
+    throw new AppError(409, "family_full", `A family can have up to ${FAMILY_MAX_MEMBERS} people.`);
   }
   run("INSERT INTO family_members (user_id, family_id, role, joined_at) VALUES (?, ?, 'member', ?)", [
     user.id,

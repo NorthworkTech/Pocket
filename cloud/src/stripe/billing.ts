@@ -27,7 +27,7 @@ export function isMockBilling(): boolean {
 
 /** Ensure we never create a yearly Price (Spec §3.1). */
 export const MONTHLY_AMOUNT_CENTS = 299;
-export const PRODUCT_NAME = "Pocket Cloud";
+export const PRODUCT_NAME = "E Series Cloud";
 
 export async function createCheckoutSession(user: UserRow): Promise<{ url: string }> {
   const withTrial = !user.trial_consumed;

@@ -15,7 +15,7 @@ export const Errors = {
   unauthorized: (message = "Sign in to continue.") => new AppError(401, "unauthorized", message),
   forbidden: () => new AppError(403, "forbidden", "You don't have access to that."),
   notEntitled: () =>
-    new AppError(403, "not_entitled", "Pocket Cloud isn't active on this account."),
+    new AppError(403, "not_entitled", "E Series Cloud isn't active on this account."),
   notFound: (what = "That") => new AppError(404, "not_found", `${what} couldn't be found.`),
   badRequest: (message: string) => new AppError(400, "bad_request", message),
   conflict: (message: string) => new AppError(409, "conflict", message),

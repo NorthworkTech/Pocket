@@ -173,7 +173,7 @@ listsRoutes.post("/:id/share", async (c) => {
   let familyId: string | null = null;
   if (body.shared) {
     familyId = familyIdForUser(user.id);
-    if (!familyId) throw Errors.badRequest("Start or join a Pocket Family first.");
+    if (!familyId) throw Errors.badRequest("Start or join a family first.");
   }
   run("UPDATE cloud_lists SET family_id = ? WHERE id = ?", [familyId, id]);
   return c.json({ list: serializeListFor(accessibleList(id, user.id)!, user.id) });

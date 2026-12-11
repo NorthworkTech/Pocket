@@ -55,7 +55,7 @@ describe("POST /v1/device/sync", () => {
     const res = await sync(app, TOKEN, { notes: [] });
     expect(res.status).toBe(402);
     expect(res.body.entitled).toBe(false);
-    expect(res.body.message).toBe("Pocket Cloud is needed to sync notes and lists.");
+    expect(res.body.message).toBe("E Series Cloud is needed to sync notes and lists.");
   });
 
   it("inserts notes and lists from the device", async () => {

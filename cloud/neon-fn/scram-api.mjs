@@ -331,7 +331,7 @@ async function requireEntitledUser(req) {
   );
   const st = subs[0]?.status;
   if (st !== "active" && st !== "trialing") {
-    return { error: json(req, { message: "Pocket Cloud is required for this.", code: "not_entitled" }, 403) };
+    return { error: json(req, { message: "E Series Cloud is required for this.", code: "not_entitled" }, 403) };
   }
   return gate;
 }
@@ -577,7 +577,7 @@ function parseHomeOrder(raw) {
   const seen = new Set();
   for (const k of raw) {
     if (typeof k !== "string" || !HOME_KEYS.includes(k)) {
-      return { ok: false, message: "Home screen order has an app Pocket doesn't know." };
+      return { ok: false, message: "Home screen order has an app your E1 doesn't know." };
     }
     if (seen.has(k)) return { ok: false, message: "Home screen order lists an app twice." };
     seen.add(k);
@@ -2059,8 +2059,8 @@ async function loadStripeConfig() {
     (process.env.STRIPE_PRICE_MONTHLY_ID || "").trim();
   const productName =
     fromDb.stripe_product_name ||
-    (process.env.STRIPE_PRODUCT_NAME || "Pocket Cloud").trim() ||
-    "Pocket Cloud";
+    (process.env.STRIPE_PRODUCT_NAME || "E Series Cloud").trim() ||
+    "E Series Cloud";
   return {
     secretKey: secret,
     webhookSecret: webhook,
@@ -2687,11 +2687,11 @@ export default {
         const app = (await registryApps()).get(id);
         if (!app) return json(req, { message: "That app isn't available.", code: "not_found" }, 404);
         const devices = await resolveWallDevices(user.id, body.devices);
-        if (!devices) return json(req, { message: "Choose one of your own Pockets.", code: "device_not_yours" }, 403);
+        if (!devices) return json(req, { message: "Choose one of your own E1 devices.", code: "device_not_yours" }, 403);
         const others = (await appInstalls(user.id)).filter((r) => r.app_id !== id);
         const owned = (await query(`SELECT device_id FROM device_links WHERE user_id='${esc(user.id)}'`)).map((r) => r.device_id);
         const full = (devices === "all" ? owned : devices).filter((d) => others.filter((r) => wallTargets(r, d)).length >= APP_MAX_PER_DEVICE);
-        if (full.length) return json(req, { message: "A Pocket can show 6 apps. Remove one first.", code: "too_many", devices: full }, 409);
+        if (full.length) return json(req, { message: "An E1 can show 6 apps. Remove one first.", code: "too_many", devices: full }, 409);
         await query(`DELETE FROM app_installs WHERE user_id='${esc(user.id)}' AND app_id='${esc(id)}'`);
         await query(`INSERT INTO app_installs (user_id,app_id,devices_json,installed_at) VALUES ('${esc(user.id)}','${esc(id)}',${sqlStr(JSON.stringify(devices))},'${new Date().toISOString()}')`);
         if (app.auth.type === "oauth2") {
@@ -2725,10 +2725,10 @@ export default {
         const state = typeof body.state === "string" ? body.state : "";
         const rows = state ? await query(`SELECT * FROM app_oauth_states WHERE state='${esc(state)}' AND provider='${esc(provider)}'`) : [];
         const st = rows[0];
-        if (!st) return json(req, { ok: false, message: "That sign-in link expired. Try again from Pocket.", return_url: APP_DEFAULT_RETURN }, 400);
+        if (!st) return json(req, { ok: false, message: "That sign-in link expired. Try again from your E1.", return_url: APP_DEFAULT_RETURN }, 400);
         await query(`DELETE FROM app_oauth_states WHERE state='${esc(state)}'`);
         if (Date.now() - Date.parse(st.created_at) > 3600e3 || typeof body.code !== "string" || !body.code) {
-          return json(req, { ok: false, message: body.error ? "Sign-in was canceled." : "That sign-in link expired. Try again from Pocket.", return_url: st.return_url }, 400);
+          return json(req, { ok: false, message: body.error ? "Sign-in was canceled." : "That sign-in link expired. Try again from your E1.", return_url: st.return_url }, 400);
         }
         const cfg = await oauthConfig(provider);
         if (!cfg) return json(req, { ok: false, message: "Sign-in isn't available right now.", return_url: st.return_url }, 503);
@@ -2769,11 +2769,11 @@ export default {
         const layout = parseWallLayout(body.layout);
         if (!layout) return json(req, { message: "The layout isn't valid.", code: "bad_layout" }, 400);
         const devices = await resolveWallDevices(user.id, body.devices);
-        if (!devices) return json(req, { message: "Choose one of your own Pockets.", code: "device_not_yours" }, 403);
+        if (!devices) return json(req, { message: "Choose one of your own E1 devices.", code: "device_not_yours" }, 403);
         const full = await wallOverLimit(user.id, rows, devices, null);
         if (full.length) {
           return json(req, {
-            message: "A Pocket can keep 5 wallpapers. Remove one first.",
+            message: "An E1 can keep 5 wallpapers. Remove one first.",
             code: "too_many",
             devices: full,
             wallpapers: rows.map((r) => serializeWallpaper(req, r)),
@@ -2816,9 +2816,9 @@ export default {
         let devices = wallDevices(row);
         if (body.devices !== undefined) {
           devices = await resolveWallDevices(user.id, body.devices);
-          if (!devices) return json(req, { message: "Choose one of your own Pockets.", code: "device_not_yours" }, 403);
+          if (!devices) return json(req, { message: "Choose one of your own E1 devices.", code: "device_not_yours" }, 403);
           const full = await wallOverLimit(user.id, rows, devices, row.id);
-          if (full.length) return json(req, { message: "A Pocket can keep 5 wallpapers. Remove one first.", code: "too_many", devices: full }, 409);
+          if (full.length) return json(req, { message: "An E1 can keep 5 wallpapers. Remove one first.", code: "too_many", devices: full }, 409);
         }
         await query(`UPDATE wallpapers SET name=${sqlStr(name)}, devices_json=${sqlStr(JSON.stringify(devices))} WHERE id='${esc(row.id)}'`);
         return json(req, { ok: true, wallpaper: serializeWallpaper(req, { ...row, name, devices_json: JSON.stringify(devices) }) });
@@ -2855,7 +2855,7 @@ export default {
         if (!deviceId) return json(req, { message: "A device ID is required." }, 400);
         const rows = await query(`SELECT id, token_issued_at FROM device_links WHERE device_id='${esc(deviceId)}' ORDER BY linked_at DESC LIMIT 1`);
         const link = rows[0];
-        if (!link) return json(req, { message: "This Pocket isn't linked.", code: "not_linked" }, 404);
+        if (!link) return json(req, { message: "This E1 isn't linked.", code: "not_linked" }, 404);
         if (link.token_issued_at) {
           return json(req, { message: "Link this Pocket again in Companion.", code: "token_already_issued" }, 409);
         }
@@ -3247,7 +3247,7 @@ export default {
           );
         }
         if (decoded.length < 12 || decoded.toString("ascii", 0, 4) !== "RIFF" || decoded.toString("ascii", 8, 12) !== "WAVE") {
-          return json(req, { message: "Only WAV audio is supported on Pocket." }, 400);
+          return json(req, { message: "Only WAV audio is supported on E1." }, 400);
         }
         if (!filename) filename = "track.wav";
         if (!/\.wav$/i.test(filename)) filename = `${filename.replace(/\.[^.]+$/, "") || "track"}.wav`;
@@ -3597,7 +3597,7 @@ export default {
         const subs = await query(`SELECT status FROM subscription_mirrors WHERE user_id=${sqlStr(userId)}`);
         const st = subs[0]?.status;
         if (st !== "active" && st !== "trialing") {
-          return json(req, { message: "Pocket Cloud is needed to sync notes and lists.", entitled: false }, 402);
+          return json(req, { message: "E Series Cloud is needed to sync notes and lists.", entitled: false }, 402);
         }
 
         const skipped = { notes: [], lists: [] };
@@ -3725,7 +3725,7 @@ export default {
         if (gate.error) return gate.error;
         const me = gate.user.id;
         const notOwner = () => json(req, { message: "Only the family's owner can do that.", code: "not_family_owner" }, 403);
-        const noFamily = () => json(req, { message: "You're not in a Pocket Family.", code: "not_found" }, 404);
+        const noFamily = () => json(req, { message: "You're not in a family yet.", code: "not_found" }, 404);
         const unshareListsOf = (userId, familyId) =>
           query(`UPDATE cloud_lists SET family_id=NULL WHERE user_id=${sqlStr(userId)} AND family_id=${sqlStr(familyId)}`);
 
@@ -3738,7 +3738,7 @@ export default {
           const parsed = parseFamilyName(body?.name);
           if (!parsed.ok) return json(req, { message: parsed.message }, 400);
           if (await myFamily(me)) {
-            return json(req, { message: "You're already in a Pocket Family.", code: "family_exists" }, 409);
+            return json(req, { message: "You're already in a family.", code: "family_exists" }, 409);
           }
           const code = await freshFamilyCode();
           if (!code) return json(req, { message: "Couldn't make a code. Try again." }, 409);
@@ -3794,11 +3794,11 @@ export default {
           const current = await myFamily(me);
           if (current) {
             if (current.id === fam.id) return json(req, { family: await serializeFamily(current, me) });
-            return json(req, { message: "You're already in a Pocket Family. Leave it first.", code: "family_exists" }, 409);
+            return json(req, { message: "You're already in a family. Leave it first.", code: "family_exists" }, 409);
           }
           const count = await query(`SELECT COUNT(*) AS n FROM family_members WHERE family_id=${sqlStr(fam.id)}`);
           if (Number(count[0]?.n || 0) >= FAMILY_MAX_MEMBERS) {
-            return json(req, { message: `A Pocket Family can have up to ${FAMILY_MAX_MEMBERS} people.`, code: "family_full" }, 409);
+            return json(req, { message: `A family can have up to ${FAMILY_MAX_MEMBERS} people.`, code: "family_full" }, 409);
           }
           await query(
             `INSERT INTO family_members (user_id,family_id,role,joined_at) VALUES (${sqlStr(me)},${sqlStr(fam.id)},'member',${sqlStr(new Date().toISOString())}) ON CONFLICT (user_id) DO NOTHING`,
@@ -4023,7 +4023,7 @@ export default {
         let familyId = null;
         if (body.shared) {
           familyId = await familyIdForUser(gate.user.id);
-          if (!familyId) return json(req, { message: "Start or join a Pocket Family first." }, 400);
+          if (!familyId) return json(req, { message: "Start or join a family first." }, 400);
         }
         await query(`UPDATE cloud_lists SET family_id=${sqlNullable(familyId)} WHERE id=${sqlStr(id)}`);
         return json(req, { list: serializeListFor(await accessibleList(id, gate.user.id), gate.user.id) });
@@ -4338,7 +4338,7 @@ export default {
           updates.push("price_monthly_id");
         }
         if (typeof body.product_name === "string") {
-          const name = body.product_name.trim() || "Pocket Cloud";
+          const name = body.product_name.trim() || "E Series Cloud";
           if (/connect/i.test(name)) {
             return json(req, { message: 'Product name must not contain "Connect".' }, 400);
           }

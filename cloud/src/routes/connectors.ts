@@ -37,7 +37,7 @@ connectorRoutes.get("/", requireSession, async (c) => {
     framing: {
       title: "Keep a copy where you already work",
       helper:
-        "We'll sync copies of your Notes & Lists to a folder in your account. This is not a document library inside Pocket.",
+        "We'll sync copies of your Notes & Lists to a folder in your account. This is not a document library inside your E1.",
     },
     entitled: Boolean(entitlement?.entitled),
     connectors: PROVIDERS.map((provider) => {

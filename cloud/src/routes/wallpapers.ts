@@ -57,7 +57,7 @@ function overLimit(userId: string, rows: Row[], devices: WallDevices, exceptId: 
 }
 
 const badName = () => new AppError(400, "bad_name", "Give the wallpaper a name (up to 40 characters).");
-const notYours = () => new AppError(403, "device_not_yours", "Choose one of your own Pockets.");
+const notYours = () => new AppError(403, "device_not_yours", "Choose one of your own E1 devices.");
 
 export const wallpaperRoutes = new Hono<AppEnv>();
 
@@ -89,7 +89,7 @@ wallpaperRoutes.post("/", requireSession, async (c) => {
   if (full.length) {
     return c.json(
       {
-        message: "A Pocket can keep 5 wallpapers. Remove one first.",
+        message: "An E1 can keep 5 wallpapers. Remove one first.",
         code: "too_many",
         devices: full,
         wallpapers: rows.map((r) => serialize(c, r)),
@@ -142,7 +142,7 @@ wallpaperRoutes.patch("/:id", requireSession, async (c) => {
     devices = d;
     const full = overLimit(user.id, rows, devices, row.id);
     if (full.length) {
-      return c.json({ message: "A Pocket can keep 5 wallpapers. Remove one first.", code: "too_many", devices: full }, 409);
+      return c.json({ message: "An E1 can keep 5 wallpapers. Remove one first.", code: "too_many", devices: full }, 409);
     }
   }
   run("UPDATE wallpapers SET name = ?, devices_json = ? WHERE id = ?", [name, JSON.stringify(devices), row.id]);
