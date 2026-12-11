@@ -6,7 +6,7 @@ namespace pocket {
 
 /** PWA origin used in pairing QR payloads (no trailing slash). */
 #ifndef POCKET_PWA_ORIGIN
-#define POCKET_PWA_ORIGIN "https://northwork.app/pocket/app"
+#define POCKET_PWA_ORIGIN "https://northwork.app/e1/app"
 #endif
 
 /** Pocket Cloud API origin (no trailing slash). */

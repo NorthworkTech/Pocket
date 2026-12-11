@@ -65,7 +65,7 @@ describe("app manifest + feed validation", () => {
   });
   it("only returns to Northwork hosts", () => {
     expect(appReturnUrl("https://northwork.dev/store/x")).toBe("https://northwork.dev/store/x");
-    expect(appReturnUrl("https://evil.example/")).toBe("https://northwork.app/pocket/app/apps");
+    expect(appReturnUrl("https://evil.example/")).toBe("https://northwork.app/e1/app/apps");
   });
 });
 

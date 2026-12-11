@@ -164,7 +164,7 @@ export function LoginPage() {
       <div className="panel" role="note">
         <p>
           <strong>Companion has moved to Northwork.</strong> Companion now lives at{' '}
-          <a href="https://northwork.app/pocket/app/">northwork.app/pocket/app</a> and uses your Northwork
+          <a href="https://northwork.app/e1/app/">northwork.app/e1/app</a> and uses your Northwork
           account. This address will stop working soon.
         </p>
       </div>

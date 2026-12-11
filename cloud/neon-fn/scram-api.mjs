@@ -4,7 +4,7 @@ import { inflateRawSync } from "zlib";
 
 const DEVICE_API_KEY = (process.env.DEVICE_API_KEY || "dev-device-api-key").trim();
 const SESSION_COOKIE = process.env.SESSION_COOKIE_NAME || "pocket_session";
-const PWA_ORIGIN = (process.env.PWA_ORIGIN || "https://northwork.app/pocket/app").replace(/\/$/, "");
+const PWA_ORIGIN = (process.env.PWA_ORIGIN || "https://northwork.app/e1/app").replace(/\/$/, "");
 const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
 const sha256Hex = (i) => createHash("sha256").update(i, "utf8").digest("hex");
 const randomToken = (b = 32) => randomBytes(b).toString("base64url");
@@ -1425,7 +1425,7 @@ const FEED_MAX_BYTES = 16 * 1024;
 const REGISTRY_URL = (process.env.POCKET_REGISTRY_URL || "https://northwork.dev/api/pocket/registry").trim();
 const REGISTRY_EVERY_MS = 10 * 60e3;
 const APP_RETURN_HOSTS = new Set(["northwork.app", "www.northwork.app", "northwork.dev", "www.northwork.dev"]);
-const APP_DEFAULT_RETURN = "https://northwork.app/pocket/app/apps";
+const APP_DEFAULT_RETURN = "https://northwork.app/e1/app/apps";
 const OAUTH_PROVIDERS = {
   guide: {
     issuer: "https://guidelearning.org",
@@ -1969,7 +1969,7 @@ async function ensureAdminSchema() {
     created_at TIMESTAMPTZ NOT NULL,
     deleted_at TIMESTAMPTZ
   )`);
-  // Pocket Family, Calendar on Today, device backups (scram-api-v27-eseries).
+  // Pocket Family, Calendar on Today, device backups (scram-api-v28-e1app).
   await query(`ALTER TABLE device_links ADD COLUMN IF NOT EXISTS backup_requested_at TIMESTAMPTZ`);
   await query(`ALTER TABLE cloud_lists ADD COLUMN IF NOT EXISTS family_id TEXT`);
   await query(`CREATE TABLE IF NOT EXISTS families (
@@ -2506,7 +2506,7 @@ export default {
     // Health does not depend on DB schema readiness so it stays useful for diagnosing DB-layer issues.
     if (path === "/health" || path === "/" || path === "/v1/health") {
       const sha256 = await getSelfSourceSha256();
-      return json(req, { ok: true, build: "scram-api-v27-eseries", sourceSha256: sha256 });
+      return json(req, { ok: true, build: "scram-api-v28-e1app", sourceSha256: sha256 });
     }
     try {
       await readySchema();
@@ -3682,7 +3682,7 @@ export default {
         const secrets = await loadSttSecrets();
         return json(req, {
           ok: true,
-          build: "scram-api-v27-eseries",
+          build: "scram-api-v28-e1app",
           providers: {
             openai: Boolean(secrets.openai),
             groq: Boolean(secrets.groq),

@@ -113,7 +113,7 @@ export function companionPublicUrl(): string {
     const path = base.endsWith('/') ? base : `${base}/`
     return `${window.location.origin}${path}`
   }
-  return 'https://northwork.app/pocket/app/'
+  return 'https://northwork.app/e1/app/'
 }
 
 /** App routes that must not run as a desktop website app. */

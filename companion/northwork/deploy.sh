@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Build Companion for northwork.app/pocket/app/ and deploy the pocket-companion Worker.
+# Build Companion for northwork.app/e1/app/ and deploy the pocket-companion Worker.
 # Needs CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID in the environment.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VITE_BASE=/pocket/app/ npm run build
-rm -rf .northwork && mkdir -p .northwork/pocket/app
-cp -R dist/. .northwork/pocket/app/
-# SPA fallback: unknown /pocket/app/... paths load the app shell.
+VITE_BASE=/e1/app/ npm run build
+rm -rf .northwork && mkdir -p .northwork/e1/app .northwork/pocket
+cp -R dist/. .northwork/e1/app/
+# SPA fallback: unknown /e1/app/... paths load the app shell.
 cp dist/index.html .northwork/index.html
 # OTA discovery mirror for Pockets (same file the firmware-latest release carries).
 curl -fsSL "https://github.com/NorthworkTech/Pocket/releases/download/firmware-latest/firmware-manifest.json" \

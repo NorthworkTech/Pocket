@@ -1,4 +1,4 @@
-// Pocket Companion on northwork.app. The northwork.app site Worker hands /pocket/app/* and /pocket/firmware-manifest.json to this Worker
+// Pocket Companion on northwork.app. The northwork.app site Worker hands /e1/app/* (and the old /pocket/app/* links) and /pocket/firmware-manifest.json to this Worker
 // through a service binding (POCKET_APP). Build + deploy: companion/northwork/deploy.sh.
 {
   "name": "pocket-companion",
